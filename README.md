@@ -2,6 +2,10 @@
 
 **Repository:** [`A-L-L-A-H/mw-mylove`](https://github.com/A-L-L-A-H/mw-mylove) · **Stack:** Bun workspaces · Next.js App Router · Fastify · React · TypeScript
 
+## What it does
+
+Flagship public web portal for A-L-L-A-H.COM. Serves community pages, storefront, status widgets, and documentation entry points. Proxies API calls to the Fastify backend through `MW_API_ORIGIN`.
+
 ## Layout
 
 - `apps/web`: Next.js portal on port `4460`

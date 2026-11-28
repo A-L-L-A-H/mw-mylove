@@ -1,0 +1,8 @@
+# Scratch design blueprint, formatted separately and not part of the monorepo cutover
+erp-platform-blueprint-odoo20-v3-advanced-thin.md
+
+# Prettier has no parser for Dockerfiles; they are hand-formatted
+Dockerfile
+Dockerfile.web
+Dockerfile.api
+Dockerfile.dockerignore
