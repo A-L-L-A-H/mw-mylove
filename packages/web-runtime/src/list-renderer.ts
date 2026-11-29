@@ -1,72 +1,61 @@
-export interface ListMetadataField {
+import type { ViewDescriptor } from "../../views/src/view-descriptor-parser.ts";
+
+export interface ListColumn {
   readonly name: string;
   readonly label: string;
+  readonly type: string;
 }
 
-export interface ListRenderRow {
-  readonly [fieldName: string]: string | number | boolean | null | undefined;
+export interface ListFieldMeta {
+  readonly string?: string;
+  readonly type?: string;
 }
 
-export interface ListRenderRequest {
-  readonly fields: readonly ListMetadataField[];
-  readonly rows: readonly ListRenderRow[];
+export interface ListRenderInput {
+  readonly descriptor: ViewDescriptor;
+  readonly fieldsMeta: Readonly<Record<string, ListFieldMeta>>;
+  readonly rows: readonly Readonly<Record<string, unknown>>[];
+  readonly totalCount: number;
   readonly limit: number;
-  readonly offset?: number;
+  readonly offset: number;
 }
 
-export interface RenderedListCell {
-  readonly column: string;
-  readonly label: string;
-  readonly value: string;
-}
-
-export interface RenderedListRow {
-  readonly cells: readonly RenderedListCell[];
-}
-
-export interface RenderedList {
-  readonly columns: readonly ListMetadataField[];
-  readonly rows: readonly RenderedListRow[];
-  readonly server: {
+export interface RenderedListView {
+  readonly model: string;
+  readonly columns: readonly ListColumn[];
+  readonly rows: readonly Readonly<Record<string, unknown>>[];
+  readonly pagination: {
+    readonly totalCount: number;
     readonly limit: number;
     readonly offset: number;
-    readonly applied: true;
   };
 }
 
-function formatCellValue(value: string | number | boolean | null | undefined): string {
-  if (value === null || value === undefined) {
-    return "";
-  }
-  return String(value);
-}
+export function renderListView(input: ListRenderInput): RenderedListView {
+  const columns: ListColumn[] = input.descriptor.root.children
+    .filter((node) => node.tag === "field" && typeof node.attrs.name === "string")
+    .map((node) => {
+      const name = node.attrs.name!;
+      const meta = input.fieldsMeta[name];
+      return {
+        name,
+        label: node.attrs.string ?? meta?.string ?? name,
+        type: meta?.type ?? "char",
+      };
+    });
 
-export function renderList(request: ListRenderRequest): RenderedList {
-  if (!Number.isInteger(request.limit) || request.limit <= 0) {
-    throw new RangeError("LIST_RENDER_LIMIT_INVALID");
-  }
-  const offset = request.offset ?? 0;
-  if (!Number.isInteger(offset) || offset < 0) {
-    throw new RangeError("LIST_RENDER_OFFSET_INVALID");
-  }
-  const pageRows = request.rows.slice(offset, offset + request.limit);
+  const safeLimit = Math.max(1, Math.floor(input.limit));
+  const safeOffset = Math.max(0, Math.floor(input.offset));
+  const boundedRows = input.rows.slice(0, safeLimit);
+
   return {
-    columns: Object.freeze([...request.fields]),
-    rows: Object.freeze(
-      pageRows.map((row) =>
-        Object.freeze({
-          cells: Object.freeze(
-            request.fields.map((field) =>
-              Object.freeze({
-                column: field.name,
-                label: field.label,
-                value: formatCellValue(row[field.name]),
-              }),
-            ),
-          ),
-        }),
-      ),
-    ),
-    server: Object.freeze({ limit: request.limit, offset, applied: true as const }),
+    model: input.descriptor.model,
+    columns,
+    rows: boundedRows,
+    pagination: {
+      totalCount: input.totalCount,
+      limit: safeLimit,
+      offset: safeOffset,
+    },
   };
 }

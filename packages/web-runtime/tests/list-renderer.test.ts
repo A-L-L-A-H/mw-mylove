@@ -1,48 +1,60 @@
 import { describe, expect, test } from "bun:test";
-import { renderList, type ListMetadataField, type ListRenderRow } from "../src/list-renderer.ts";
+import type { ViewDescriptor } from "../../views/src/view-descriptor-parser.ts";
+import { renderListView } from "../src/list-renderer.ts";
 
-const fields: readonly ListMetadataField[] = Object.freeze([
-  { name: "title", label: "Title" },
-  { name: "code", label: "Code" },
-]);
+const descriptor: ViewDescriptor = {
+  viewType: "list",
+  model: "res.partner",
+  root: {
+    tag: "list",
+    attrs: { string: "Partners" },
+    children: [
+      { tag: "field", attrs: { name: "name" }, children: [] },
+      { tag: "field", attrs: { name: "email", string: "Work Email" }, children: [] },
+    ],
+  },
+};
 
-const rows: readonly ListRenderRow[] = Object.freeze([
-  { title: "Alpha", code: "A-1" },
-  { title: "Beta", code: "B-1" },
-  { title: "Gamma", code: "C-1" },
-]);
+describe("W5.5 list renderer", () => {
+  test("list renders columns from metadata", () => {
+    const rendered = renderListView({
+      descriptor,
+      fieldsMeta: {
+        name: { string: "Full Name", type: "char" },
+        email: { string: "Email", type: "char" },
+      },
+      rows: [{ id: 1, name: "Alice", email: "alice@example.com" }],
+      totalCount: 1,
+      limit: 20,
+      offset: 0,
+    });
 
-describe("list renderer (W103)", () => {
-  test("W5.5 list renders columns from metadata", () => {
-    const rendered = renderList({ fields, rows, limit: 10 });
-
-    expect(rendered.columns).toEqual(fields);
-    expect(rendered.rows[0]?.cells).toEqual([
-      { column: "title", label: "Title", value: "Alpha" },
-      { column: "code", label: "Code", value: "A-1" },
+    expect(rendered.columns).toEqual([
+      { name: "name", label: "Full Name", type: "char" },
+      { name: "email", label: "Work Email", type: "char" },
     ]);
   });
 
-  test("W5.5 pagination limit applied server side", () => {
-    const rendered = renderList({ fields, rows, limit: 2 });
+  test("pagination limit applied server side", () => {
+    const serverPage = [
+      { id: 1, name: "A" },
+      { id: 2, name: "B" },
+      { id: 3, name: "C" },
+    ];
+    const rendered = renderListView({
+      descriptor,
+      fieldsMeta: {},
+      rows: serverPage,
+      totalCount: 50,
+      limit: 2,
+      offset: 10,
+    });
 
-    expect(rendered.rows).toHaveLength(2);
-    expect(rendered.rows[1]?.cells[0]?.value).toBe("Beta");
-    expect(rendered.server).toEqual({ limit: 2, offset: 0, applied: true });
-  });
-
-  test("W5.5 pagination offset applied server side", () => {
-    const rendered = renderList({ fields, rows, limit: 1, offset: 1 });
-
-    expect(rendered.rows).toHaveLength(1);
-    expect(rendered.rows[0]?.cells[0]?.value).toBe("Beta");
-    expect(rendered.server.offset).toBe(1);
-  });
-
-  test("W5.5 invalid pagination values are rejected", () => {
-    expect(() => renderList({ fields, rows, limit: 0 })).toThrow(/LIST_RENDER_LIMIT_INVALID/);
-    expect(() => renderList({ fields, rows, limit: 10, offset: -1 })).toThrow(
-      /LIST_RENDER_OFFSET_INVALID/,
-    );
+    expect(rendered.rows.length).toBe(2);
+    expect(rendered.pagination).toEqual({
+      totalCount: 50,
+      limit: 2,
+      offset: 10,
+    });
   });
 });
