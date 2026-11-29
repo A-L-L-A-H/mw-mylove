@@ -10,8 +10,8 @@
       "kind": "task",
       "title": "W4.1 Implement package discovery",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
@@ -74,7 +74,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W075"
+        "taskos_code": "W075",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W075.proof.json"
       }
     },
     {
