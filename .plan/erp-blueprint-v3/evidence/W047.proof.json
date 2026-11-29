@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W047",
+  "code": "W047",
+  "parent_proof_hashes": [
+    "08083ad6c7ea3ed7d34bef12021c201eaeab8b86fdd5be1ee8bf100e17945569"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/orm/tests/compute-graph.test.ts",
+      "exit_code": 0,
+      "duration_ms": 1138,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/orm/src/compute-graph.ts",
+    "packages/orm/tests/compute-graph.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W2.9 graph builds from depends paths",
+      "satisfied": true
+    },
+    {
+      "criterion": "W2.9 cycle fails registry build",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:18:52.513Z",
+  "envelope_sha256": "28146bcaafae1abf6662349b91c38595f1035c1400a848c3467fd7c33223c46e"
+}
