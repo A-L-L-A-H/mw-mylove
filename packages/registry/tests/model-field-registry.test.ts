@@ -8,9 +8,9 @@ describe("model-field-registry (W035)", () => {
       name: "academy.course",
       description: "Academy Course",
       fields: {
-        title: fields.Char({ required: true }),
-        seats: fields.Integer({ default: 10 }),
-        instructor_id: fields.Many2one("res.partner", { onDelete: "restrict" }),
+        title: fields.char({ required: true }),
+        seats: fields.integer({ default: 10 }),
+        instructor_id: fields.many2one("res.partner", { onDelete: "restrict" }),
       },
     });
 
@@ -59,7 +59,7 @@ describe("model-field-registry (W035)", () => {
 
     const session = defineModel({
       name: "academy.session",
-      fields: { course_id: fields.Many2one("academy.course") },
+      fields: { course_id: fields.many2one("academy.course") },
     });
 
     const registry = buildModelFieldRegistry([course, session]);
