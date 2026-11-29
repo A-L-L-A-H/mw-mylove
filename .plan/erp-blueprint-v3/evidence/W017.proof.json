@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W017",
+  "code": "W017",
+  "parent_proof_hashes": [
+    "4b9b10b97155e90ddcf166087619aac2da1248902fb70807c860d57ddf0c42cc"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/kernel/tests/context.test.ts",
+      "exit_code": 0,
+      "duration_ms": 319,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W1.1 merge returns new context",
+      "satisfied": true
+    },
+    {
+      "criterion": "W1.1 original context unchanged after merge",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "antigravity-coordinator",
+  "verified_at": "2026-11-29T04:07:39.045Z",
+  "envelope_sha256": "f3224488645bd948a6a3fdb78f2baa633bae68cd6c7e33190c50b7552b1e122c"
+}
