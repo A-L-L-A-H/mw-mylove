@@ -1,13 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import { generateUlid, isValidUlid, resolveCorrelationId } from "../src/correlation.ts";
-import { Logger, MemorySink, LogFields } from "../src/logger.ts";
+import { createLogger, LogContext } from "../src/logger.ts";
 
-const BASE_FIELDS: LogFields = {
+const CONTEXT: LogContext = {
   request_id: "unset",
   tenant_id: "tenant-a",
   database_id: "db-1",
   user_id: "user-9",
-  registry_generation: 3,
+  registry_generation: "gen-3",
 };
 
 describe("request correlation", () => {
@@ -32,13 +32,11 @@ describe("request correlation", () => {
   });
 
   test("correlation id propagates into logger context", () => {
-    const sink = new MemorySink();
     const correlation = resolveCorrelationId({ requestId: "req-propagate" });
-    const logger = new Logger(sink, { ...BASE_FIELDS, request_id: correlation.request_id });
-    logger.info("serving", { path: "/api" });
-
-    expect(sink.lines).toHaveLength(1);
-    expect(sink.lines[0].fields.request_id).toBe("req-propagate");
-    expect((sink.lines[0].fields as Record<string, unknown>).path).toBe("/api");
+    const logger = createLogger({ ...CONTEXT, request_id: correlation.request_id });
+    const parsed = JSON.parse(logger.info({ msg: "serving", path: "/api" }));
+    expect(parsed.request_id).toBe("req-propagate");
+    expect(parsed.path).toBe("/api");
+    expect(parsed.level).toBe("info");
   });
 });
