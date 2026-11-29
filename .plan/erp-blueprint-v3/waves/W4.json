@@ -898,8 +898,8 @@
       "kind": "task",
       "title": "W4.6 Implement install command ledger",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
@@ -962,7 +962,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W087"
+        "taskos_code": "W087",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W087.proof.json"
       }
     },
     {
