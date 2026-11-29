@@ -1,79 +1,47 @@
 import { describe, expect, test } from "bun:test";
-import {
-  renderKanban,
-  type KanbanCardTemplate,
-  type KanbanColumnDescriptor,
-  type KanbanFieldDescriptor,
-  type KanbanRegistry,
-} from "../src/kanban-renderer.ts";
+import type { ViewDescriptor } from "../../views/src/view-descriptor-parser.ts";
+import { renderKanbanView } from "../src/kanban-renderer.ts";
 
-const fieldDescriptors: readonly KanbanFieldDescriptor[] = Object.freeze([
-  { name: "title", label: "Title", type: "text" },
-  { name: "status", label: "Status", type: "status" },
-  { name: "amount", label: "Amount", type: "number" },
-]);
+const validDescriptor: ViewDescriptor = {
+  viewType: "kanban",
+  model: "crm.lead",
+  root: {
+    tag: "kanban",
+    attrs: { default_group_by: "state", template: "lead-card" },
+    children: [
+      { tag: "field", attrs: { name: "name" }, children: [] },
+      { tag: "field", attrs: { name: "state" }, children: [] },
+    ],
+  },
+};
 
-const registry: KanbanRegistry = Object.freeze({ fieldDescriptors });
+describe("W5.6 kanban renderer", () => {
+  test("kanban groups by status field", () => {
+    const rendered = renderKanbanView({
+      descriptor: validDescriptor,
+      records: [
+        { id: 1, name: "Lead A", state: "new" },
+        { id: 2, name: "Lead B", state: "won" },
+        { id: 3, name: "Lead C", state: "new" },
+      ],
+      registeredTemplates: ["lead-card"],
+    });
 
-const columns: readonly KanbanColumnDescriptor[] = Object.freeze([
-  { name: "open", label: "Open", statusValue: "open" },
-  { name: "closed", label: "Closed", statusValue: "closed" },
-]);
-
-const cardTemplate: KanbanCardTemplate = Object.freeze({ fields: ["title", "amount"] });
-
-const rows: readonly Record<string, string | number | boolean | null | undefined>[] = Object.freeze([
-  { title: "Alpha", status: "open", amount: 100 },
-  { title: "Beta", status: "closed", amount: 200 },
-  { title: "Gamma", status: "open", amount: 300 },
-]);
-
-describe("kanban renderer (W106)", () => {
-  test("W5.6 kanban groups by status field", () => {
-    const rendered = renderKanban({ columns, cardTemplate, registry, rows });
-
-    expect(rendered.columns).toHaveLength(2);
-    expect(rendered.columns[0].name).toBe("open");
-    expect(rendered.columns[0].cards).toHaveLength(2);
-    expect(rendered.columns[0].cards[0].fields).toEqual([
-      { name: "title", label: "Title", value: "Alpha" },
-      { name: "amount", label: "Amount", value: "100" },
-    ]);
-    expect(rendered.columns[1].cards).toHaveLength(1);
-    expect(rendered.columns[1].cards[0].fields[0].value).toBe("Beta");
-    expect(rendered.server).toEqual({ applied: true });
+    expect(rendered.groupBy).toBe("state");
+    expect(rendered.columns.length).toBe(2);
+    expect(rendered.columns[0]?.key).toBe("new");
+    expect(rendered.columns[0]?.records.length).toBe(2);
+    expect(rendered.columns[1]?.key).toBe("won");
+    expect(rendered.columns[1]?.records.length).toBe(1);
   });
 
-  test("W5.6 card template validated against registry", () => {
+  test("card template validated against registry", () => {
     expect(() =>
-      renderKanban({
-        columns,
-        cardTemplate: { fields: ["missing"] },
-        registry,
-        rows,
+      renderKanbanView({
+        descriptor: validDescriptor,
+        records: [],
+        registeredTemplates: ["other-card"],
       }),
-    ).toThrow(/KANBAN_CARD_TEMPLATE_FIELD_UNKNOWN/);
-  });
-
-  test("W5.6 missing status field in registry is rejected", () => {
-    expect(() =>
-      renderKanban({
-        columns,
-        cardTemplate,
-        registry: { fieldDescriptors: [{ name: "title", label: "Title", type: "text" }] },
-        rows,
-      }),
-    ).toThrow(/KANBAN_STATUS_FIELD_MISSING/);
-  });
-
-  test("W5.6 card fields include only template fields", () => {
-    const rendered = renderKanban({ columns, cardTemplate, registry, rows });
-
-    for (const column of rendered.columns) {
-      for (const card of column.cards) {
-        const fieldNames = card.fields.map((f) => f.name);
-        expect(fieldNames).toEqual(["title", "amount"]);
-      }
-    }
+    ).toThrow("KANBAN_TEMPLATE_UNREGISTERED");
   });
 });
