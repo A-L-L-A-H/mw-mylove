@@ -3,13 +3,13 @@
   "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W5/W095",
   "code": "W095",
   "parent_proof_hashes": [
-    "041f09963c98f0aa63b15b75ee881c018d043f618adc2ddb0b0545b27d14b24a"
+    "6662a8167786d0c473ffe1e5ab058facea0782e27d02e5165d84be23f926ea90"
   ],
   "commands": [
     {
       "cmd": "bun test packages/web-runtime/tests/metadata-api.test.ts",
       "exit_code": 0,
-      "duration_ms": 301,
+      "duration_ms": 274,
       "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
@@ -30,6 +30,6 @@
   "commit_sha": null,
   "model_tier": "standard",
   "agent_runtime": "cli",
-  "verified_at": "2026-11-29T11:31:40.872Z",
-  "envelope_sha256": "fd5d3a8768363921313450cdf4b801e07e58f785189c6c8acf17875f6389a70f"
+  "verified_at": "2026-11-29T11:57:53.354Z",
+  "envelope_sha256": "9fbad98852544ef2d939fe0c5bc239202ad54894729a686051bbb6e37c7d5483"
 }
