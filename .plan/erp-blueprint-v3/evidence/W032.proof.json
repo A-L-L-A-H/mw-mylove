@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W032",
+  "code": "W032",
+  "parent_proof_hashes": [
+    "f7a7f69284fab46bf1ee8258a5a5261d24d74b2cec6c3451f55366174e739891"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/orm/tests/dsl-validator.test.ts",
+      "exit_code": 0,
+      "duration_ms": 439,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W2.1 validator rejects reserved field id",
+      "satisfied": true
+    },
+    {
+      "criterion": "W2.1 validator accepts active as reserved convention",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "antigravity-coordinator",
+  "verified_at": "2026-11-29T04:08:12.283Z",
+  "envelope_sha256": "ed71f091df319e4f5475efadf1bad6c45be0e35df6979f2c8706c9b916f744a5"
+}
