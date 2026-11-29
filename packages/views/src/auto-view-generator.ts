@@ -1,123 +1,116 @@
-import type { ViewNode, ViewNodeTag } from "./view-descriptor-parser.ts";
-import type { ViewFieldDefinition, ViewModelDefinition } from "./view-validator.ts";
+import type { ViewDescriptor, ViewNode } from "./view-descriptor-parser.ts";
 
-export type GeneratedViewKind = "form" | "list" | "search" | "kanban";
-
-export interface GeneratedView {
-  readonly kind: GeneratedViewKind;
+export interface AutoViewFieldInput {
   readonly name: string;
-  readonly arch: readonly ViewNode[];
+  readonly type: string;
+  readonly string?: string;
+  readonly searchable?: boolean;
 }
 
-interface KanbanFields {
-  readonly titleField: string;
-  readonly statusField: string;
+export interface AutoViewModelInput {
+  readonly model: string;
+  readonly fields: readonly AutoViewFieldInput[];
 }
 
-const TITLE_FIELD_NAME = "title";
-const STATUS_FIELD_NAMES: readonly string[] = ["status", "state"];
-
-function createNode(
-  tag: ViewNodeTag,
-  attrs: Record<string, string>,
-  children: readonly ViewNode[] = [],
-): ViewNode {
-  return { tag, attrs, children: Object.freeze(children) };
+export interface GeneratedDefaultViews {
+  readonly list: ViewDescriptor;
+  readonly form: ViewDescriptor;
+  readonly search: ViewDescriptor;
+  readonly kanban?: ViewDescriptor;
 }
 
-function normalizeModelName(modelName: string): string {
-  return modelName.replace(/[^A-Za-z0-9_]+/g, "_");
-}
-
-function generatedName(model: ViewModelDefinition, kind: GeneratedViewKind): string {
-  return `${normalizeModelName(model.name)}.${kind}`;
-}
-
-function createFieldNode(fieldName: string, fieldDefinition: ViewFieldDefinition): ViewNode {
-  const attrs: Record<string, string> = {
-    name: fieldName,
-    widget: fieldDefinition.type,
+function makeFieldNode(field: AutoViewFieldInput): ViewNode {
+  return {
+    tag: "field",
+    attrs: field.string
+      ? { name: field.name, string: field.string }
+      : { name: field.name },
+    children: [],
   };
-  if (fieldDefinition.label !== undefined) {
-    attrs.string = fieldDefinition.label;
-  }
-  return createNode("field", attrs);
 }
 
-function createFieldNodes(model: ViewModelDefinition): readonly ViewNode[] {
-  return Object.entries(model.fields).map(([fieldName, fieldDefinition]) =>
-    createFieldNode(fieldName, fieldDefinition),
-  );
-}
+export function generateDefaultViews(
+  input: AutoViewModelInput,
+): GeneratedDefaultViews {
+  const listRoot: ViewNode = {
+    tag: "list",
+    attrs: { string: input.model },
+    children: input.fields.map(makeFieldNode),
+  };
 
-function buildFormView(model: ViewModelDefinition): ViewNode {
-  return createNode(
-    "form",
-    { string: generatedName(model, "form") },
-    createFieldNodes(model),
-  );
-}
-
-function buildListView(model: ViewModelDefinition): ViewNode {
-  return createNode(
-    "list",
-    { string: generatedName(model, "list") },
-    createFieldNodes(model),
-  );
-}
-
-function buildSearchView(model: ViewModelDefinition): ViewNode {
-  return createNode(
-    "form",
-    { string: generatedName(model, "search"), class: "search" },
-    createFieldNodes(model),
-  );
-}
-
-function findKanbanFields(model: ViewModelDefinition): KanbanFields | null {
-  if (!Object.prototype.hasOwnProperty.call(model.fields, TITLE_FIELD_NAME)) {
-    return null;
-  }
-  const statusField = STATUS_FIELD_NAMES.find((candidate) =>
-    Object.prototype.hasOwnProperty.call(model.fields, candidate),
-  );
-  if (statusField === undefined) {
-    return null;
-  }
-  return { titleField: TITLE_FIELD_NAME, statusField };
-}
-
-function buildKanbanView(
-  model: ViewModelDefinition,
-  kanbanFields: KanbanFields,
-): ViewNode {
-  return createNode(
-    "list",
-    {
-      string: generatedName(model, "kanban"),
-      view: "kanban",
-      group_by: kanbanFields.statusField,
-    },
-    [
-      createFieldNode(kanbanFields.titleField, model.fields[kanbanFields.titleField]!),
-      createFieldNode(kanbanFields.statusField, model.fields[kanbanFields.statusField]!),
+  const formRoot: ViewNode = {
+    tag: "form",
+    attrs: { string: input.model },
+    children: [
+      {
+        tag: "sheet",
+        attrs: {},
+        children: [
+          {
+            tag: "group",
+            attrs: {},
+            children: input.fields.map(makeFieldNode),
+          },
+        ],
+      },
     ],
-  );
-}
+  };
 
-export function generateDefaultViews(model: ViewModelDefinition): readonly GeneratedView[] {
-  const views: GeneratedView[] = [
-    { kind: "form", name: generatedName(model, "form"), arch: Object.freeze([buildFormView(model)]) },
-    { kind: "list", name: generatedName(model, "list"), arch: Object.freeze([buildListView(model)]) },
-    { kind: "search", name: generatedName(model, "search"), arch: Object.freeze([buildSearchView(model)]) },
-  ];
-  const kanbanFields = findKanbanFields(model);
-  if (kanbanFields !== null) {
-    views.push({
-      kind: "kanban",
-      name: generatedName(model, "kanban"),
-      arch: Object.freeze([buildKanbanView(model, kanbanFields)]),
-    });
+  const searchFields = input.fields.filter(
+    (f) => f.searchable !== false,
+  );
+  const searchRoot: ViewNode = {
+    tag: "search",
+    attrs: { string: input.model },
+    children: searchFields.map(makeFieldNode),
+  };
+
+  const result: GeneratedDefaultViews = {
+    list: {
+      viewType: "list",
+      model: input.model,
+      root: listRoot,
+    },
+    form: {
+      viewType: "form",
+      model: input.model,
+      root: formRoot,
+    },
+    search: {
+      viewType: "search",
+      model: input.model,
+      root: searchRoot,
+    },
+  };
+
+  const hasTitle = input.fields.some(
+    (f) => f.name === "name" || f.name === "title",
+  );
+  const hasStatus = input.fields.some(
+    (f) => f.name === "state" || f.name === "status" || f.name === "stage_id",
+  );
+
+  if (hasTitle && hasStatus) {
+    const titleField = input.fields.find(
+      (f) => f.name === "name" || f.name === "title",
+    )!;
+    const statusField = input.fields.find(
+      (f) => f.name === "state" || f.name === "status" || f.name === "stage_id",
+    )!;
+
+    return {
+      ...result,
+      kanban: {
+        viewType: "kanban",
+        model: input.model,
+        root: {
+          tag: "kanban",
+          attrs: { default_group_by: statusField.name },
+          children: [makeFieldNode(titleField), makeFieldNode(statusField)],
+        },
+      },
+    };
   }
-  return Object.freeze(views);
+
+  return result;
 }
