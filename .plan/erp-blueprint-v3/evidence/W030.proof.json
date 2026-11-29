@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W030",
+  "code": "W030",
+  "parent_proof_hashes": [
+    "5333ff790aacd2d3bcaefe79797d164c1069a861e80e1aebaa9f31516b7f4f81"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/kernel/tests/correlation.test.ts",
+      "exit_code": 0,
+      "duration_ms": 301,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W1.7 correlation id propagates into logger context",
+      "satisfied": true
+    },
+    {
+      "criterion": "W1.7 missing incoming id generates ULID",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "antigravity-coordinator",
+  "verified_at": "2026-11-29T04:08:08.219Z",
+  "envelope_sha256": "b965175bdc7556b7c4e57ada51af42d380395eb1988d6b99d90083513c3087e6"
+}
