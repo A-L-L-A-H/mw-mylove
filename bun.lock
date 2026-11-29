@@ -185,6 +185,15 @@
         "typescript": "^5.8.2",
       },
     },
+    "packages/views": {
+      "name": "@mw/views",
+      "version": "1.0.0",
+      "devDependencies": {
+        "@mw/tsconfig": "workspace:*",
+        "@types/bun": "latest",
+        "typescript": "^5.8.2",
+      },
+    },
   },
   "packages": {
     "@babel/code-frame": ["@babel/code-frame@7.29.7", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.7", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw=="],
@@ -360,6 +369,8 @@
     "@mw/storefront": ["@mw/storefront@workspace:packages/storefront"],
 
     "@mw/tsconfig": ["@mw/tsconfig@workspace:packages/typescript-config"],
+
+    "@mw/views": ["@mw/views@workspace:packages/views"],
 
     "@mw/web": ["@mw/web@workspace:apps/web"],
 
