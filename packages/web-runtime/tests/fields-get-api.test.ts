@@ -10,7 +10,10 @@ function buildContext() {
     description: "Academy Course",
     fields: {
       title: fields.char({ label: "Title", help: "Course title" }),
-      internal_note: fields.text({ label: "Internal Note", help: "Internal notes for staff" }),
+      internal_note: fields.text({
+        label: "Internal Note",
+        help: "Internal notes for staff",
+      }),
     },
   });
 
