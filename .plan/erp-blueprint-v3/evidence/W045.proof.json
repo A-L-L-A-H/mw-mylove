@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W045",
+  "code": "W045",
+  "parent_proof_hashes": [
+    "c0c5e594d6cc5cfd4847aa7396f5482f6d2f8f8f588241d6517db1cf98fbc6d0"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/orm/tests/defaults.test.ts",
+      "exit_code": 0,
+      "duration_ms": 499,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/orm/src/defaults.ts",
+    "packages/orm/tests/defaults.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W2.7 literal default applied on create",
+      "satisfied": true
+    },
+    {
+      "criterion": "W2.8 context-derived default reads request context",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:17:06.312Z",
+  "envelope_sha256": "dfcd4ca6255a8ba486c45b77c676d5f9dfa8052f4acd377060ce20e4d367e559"
+}
