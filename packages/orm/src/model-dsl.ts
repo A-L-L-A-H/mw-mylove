@@ -44,7 +44,7 @@ export interface FieldDescriptor {
   readonly options: FieldOptions;
 }
 
-export type FieldShorthand = FieldType | FieldDescriptor | string;
+export type FieldShorthand = FieldDescriptor | string;
 
 export interface ModelConstraint {
   readonly name: string;
@@ -127,7 +127,10 @@ function toFieldType(input: string): FieldType {
   return normalized;
 }
 
-export function field(type: FieldType, options: FieldOptions = {}): FieldDescriptor {
+export function field(
+  type: FieldType,
+  options: FieldOptions = {},
+): FieldDescriptor {
   return {
     type,
     options: { ...options },
@@ -137,17 +140,25 @@ export function field(type: FieldType, options: FieldOptions = {}): FieldDescrip
 export const fields = {
   char: (options?: FieldOptions): FieldDescriptor => field("char", options),
   text: (options?: FieldOptions): FieldDescriptor => field("text", options),
-  integer: (options?: FieldOptions): FieldDescriptor => field("integer", options),
+  integer: (options?: FieldOptions): FieldDescriptor =>
+    field("integer", options),
   float: (options?: FieldOptions): FieldDescriptor => field("float", options),
-  boolean: (options?: FieldOptions): FieldDescriptor => field("boolean", options),
+  boolean: (options?: FieldOptions): FieldDescriptor =>
+    field("boolean", options),
   date: (options?: FieldOptions): FieldDescriptor => field("date", options),
-  datetime: (options?: FieldOptions): FieldDescriptor => field("datetime", options),
-  monetary: (options?: FieldOptions): FieldDescriptor => field("monetary", options),
-  selection: (options?: FieldOptions): FieldDescriptor => field("selection", options),
+  datetime: (options?: FieldOptions): FieldDescriptor =>
+    field("datetime", options),
+  monetary: (options?: FieldOptions): FieldDescriptor =>
+    field("monetary", options),
+  selection: (options?: FieldOptions): FieldDescriptor =>
+    field("selection", options),
   many2one: (comodel: string, options?: FieldOptions): FieldDescriptor =>
     field("many2one", { ...options, comodel }),
-  one2many: (comodel: string, inverseName: string, options?: FieldOptions): FieldDescriptor =>
-    field("one2many", { ...options, comodel, inverseName }),
+  one2many: (
+    comodel: string,
+    inverseName: string,
+    options?: FieldOptions,
+  ): FieldDescriptor => field("one2many", { ...options, comodel, inverseName }),
   many2many: (comodel: string, options?: FieldOptions): FieldDescriptor =>
     field("many2many", { ...options, comodel }),
   binary: (options?: FieldOptions): FieldDescriptor => field("binary", options),
@@ -169,7 +180,8 @@ export function defineModel(input: ModelDefinitionInput): ModelDescriptor {
   if (!input.name || !VALID_MODEL_NAME.test(input.name)) {
     throw new ModelDslError(
       "INVALID_MODEL_NAME",
-      `Invalid model name "${input.name}": must be lowercase dot-separated identifiers starting with a letter`,
+      `Invalid model name "${input.name}": must be lowercase dot-separated ` +
+        `identifiers starting with a letter`,
     );
   }
 

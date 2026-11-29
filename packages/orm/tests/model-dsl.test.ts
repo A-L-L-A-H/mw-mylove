@@ -4,7 +4,7 @@ import {
   normalizeFieldShorthand,
   fields,
   ModelDslError,
-  FieldType,
+  type FieldType,
 } from "../src/model-dsl";
 
 describe("model-dsl", () => {
@@ -86,19 +86,24 @@ describe("model-dsl", () => {
     });
 
     test("accepts FieldDescriptor object", () => {
-      const descriptor = { type: "char" as FieldType, options: { required: true } };
+      const descriptor = {
+        type: "char" as FieldType,
+        options: { required: true },
+      };
       const result = normalizeFieldShorthand(descriptor);
       expect(result.type).toBe("char");
       expect(result.options.required).toBe(true);
     });
 
     test("throws on unknown field type string", () => {
-      expect(() => normalizeFieldShorthand("InvalidType")).toThrow(ModelDslError);
+      expect(() => normalizeFieldShorthand("InvalidType")).toThrow(
+        ModelDslError,
+      );
       try {
         normalizeFieldShorthand("InvalidType");
-      } catch (e) {
-        expect(e).toBeInstanceOf(ModelDslError);
-        expect((e as ModelDslError).code).toBe("INVALID_FIELD_TYPE");
+      } catch (error) {
+        expect(error).toBeInstanceOf(ModelDslError);
+        expect((error as ModelDslError).code).toBe("INVALID_FIELD_TYPE");
       }
     });
   });
@@ -139,38 +144,50 @@ describe("model-dsl", () => {
     });
 
     test("rejects numeric model name starting with digit", () => {
-      expect(() => defineModel({ name: "123model", fields: {} })).toThrow(ModelDslError);
+      expect(() => defineModel({ name: "123model", fields: {} })).toThrow(
+        ModelDslError,
+      );
       try {
         defineModel({ name: "123model", fields: {} });
-      } catch (e) {
-        expect(e).toBeInstanceOf(ModelDslError);
-        expect((e as ModelDslError).code).toBe("INVALID_MODEL_NAME");
-        expect((e as ModelDslError).message).toContain("lowercase dot-separated identifiers starting with a letter");
+      } catch (error) {
+        expect(error).toBeInstanceOf(ModelDslError);
+        expect((error as ModelDslError).code).toBe("INVALID_MODEL_NAME");
+        expect((error as ModelDslError).message).toContain(
+          "lowercase dot-separated identifiers starting with a letter",
+        );
       }
     });
 
     test("rejects model name with uppercase letters", () => {
-      expect(() => defineModel({ name: "Academy.Course", fields: {} })).toThrow(ModelDslError);
+      expect(() => defineModel({ name: "Academy.Course", fields: {} })).toThrow(
+        ModelDslError,
+      );
       try {
         defineModel({ name: "Academy.Course", fields: {} });
-      } catch (e) {
-        expect(e).toBeInstanceOf(ModelDslError);
-        expect((e as ModelDslError).code).toBe("INVALID_MODEL_NAME");
+      } catch (error) {
+        expect(error).toBeInstanceOf(ModelDslError);
+        expect((error as ModelDslError).code).toBe("INVALID_MODEL_NAME");
       }
     });
 
     test("rejects model name with invalid characters", () => {
-      expect(() => defineModel({ name: "academy-course", fields: {} })).toThrow(ModelDslError);
-      expect(() => defineModel({ name: "academy_course", fields: {} })).not.toThrow();
+      expect(() => defineModel({ name: "academy-course", fields: {} })).toThrow(
+        ModelDslError,
+      );
+      expect(() =>
+        defineModel({ name: "academy_course", fields: {} }),
+      ).not.toThrow();
     });
 
     test("rejects empty model name", () => {
-      expect(() => defineModel({ name: "", fields: {} })).toThrow(ModelDslError);
+      expect(() => defineModel({ name: "", fields: {} })).toThrow(
+        ModelDslError,
+      );
       try {
         defineModel({ name: "", fields: {} });
-      } catch (e) {
-        expect(e).toBeInstanceOf(ModelDslError);
-        expect((e as ModelDslError).code).toBe("INVALID_MODEL_NAME");
+      } catch (error) {
+        expect(error).toBeInstanceOf(ModelDslError);
+        expect((error as ModelDslError).code).toBe("INVALID_MODEL_NAME");
       }
     });
 
@@ -240,7 +257,12 @@ describe("model-dsl", () => {
         name: "academy.course",
         fields: { name: "Char" },
         constraints: [
-          { name: "unique_name", kind: "unique", fields: ["name"], message: "Name must be unique" },
+          {
+            name: "unique_name",
+            kind: "unique",
+            fields: ["name"],
+            message: "Name must be unique",
+          },
         ],
       });
       expect(model.constraints).toHaveLength(1);
@@ -308,9 +330,9 @@ describe("model-dsl", () => {
     });
 
     test("fields.text returns correct descriptor", () => {
-      const result = fields.text({ translate: true });
+      const result = fields.text({ maxLength: 1000 });
       expect(result.type).toBe("text");
-      expect(result.options.translate).toBe(true);
+      expect(result.options.maxLength).toBe(1000);
     });
 
     test("fields.integer returns correct descriptor", () => {
@@ -320,7 +342,10 @@ describe("model-dsl", () => {
     });
 
     test("fields.many2one sets comodel", () => {
-      const result = fields.many2one("res.partner", { required: true, onDelete: "cascade" });
+      const result = fields.many2one("res.partner", {
+        required: true,
+        onDelete: "cascade",
+      });
       expect(result.type).toBe("many2one");
       expect(result.options.comodel).toBe("res.partner");
       expect(result.options.required).toBe(true);
@@ -335,7 +360,9 @@ describe("model-dsl", () => {
     });
 
     test("fields.many2many sets comodel", () => {
-      const result = fields.many2many("res.partner", { relationTable: "custom_rel" });
+      const result = fields.many2many("res.partner", {
+        relationTable: "custom_rel",
+      });
       expect(result.type).toBe("many2many");
       expect(result.options.comodel).toBe("res.partner");
       expect(result.options.relationTable).toBe("custom_rel");
