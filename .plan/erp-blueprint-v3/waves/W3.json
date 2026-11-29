@@ -570,8 +570,8 @@
       "kind": "task",
       "title": "W3.5 Parse ir.access CSV",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "deep",
         "risk_tier": "R3",
         "attempts": 0
@@ -630,7 +630,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W063"
+        "taskos_code": "W063",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W063.proof.json"
       }
     },
     {
