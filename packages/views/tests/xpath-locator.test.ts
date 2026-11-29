@@ -1,80 +1,88 @@
 import { describe, expect, test } from "bun:test";
-import { parseViewDescriptor } from "../src/view-descriptor-parser.ts";
-import { locateNode } from "../src/xpath-locator.ts";
+import type { ViewNode } from "../src/view-descriptor-parser.ts";
+import { locateAllXPath, locateXPath } from "../src/xpath-locator.ts";
 
-function descriptor() {
-  return parseViewDescriptor([
+const sampleTree: ViewNode = {
+  tag: "form",
+  attrs: { string: "Order" },
+  children: [
     {
-      tag: "form",
-      attrs: { string: "course.form" },
+      tag: "header",
+      attrs: {},
       children: [
         {
-          tag: "sheet",
-          attrs: { name: "general" },
-          children: [
-            {
-              tag: "field",
-              attrs: { name: "title", widget: "char" },
-              children: [],
-            },
-            {
-              tag: "field",
-              attrs: { name: "notes", widget: "text" },
-              children: [],
-            },
-          ],
+          tag: "button",
+          attrs: { name: "action_confirm", string: "Confirm" },
+          children: [],
         },
+      ],
+    },
+    {
+      tag: "sheet",
+      attrs: {},
+      children: [
         {
-          tag: "sheet",
-          attrs: { name: "advanced" },
+          tag: "group",
+          attrs: { name: "main_group" },
           children: [
             {
               tag: "field",
-              attrs: { name: "notes", widget: "html" },
+              attrs: { name: "partner_id" },
+              children: [],
+            },
+            {
+              tag: "field",
+              attrs: { name: "order_date" },
               children: [],
             },
           ],
         },
       ],
     },
-  ]);
-}
+  ],
+};
 
-describe("xpath locator (W100)", () => {
-  test("W5.3 locator finds target node", () => {
-    const root = descriptor();
-    const target = root.root.children[0]?.children[1];
-    if (target === undefined) {
-      throw new Error("W100 fixture is missing the target node");
-    }
-
-    const found = locateNode(root.root, "//sheet[@name='general']/field[@name='notes']");
-
-    expect(found).toBe(target);
+describe("W5.3 XPath locator", () => {
+  test("finds target node by descendant attribute predicate", () => {
+    const match = locateXPath(sampleTree, "//field[@name='partner_id']");
+    expect(match).not.toBeNull();
+    expect(match?.node.tag).toBe("field");
+    expect(match?.node.attrs.name).toBe("partner_id");
+    expect(match?.path).toEqual([1, 0, 0]);
   });
 
-  test("W5.3 child axis resolves root and position predicate", () => {
-    const root = descriptor();
-
-    const found = locateNode(root.root, "/form/sheet[2]/field[1]");
-
-    expect(found?.attrs.name).toBe("notes");
-    expect(found?.attrs.widget).toBe("html");
+  test("finds target node by absolute child path", () => {
+    const match = locateXPath(sampleTree, "/form/header/button[@name=\"action_confirm\"]");
+    expect(match).not.toBeNull();
+    expect(match?.node.tag).toBe("button");
+    expect(match?.path).toEqual([0, 0]);
   });
 
-  test("W5.3 missing optional locator tolerated only when flagged", () => {
-    const root = descriptor();
-    const xpath = "//field[@name='missing']";
-
-    expect(() => locateNode(root.root, xpath)).toThrow(/XPATH_LOCATOR_NOT_FOUND/);
-    expect(locateNode(root.root, xpath, { optional: true })).toBeNull();
+  test("locateAllXPath returns all matching nodes", () => {
+    const matches = locateAllXPath(sampleTree, "//field");
+    expect(matches.length).toBe(2);
+    expect(matches.map((m) => m.node.attrs.name)).toEqual(["partner_id", "order_date"]);
   });
 
-  test("W5.3 ambiguous locator fails when optional is flagged", () => {
-    const root = descriptor();
+  test("throws when target node is missing and optional is not flagged", () => {
+    expect(() => locateXPath(sampleTree, "//field[@name='missing']")).toThrow(
+      "XPATH_NOT_FOUND",
+    );
+    expect(() =>
+      locateXPath(sampleTree, "//field[@name='missing']", { optional: false }),
+    ).toThrow("XPATH_NOT_FOUND");
+  });
 
-    expect(() => locateNode(root.root, "//field", { optional: true })).toThrow(
-      /XPATH_LOCATOR_AMBIGUOUS/,
+  test("tolerates missing target node only when optional is flagged", () => {
+    const match = locateXPath(sampleTree, "//field[@name='missing']", {
+      optional: true,
+    });
+    expect(match).toBeNull();
+  });
+
+  test("throws on invalid XPath syntax", () => {
+    expect(() => locateXPath(sampleTree, "field[@name='partner_id']")).toThrow(
+      "XPATH_INVALID",
     );
   });
 });

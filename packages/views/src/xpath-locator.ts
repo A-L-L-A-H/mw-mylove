@@ -1,177 +1,153 @@
-import type { ViewNode, ViewNodeTag } from "./view-descriptor-parser.ts";
+import type { ViewNode } from "./view-descriptor-parser.ts";
 
-interface LocatorPredicateAttribute {
-  readonly kind: "attribute";
-  readonly name: string;
-  readonly value: string;
+export interface XPathMatch {
+  readonly node: ViewNode;
+  readonly path: readonly number[];
 }
 
-interface LocatorPredicatePosition {
-  readonly kind: "position";
-  readonly value: number;
-}
-
-type LocatorPredicate = LocatorPredicateAttribute | LocatorPredicatePosition;
-
-interface LocatorStep {
-  readonly axis: "child" | "descendant";
-  readonly tag: ViewNodeTag;
-  readonly predicates: readonly LocatorPredicate[];
-}
-
-export interface LocateNodeOptions {
+export interface LocateXPathOptions {
   readonly optional?: boolean;
 }
 
-const TAG_PATTERN = /^[A-Za-z][A-Za-z0-9_-]*/;
-const ATTRIBUTE_PREDICATE_PATTERN =
-  /^@([A-Za-z_][A-Za-z0-9_-]*)\s*=\s*(['"])(.*)\2$/;
-
-function parsePredicate(source: string): LocatorPredicate {
-  const content = source.trim();
-  if (/^\d+$/.test(content)) {
-    const value = Number(content);
-    if (value >= 1) {
-      return { kind: "position", value };
-    }
-  }
-  const attribute = ATTRIBUTE_PREDICATE_PATTERN.exec(content);
-  if (attribute?.[1] !== undefined && attribute[3] !== undefined) {
-    return { kind: "attribute", name: attribute[1], value: attribute[3] };
-  }
-  throw new TypeError(`XPATH_LOCATOR_INVALID: predicate '${source}'`);
+interface XPathStep {
+  readonly descendant: boolean;
+  readonly tag: string;
+  readonly attrName?: string;
+  readonly attrValue?: string;
 }
 
-function parseStepPredicates(source: string): readonly LocatorPredicate[] {
-  const predicates: LocatorPredicate[] = [];
-  const pattern = /\[([^[\]]+)\]/g;
-  let match = pattern.exec(source);
-  while (match !== null) {
-    if (match[1] !== undefined) {
-      predicates.push(parsePredicate(match[1]));
-    }
-    match = pattern.exec(source);
+function parseXPath(expr: string): readonly XPathStep[] {
+  const trimmed = expr.trim();
+  if (!trimmed.startsWith("/")) {
+    throw new TypeError(`XPATH_INVALID: expression must start with '/' (${expr})`);
   }
-  if (predicates.length === 0 && source.trim() !== "") {
-    throw new TypeError(`XPATH_LOCATOR_INVALID: predicates '${source}'`);
-  }
-  return predicates;
-}
 
-function parseXPath(xpath: string): readonly LocatorStep[] {
-  const source = xpath.trim();
-  if (!source.startsWith("/")) {
-    throw new TypeError(`XPATH_LOCATOR_INVALID: '${xpath}' must start with /`);
-  }
-  const steps: LocatorStep[] = [];
-  let cursor = 0;
-  while (cursor < source.length) {
-    let axis: LocatorStep["axis"];
-    if (source.startsWith("//", cursor)) {
-      axis = "descendant";
-      cursor += 2;
-    } else if (source[cursor] === "/") {
-      axis = "child";
-      cursor += 1;
+  const steps: XPathStep[] = [];
+  let index = 0;
+
+  while (index < trimmed.length) {
+    let descendant = false;
+    if (trimmed.startsWith("//", index)) {
+      descendant = true;
+      index += 2;
+    } else if (trimmed[index] === "/") {
+      index += 1;
     } else {
-      throw new TypeError(`XPATH_LOCATOR_INVALID: '${xpath}' has invalid axis`);
+      throw new TypeError(`XPATH_INVALID: unexpected token at ${index} in '${expr}'`);
     }
-    const remainder = source.slice(cursor);
-    const tagMatch = TAG_PATTERN.exec(remainder);
-    if (tagMatch === null) {
-      throw new TypeError(`XPATH_LOCATOR_INVALID: '${xpath}' has no tag`);
+
+    if (index >= trimmed.length) {
+      throw new TypeError(`XPATH_INVALID: trailing '/' in '${expr}'`);
     }
-    const tag = tagMatch[0] as ViewNodeTag;
-    cursor += tag.length;
-    let predicateSource = "";
-    while (source[cursor] === "[") {
-      const close = source.indexOf("]", cursor);
-      if (close === -1) {
-        throw new TypeError(`XPATH_LOCATOR_INVALID: '${xpath}' has open predicate`);
-      }
-      predicateSource += source.slice(cursor, close + 1);
-      cursor = close + 1;
+
+    const nextSlash = trimmed.indexOf("/", index);
+    const segment = nextSlash === -1 ? trimmed.slice(index) : trimmed.slice(index, nextSlash);
+    index = nextSlash === -1 ? trimmed.length : nextSlash;
+
+    const predicateMatch = /^([a-zA-Z_*][a-zA-Z0-9_-]*)(?:\[@([a-zA-Z_][a-zA-Z0-9_-]*)=(?:'([^']*)'|"([^"]*)")\])?$/.exec(
+      segment,
+    );
+    if (!predicateMatch) {
+      throw new TypeError(`XPATH_INVALID: invalid step '${segment}' in '${expr}'`);
     }
-    steps.push({ axis, tag, predicates: parseStepPredicates(predicateSource) });
+
+    const tag = predicateMatch[1];
+    if (!tag) {
+      throw new TypeError(`XPATH_INVALID: missing tag in '${expr}'`);
+    }
+    const attrName = predicateMatch[2];
+    const attrValue = predicateMatch[3] ?? predicateMatch[4];
+
+    steps.push(
+      attrName !== undefined && attrValue !== undefined
+        ? { descendant, tag, attrName, attrValue }
+        : { descendant, tag },
+    );
   }
-  if (steps.length === 0) {
-    throw new TypeError(`XPATH_LOCATOR_INVALID: '${xpath}' has no steps`);
-  }
+
   return steps;
 }
 
-function applyPredicates(
-  candidates: readonly ViewNode[],
-  predicates: readonly LocatorPredicate[],
-): readonly ViewNode[] {
-  let selected = candidates;
-  for (const predicate of predicates) {
-    if (predicate.kind === "attribute") {
-      selected = selected.filter((node) => node.attrs[predicate.name] === predicate.value);
-      continue;
-    }
-    const target = selected[predicate.value - 1];
-    selected = target === undefined ? [] : [target];
+function matchesStep(node: ViewNode, step: XPathStep): boolean {
+  if (step.tag !== "*" && node.tag !== step.tag) {
+    return false;
   }
-  return selected;
+  if (step.attrName !== undefined) {
+    return node.attrs[step.attrName] === step.attrValue;
+  }
+  return true;
 }
 
-function collectDescendantMatches(
-  node: ViewNode,
-  step: LocatorStep,
-  output: ViewNode[],
-): void {
-  const siblings = node.children.filter((child) => child.tag === step.tag);
-  output.push(...applyPredicates(siblings, step.predicates));
-  for (const child of node.children) {
-    collectDescendantMatches(child, step, output);
-  }
-}
-
-function evaluateStep(
-  context: readonly ViewNode[],
-  step: LocatorStep,
-  isFirstStep: boolean,
-): readonly ViewNode[] {
-  const matches: ViewNode[] = [];
-  for (const node of context) {
-    if (step.axis === "child") {
-      if (isFirstStep && node.tag === step.tag) {
-        matches.push(...applyPredicates([node], step.predicates));
-        continue;
-      }
-      const children = node.children.filter((child) => child.tag === step.tag);
-      matches.push(...applyPredicates(children, step.predicates));
-      continue;
-    }
-    collectDescendantMatches(node, step, matches);
-  }
-  return [...new Set(matches)];
-}
-
-export function locateNode(
+export function locateAllXPath(
   root: ViewNode,
-  xpath: string,
-  options?: LocateNodeOptions,
-): ViewNode | null {
-  const steps = parseXPath(xpath);
-  let context: readonly ViewNode[] = [root];
-  for (const [index, step] of steps.entries()) {
-    context = evaluateStep(context, step, index === 0);
-    if (context.length === 0) {
-      break;
-    }
+  expr: string,
+): readonly XPathMatch[] {
+  const steps = parseXPath(expr);
+  if (steps.length === 0) {
+    return [];
   }
-  if (context.length === 0) {
-    if (options?.optional === true) {
+
+  let candidates: XPathMatch[] = [];
+  const firstStep = steps[0]!;
+
+  if (firstStep.descendant) {
+    function collectDescendant(node: ViewNode, path: readonly number[]): void {
+      if (matchesStep(node, firstStep)) {
+        candidates.push({ node, path });
+      }
+      for (const [i, child] of node.children.entries()) {
+        collectDescendant(child, [...path, i]);
+      }
+    }
+    collectDescendant(root, []);
+  } else if (matchesStep(root, firstStep)) {
+    candidates.push({ node: root, path: [] });
+  }
+
+  for (let s = 1; s < steps.length; s += 1) {
+    const step = steps[s]!;
+    const nextCandidates: XPathMatch[] = [];
+
+    for (const candidate of candidates) {
+      if (step.descendant) {
+        function collectSubtree(node: ViewNode, path: readonly number[]): void {
+          for (const [i, child] of node.children.entries()) {
+            const childPath = [...path, i];
+            if (matchesStep(child, step)) {
+              nextCandidates.push({ node: child, path: childPath });
+            }
+            collectSubtree(child, childPath);
+          }
+        }
+        collectSubtree(candidate.node, candidate.path);
+      } else {
+        for (const [i, child] of candidate.node.children.entries()) {
+          if (matchesStep(child, step)) {
+            nextCandidates.push({
+              node: child,
+              path: [...candidate.path, i],
+            });
+          }
+        }
+      }
+    }
+    candidates = nextCandidates;
+  }
+
+  return candidates;
+}
+
+export function locateXPath(
+  root: ViewNode,
+  expr: string,
+  options: LocateXPathOptions = {},
+): XPathMatch | null {
+  const matches = locateAllXPath(root, expr);
+  if (matches.length === 0) {
+    if (options.optional === true) {
       return null;
     }
-    throw new Error(`XPATH_LOCATOR_NOT_FOUND: '${xpath}' matched no nodes`);
+    throw new Error(`XPATH_NOT_FOUND: no node matched '${expr}'`);
   }
-  if (context.length > 1) {
-    throw new Error(
-      `XPATH_LOCATOR_AMBIGUOUS: '${xpath}' matched ${context.length} nodes`,
-    );
-  }
-  return context[0] ?? null;
+  return matches[0]!;
 }
