@@ -67,6 +67,15 @@
         "typescript": "^5.8.2",
       },
     },
+    "packages/cli": {
+      "name": "@mw/cli",
+      "version": "1.0.0",
+      "devDependencies": {
+        "@mw/tsconfig": "workspace:*",
+        "@types/bun": "latest",
+        "typescript": "^5.8.2",
+      },
+    },
     "packages/eslint-config": {
       "name": "@mw/eslint-config",
       "version": "1.0.0",
@@ -89,6 +98,24 @@
       },
       "peerDependencies": {
         "eslint": "^9.39.5",
+      },
+    },
+    "packages/kernel": {
+      "name": "@mw/kernel",
+      "version": "1.0.0",
+      "devDependencies": {
+        "@mw/tsconfig": "workspace:*",
+        "@types/bun": "latest",
+        "typescript": "^5.8.2",
+      },
+    },
+    "packages/orm": {
+      "name": "@mw/orm",
+      "version": "1.0.0",
+      "devDependencies": {
+        "@mw/tsconfig": "workspace:*",
+        "@types/bun": "latest",
+        "typescript": "^5.8.2",
       },
     },
     "packages/portal": {
@@ -302,7 +329,13 @@
 
     "@mw/auth": ["@mw/auth@workspace:packages/auth"],
 
+    "@mw/cli": ["@mw/cli@workspace:packages/cli"],
+
     "@mw/eslint-config": ["@mw/eslint-config@workspace:packages/eslint-config"],
+
+    "@mw/kernel": ["@mw/kernel@workspace:packages/kernel"],
+
+    "@mw/orm": ["@mw/orm@workspace:packages/orm"],
 
     "@mw/portal": ["@mw/portal@workspace:packages/portal"],
 
