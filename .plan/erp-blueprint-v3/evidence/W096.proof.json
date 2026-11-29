@@ -3,13 +3,13 @@
   "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W5/W096",
   "code": "W096",
   "parent_proof_hashes": [
-    "fd5d3a8768363921313450cdf4b801e07e58f785189c6c8acf17875f6389a70f"
+    "9fbad98852544ef2d939fe0c5bc239202ad54894729a686051bbb6e37c7d5483"
   ],
   "commands": [
     {
       "cmd": "bun test packages/web-runtime/tests/fields-get-api.test.ts",
       "exit_code": 0,
-      "duration_ms": 405,
+      "duration_ms": 276,
       "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
@@ -30,6 +30,6 @@
   "commit_sha": null,
   "model_tier": "standard",
   "agent_runtime": "cli",
-  "verified_at": "2026-11-29T11:32:57.673Z",
-  "envelope_sha256": "96a0c9b7f94e85e0d64e146f80531381566633163788618343e6d5d193a632b6"
+  "verified_at": "2026-11-29T11:57:58.795Z",
+  "envelope_sha256": "b1dd85759684e7f0ec310e0a8263b5a36fbb9a25f4a37d88f67438ffb2d4eaa3"
 }
