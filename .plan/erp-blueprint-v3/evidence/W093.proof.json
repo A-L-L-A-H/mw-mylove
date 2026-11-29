@@ -9,16 +9,13 @@
     {
       "cmd": "bun test packages/modules/tests/operation-lock.test.ts",
       "exit_code": 0,
-      "duration_ms": 299,
+      "duration_ms": 411,
       "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
     }
   ],
-  "diff_files": [
-    "packages/modules/src/operation-lock.ts",
-    "packages/modules/tests/operation-lock.test.ts"
-  ],
+  "diff_files": [],
   "owner_files_verified": true,
   "acceptance_criteria_state": [
     {
@@ -33,6 +30,6 @@
   "commit_sha": null,
   "model_tier": "deep",
   "agent_runtime": "cli",
-  "verified_at": "2026-11-29T09:17:08.228Z",
-  "envelope_sha256": "b5bc6f2f7606898b932a59ea5e0db58da6159f7d12e471701f4135da9b59b42c"
+  "verified_at": "2026-11-29T11:57:41.266Z",
+  "envelope_sha256": "5c635f704fe02e4b8be9b80065b6e5ad57d796d3eab1c389943f470848352580"
 }
