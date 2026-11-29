@@ -16,6 +16,7 @@ export type FieldType =
   | "json";
 
 export interface FieldOptions {
+  readonly help?: string;
   readonly label?: string;
   readonly required?: boolean;
   readonly readonly?: boolean;
