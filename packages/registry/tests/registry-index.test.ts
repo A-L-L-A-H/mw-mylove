@@ -7,7 +7,7 @@ describe("registry-index (W036)", () => {
   test("index lookup by model name returns descriptor", () => {
     const course = defineModel({
       name: "academy.course",
-      fields: { title: fields.Char({ required: true }) },
+      fields: { title: fields.char({ required: true }) },
     });
 
     const registry = buildModelFieldRegistry([course]);
@@ -52,7 +52,7 @@ describe("registry-index (W036)", () => {
 
     const session = defineModel({
       name: "academy.session",
-      fields: { course_id: fields.Many2one("academy.course") },
+      fields: { course_id: fields.many2one("academy.course") },
     });
 
     const registry = buildModelFieldRegistry([course, session]);

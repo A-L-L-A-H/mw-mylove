@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W036",
+  "code": "W036",
+  "parent_proof_hashes": [
+    "9ecca67d76f75ffb5710909ae6a6d465be152c50ff96901307f53857c33f62c5"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/registry/tests/registry-index.test.ts",
+      "exit_code": 0,
+      "duration_ms": 476,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/registry/tests/registry-index.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W2.3 index lookup by model name returns descriptor",
+      "satisfied": true
+    },
+    {
+      "criterion": "W2.3 missing model returns undefined",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:10:23.740Z",
+  "envelope_sha256": "bf8ce2dd553938812eae9694788251bbb59aecac15bf7fdd707c9d00b2205a00"
+}
