@@ -197,7 +197,7 @@ export function ExploreWorkbench({
             <Input
               id="corpus-query"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event: { target: { value: string } }) => setQuery(event.target.value)}
             />
           </Field>
           <div className="field-actions">
@@ -232,7 +232,7 @@ export function ExploreWorkbench({
               dir="rtl"
               rows={3}
               value={arabicText}
-              onChange={(event) => setArabicText(event.target.value)}
+              onChange={(event: { target: { value: string } }) => setArabicText(event.target.value)}
             />
           </Field>
           <div className="field-actions">
@@ -265,7 +265,7 @@ export function ExploreWorkbench({
             <Input
               id="mtime-input"
               value={timestamp}
-              onChange={(event) => setTimestamp(event.target.value)}
+              onChange={(event: { target: { value: string } }) => setTimestamp(event.target.value)}
               placeholder="2026-11-28T12:00:00Z"
             />
           </Field>
@@ -299,7 +299,7 @@ export function ExploreWorkbench({
             <Input
               id="poster-title"
               value={posterTitle}
-              onChange={(event) => setPosterTitle(event.target.value)}
+              onChange={(event: { target: { value: string } }) => setPosterTitle(event.target.value)}
             />
           </Field>
           <Field label={copy.subtitle} htmlFor="poster-subtitle">
@@ -307,7 +307,7 @@ export function ExploreWorkbench({
               id="poster-subtitle"
               rows={3}
               value={posterSubtitle}
-              onChange={(event) => setPosterSubtitle(event.target.value)}
+              onChange={(event: { target: { value: string } }) => setPosterSubtitle(event.target.value)}
             />
           </Field>
           <div className="field-actions">
