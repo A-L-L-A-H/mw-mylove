@@ -1268,8 +1268,8 @@
       "kind": "task",
       "title": "W4.9 Implement rollback manager",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "deep",
         "risk_tier": "R3",
         "attempts": 0
@@ -1332,7 +1332,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W092"
+        "taskos_code": "W092",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W092.proof.json"
       }
     },
     {
