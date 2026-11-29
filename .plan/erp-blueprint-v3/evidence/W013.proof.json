@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W0/W013",
+  "code": "W013",
+  "parent_proof_hashes": [
+    "91dcdeac6dbce8479534b17eab52e99140c85ec7695e622c4c6a42b05b519e0c"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test tests/docs/odoo-source-pin.test.ts",
+      "exit_code": 0,
+      "duration_ms": 483,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W0.7 doc records 40-character commit SHA",
+      "satisfied": true
+    },
+    {
+      "criterion": "W0.7 test asserts SHA regex match",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "antigravity-coordinator",
+  "verified_at": "2026-11-29T04:07:28.688Z",
+  "envelope_sha256": "eaff817027d3db16b3098ddef3729266eff6444c48a2d331fef1f603830bf376"
+}
