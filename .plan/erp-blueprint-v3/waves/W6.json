@@ -208,8 +208,8 @@
       "kind": "task",
       "title": "W6.2 Implement transition engine",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
@@ -264,7 +264,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W118"
+        "taskos_code": "W118",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W118.proof.json"
       }
     },
     {
