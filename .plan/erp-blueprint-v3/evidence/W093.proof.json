@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W093",
+  "code": "W093",
+  "parent_proof_hashes": [
+    "3f9cee42b8662fbf0d966e18f64063be899fd223572cca46a4bc6bd6e22d3443"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/modules/tests/operation-lock.test.ts",
+      "exit_code": 0,
+      "duration_ms": 299,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/modules/src/operation-lock.ts",
+    "packages/modules/tests/operation-lock.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W4.9 second install on same database rejected",
+      "satisfied": true
+    },
+    {
+      "criterion": "W4.9 lock timeout returns MODULE_OP_BUSY",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "deep",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T09:17:08.228Z",
+  "envelope_sha256": "b5bc6f2f7606898b932a59ea5e0db58da6159f7d12e471701f4135da9b59b42c"
+}
