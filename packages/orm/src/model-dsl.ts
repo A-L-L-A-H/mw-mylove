@@ -1,19 +1,19 @@
 export type FieldType =
-  | "Char"
-  | "Text"
-  | "Integer"
-  | "Float"
-  | "Boolean"
-  | "Date"
-  | "Datetime"
-  | "Monetary"
-  | "Selection"
-  | "Many2one"
-  | "One2many"
-  | "Many2many"
-  | "Binary"
-  | "Html"
-  | "Json";
+  | "char"
+  | "text"
+  | "integer"
+  | "float"
+  | "boolean"
+  | "date"
+  | "datetime"
+  | "monetary"
+  | "selection"
+  | "many2one"
+  | "one2many"
+  | "many2many"
+  | "binary"
+  | "html"
+  | "json";
 
 export interface FieldOptions {
   readonly label?: string;
@@ -44,7 +44,7 @@ export interface FieldDescriptor {
   readonly options: FieldOptions;
 }
 
-export type FieldShorthand = FieldType | FieldDescriptor;
+export type FieldShorthand = FieldType | FieldDescriptor | string;
 
 export interface ModelConstraint {
   readonly name: string;
@@ -74,6 +74,38 @@ export interface ModelDescriptor {
 
 const VALID_MODEL_NAME = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)*$/;
 
+const FIELD_TYPE_ALIASES: Record<string, FieldType> = {
+  Char: "char",
+  TEXT: "text",
+  Text: "text",
+  INTEGER: "integer",
+  Integer: "integer",
+  FLOAT: "float",
+  Float: "float",
+  BOOLEAN: "boolean",
+  Boolean: "boolean",
+  DATE: "date",
+  Date: "date",
+  DATETIME: "datetime",
+  Datetime: "datetime",
+  MONETARY: "monetary",
+  Monetary: "monetary",
+  SELECTION: "selection",
+  Selection: "selection",
+  MANY2ONE: "many2one",
+  Many2one: "many2one",
+  ONE2MANY: "one2many",
+  One2many: "one2many",
+  MANY2MANY: "many2many",
+  Many2many: "many2many",
+  BINARY: "binary",
+  Binary: "binary",
+  HTML: "html",
+  Html: "html",
+  JSON: "json",
+  Json: "json",
+};
+
 export class ModelDslError extends Error {
   readonly code: string;
 
@@ -84,6 +116,17 @@ export class ModelDslError extends Error {
   }
 }
 
+function toFieldType(input: string): FieldType {
+  const normalized = FIELD_TYPE_ALIASES[input];
+  if (!normalized) {
+    throw new ModelDslError(
+      "INVALID_FIELD_TYPE",
+      `Unknown field type "${input}". Valid types: ${Object.keys(FIELD_TYPE_ALIASES).join(", ")}`,
+    );
+  }
+  return normalized;
+}
+
 export function field(type: FieldType, options: FieldOptions = {}): FieldDescriptor {
   return {
     type,
@@ -92,32 +135,29 @@ export function field(type: FieldType, options: FieldOptions = {}): FieldDescrip
 }
 
 export const fields = {
-  Char: (options?: FieldOptions): FieldDescriptor => field("Char", options),
-  Text: (options?: FieldOptions): FieldDescriptor => field("Text", options),
-  Integer: (options?: FieldOptions): FieldDescriptor => field("Integer", options),
-  Float: (options?: FieldOptions): FieldDescriptor => field("Float", options),
-  Boolean: (options?: FieldOptions): FieldDescriptor => field("Boolean", options),
-  Date: (options?: FieldOptions): FieldDescriptor => field("Date", options),
-  Datetime: (options?: FieldOptions): FieldDescriptor => field("Datetime", options),
-  Monetary: (options?: FieldOptions): FieldDescriptor => field("Monetary", options),
-  Selection: (options?: FieldOptions): FieldDescriptor => field("Selection", options),
-  Many2one: (comodel: string, options?: FieldOptions): FieldDescriptor =>
-    field("Many2one", { ...options, comodel }),
-  One2many: (
-    comodel: string,
-    inverseName: string,
-    options?: FieldOptions,
-  ): FieldDescriptor => field("One2many", { ...options, comodel, inverseName }),
-  Many2many: (comodel: string, options?: FieldOptions): FieldDescriptor =>
-    field("Many2many", { ...options, comodel }),
-  Binary: (options?: FieldOptions): FieldDescriptor => field("Binary", options),
-  Html: (options?: FieldOptions): FieldDescriptor => field("Html", options),
-  Json: (options?: FieldOptions): FieldDescriptor => field("Json", options),
+  char: (options?: FieldOptions): FieldDescriptor => field("char", options),
+  text: (options?: FieldOptions): FieldDescriptor => field("text", options),
+  integer: (options?: FieldOptions): FieldDescriptor => field("integer", options),
+  float: (options?: FieldOptions): FieldDescriptor => field("float", options),
+  boolean: (options?: FieldOptions): FieldDescriptor => field("boolean", options),
+  date: (options?: FieldOptions): FieldDescriptor => field("date", options),
+  datetime: (options?: FieldOptions): FieldDescriptor => field("datetime", options),
+  monetary: (options?: FieldOptions): FieldDescriptor => field("monetary", options),
+  selection: (options?: FieldOptions): FieldDescriptor => field("selection", options),
+  many2one: (comodel: string, options?: FieldOptions): FieldDescriptor =>
+    field("many2one", { ...options, comodel }),
+  one2many: (comodel: string, inverseName: string, options?: FieldOptions): FieldDescriptor =>
+    field("one2many", { ...options, comodel, inverseName }),
+  many2many: (comodel: string, options?: FieldOptions): FieldDescriptor =>
+    field("many2many", { ...options, comodel }),
+  binary: (options?: FieldOptions): FieldDescriptor => field("binary", options),
+  html: (options?: FieldOptions): FieldDescriptor => field("html", options),
+  json: (options?: FieldOptions): FieldDescriptor => field("json", options),
 } as const;
 
 export function normalizeFieldShorthand(spec: FieldShorthand): FieldDescriptor {
   if (typeof spec === "string") {
-    return field(spec);
+    return field(toFieldType(spec));
   }
   return {
     type: spec.type,
@@ -130,6 +170,13 @@ export function defineModel(input: ModelDefinitionInput): ModelDescriptor {
     throw new ModelDslError(
       "INVALID_MODEL_NAME",
       `Invalid model name "${input.name}": must be lowercase dot-separated identifiers starting with a letter`,
+    );
+  }
+
+  if (/^\d/.test(input.name)) {
+    throw new ModelDslError(
+      "INVALID_MODEL_NAME",
+      `Invalid model name "${input.name}": must not start with a digit`,
     );
   }
 
