@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W0/W006",
+  "code": "W006",
+  "parent_proof_hashes": [
+    "55fc69ef1493c6bd305f0ac0005cf62b3b10c8e9b0d5c6e0b029b21e3c8ba2dc"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/control-plane/tests/tenancy-mode.test.ts",
+      "exit_code": 0,
+      "duration_ms": 311,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W0.3 enum exposes db_per_tenant and shared_db_rls",
+      "satisfied": true
+    },
+    {
+      "criterion": "W0.3 mixed mode input throws TENANCY_MODE_CONFLICT",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:05:07.036Z",
+  "envelope_sha256": "e3889d723881130ef4cffb9d603c4df2e316285b09c3a1acece02b634da8226e"
+}
