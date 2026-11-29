@@ -11,8 +11,6 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@moonwitness/assets": "file:../../../mw-design/packages/assets",
-    "@moonwitness/ui": "file:../../../mw-design/packages/ui",
     "@mw/portal": "workspace:*",
     "@mw/seo": "workspace:*",
     "@mw/sla": "workspace:*",
