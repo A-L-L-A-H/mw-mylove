@@ -1,5 +1,6 @@
 import { describe, it, expect } from "bun:test";
-import { createLogger, formatLogLine, redact, LogContext } from "../src/logger.ts";
+import type { LogContext } from "../src/logger.ts";
+import { createLogger, formatLogLine, redact } from "../src/logger.ts";
 
 const CONTEXT: LogContext = {
   request_id: "01JREQ0001",

@@ -44,7 +44,11 @@ describe("AttachmentStore", () => {
 
   test("defaults mimeType and size", () => {
     const store = new AttachmentStore();
-    const record = store.register({ name: "raw.bin", checksum: CHECKSUM, backend: "s3" });
+    const record = store.register({
+      name: "raw.bin",
+      checksum: CHECKSUM,
+      backend: "s3",
+    });
     expect(record.mimeType).toBe("application/octet-stream");
     expect(record.size).toBe(0);
   });

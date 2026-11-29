@@ -1,5 +1,8 @@
 export class DiscoveryError extends Error {
-  constructor(readonly code: string, message: string) {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
     super(message);
     this.name = "DiscoveryError";
   }
@@ -21,21 +24,36 @@ function parseManifestJson(path: string, raw: string): ManifestData {
   try {
     parsed = JSON.parse(raw);
   } catch {
-    throw new DiscoveryError("MANIFEST_PARSE_FAILED", `MANIFEST_PARSE_FAILED: manifest is not valid JSON: ${path}`);
+    throw new DiscoveryError(
+      "MANIFEST_PARSE_FAILED",
+      `MANIFEST_PARSE_FAILED: manifest is not valid JSON: ${path}`,
+    );
   }
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
-    throw new DiscoveryError("MANIFEST_PARSE_FAILED", `MANIFEST_PARSE_FAILED: manifest must be an object: ${path}`);
+    throw new DiscoveryError(
+      "MANIFEST_PARSE_FAILED",
+      `MANIFEST_PARSE_FAILED: manifest must be an object: ${path}`,
+    );
   }
   const record = parsed as Record<string, unknown>;
   if (typeof record.name !== "string" || !record.name) {
-    throw new DiscoveryError("MANIFEST_NAME_INVALID", `MANIFEST_NAME_INVALID: manifest name must be non-empty string: ${path}`);
+    throw new DiscoveryError(
+      "MANIFEST_NAME_INVALID",
+      `MANIFEST_NAME_INVALID: manifest name must be non-empty string: ${path}`,
+    );
   }
   if (typeof record.version !== "string" || !record.version) {
-    throw new DiscoveryError("MANIFEST_VERSION_INVALID", `MANIFEST_VERSION_INVALID: manifest version must be non-empty string: ${path}`);
+    throw new DiscoveryError(
+      "MANIFEST_VERSION_INVALID",
+      `MANIFEST_VERSION_INVALID: manifest version must be non-empty string: ${path}`,
+    );
   }
   const depends = record.depends;
   if (depends !== undefined && !Array.isArray(depends)) {
-    throw new DiscoveryError("MANIFEST_DEPENDS_INVALID", `MANIFEST_DEPENDS_INVALID: depends must be an array: ${path}`);
+    throw new DiscoveryError(
+      "MANIFEST_DEPENDS_INVALID",
+      `MANIFEST_DEPENDS_INVALID: depends must be an array: ${path}`,
+    );
   }
   return {
     name: record.name,
@@ -55,7 +73,10 @@ export function readManifest(path: string, rawJson: string): ManifestData {
 export class PackageScanner {
   constructor(private readonly trustedRoots: string[]) {
     if (trustedRoots.length === 0) {
-      throw new DiscoveryError("TRUSTED_ROOTS_EMPTY", "TRUSTED_ROOTS_EMPTY: at least one trusted root required");
+      throw new DiscoveryError(
+        "TRUSTED_ROOTS_EMPTY",
+        "TRUSTED_ROOTS_EMPTY: at least one trusted root required",
+      );
     }
   }
 
@@ -66,22 +87,27 @@ export class PackageScanner {
       .filter((candidate) => {
         const resolved = resolveSegments(candidate);
         return normalizedRoots.some(
-          (root) => resolved === root || resolved.startsWith(root + "/"),
+          (root) => resolved === root || resolved.startsWith(`${root}/`),
         );
       })
       .sort();
   }
 
-  discover(candidates: { path: string; manifestJson: string }[]): DiscoveredPackage[] {
+  discover(
+    candidates: { path: string; manifestJson: string }[],
+  ): DiscoveredPackage[] {
     const trusted = this.trustedPaths(candidates.map((c) => c.path));
     return candidates
       .filter((c) => trusted.includes(resolveSegments(c.path)))
-      .map((c) => ({ path: c.path, manifest: parseManifestJson(c.path, c.manifestJson) }));
+      .map((c) => ({
+        path: c.path,
+        manifest: parseManifestJson(c.path, c.manifestJson),
+      }));
   }
 }
 
 function normalize(path: string): string {
-  return path.replace(/\\/g, "/").replace(/\/+/g, "/").replace(/\/$/, "");
+  return path.replaceAll("\\", "/").replaceAll(/\/+/g, "/").replace(/\/$/, "");
 }
 
 function resolveSegments(path: string): string {

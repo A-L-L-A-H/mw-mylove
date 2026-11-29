@@ -1,8 +1,15 @@
 import { describe, expect, test } from "bun:test";
-import { AccessEvaluator, AccessEvalError } from "../src/ir-access-evaluator.ts";
+import {
+  AccessEvaluator,
+  AccessEvalError,
+} from "../src/ir-access-evaluator.ts";
 import type { AccessRow } from "../src/ir-access-parser.ts";
 
-const grant = (model: string, group: string, operations: AccessRow["operations"]): AccessRow => ({
+const grant = (
+  model: string,
+  group: string,
+  operations: AccessRow["operations"],
+): AccessRow => ({
   model,
   group,
   operations,
@@ -27,7 +34,9 @@ describe("ir-access-evaluator (W064)", () => {
     const evaluator = new AccessEvaluator();
     evaluator.addGrant(grant("res.partner", "readers", ["r"]));
     evaluator.addGrant(grant("res.partner", "admins", ["d"]));
-    expect(evaluator.check("res.partner", "r", ["admins", "readers"])).toBe(true);
+    expect(evaluator.check("res.partner", "r", ["admins", "readers"])).toBe(
+      true,
+    );
     expect(evaluator.check("res.partner", "d", ["admins", "other"])).toBe(true);
   });
 
@@ -41,7 +50,9 @@ describe("ir-access-evaluator (W064)", () => {
     });
 
     expect(evaluator.check("res.partner", "d", ["users"])).toBe(true);
-    expect(evaluator.check("res.partner", "d", ["users", "restricted"])).toBe(false);
+    expect(evaluator.check("res.partner", "d", ["users", "restricted"])).toBe(
+      false,
+    );
   });
 
   test("global rule applies to all groups when list empty", () => {
@@ -57,8 +68,12 @@ describe("ir-access-evaluator (W064)", () => {
 
   test("assertAllowed throws ACCESS_DENIED", () => {
     const evaluator = new AccessEvaluator();
-    expect(() => evaluator.assertAllowed("m", "r", ["g"])).toThrow(AccessEvalError);
-    expect(() => evaluator.assertAllowed("m", "r", ["g"])).toThrow("ACCESS_DENIED");
+    expect(() => evaluator.assertAllowed("m", "r", ["g"])).toThrow(
+      AccessEvalError,
+    );
+    expect(() => evaluator.assertAllowed("m", "r", ["g"])).toThrow(
+      "ACCESS_DENIED",
+    );
   });
 
   test("different models do not cross-match", () => {

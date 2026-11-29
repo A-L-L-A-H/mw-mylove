@@ -22,7 +22,9 @@ export async function introspectSchema(
   conn: IntrospectionConnection,
 ): Promise<readonly TableInfo[]> {
   const rows = (await conn.query(
-    "SELECT table_name, column_name, data_type FROM information_schema.columns ORDER BY table_name, ordinal_position",
+    "SELECT table_name, column_name, data_type " +
+      "FROM information_schema.columns " +
+      "ORDER BY table_name, ordinal_position",
   )) as readonly IntrospectionRow[];
 
   const tables = new Map<string, ColumnInfo[]>();

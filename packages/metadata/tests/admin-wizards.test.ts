@@ -23,9 +23,9 @@ describe("ModuleListRefreshWizard", () => {
 
   test("rejects addon without version", () => {
     const wizard = new ModuleListRefreshWizard();
-    expect(() =>
-      wizard.refresh([{ name: "sale", version: "" }]),
-    ).toThrow("ADDON_ROW_INVALID");
+    expect(() => wizard.refresh([{ name: "sale", version: "" }])).toThrow(
+      "ADDON_ROW_INVALID",
+    );
   });
 
   test("re-refresh overwrites existing addon", () => {

@@ -1,6 +1,15 @@
 import { describe, expect, test } from "bun:test";
-import { createInMemoryStorage, createRecord, readRecord, unlinkRecord } from "../src/crud-single.ts";
-import { executeLink, executeUnlink, executeDelete, executeClear } from "../src/relation-commands.ts";
+import {
+  createInMemoryStorage,
+  createRecord,
+  readRecord,
+} from "../src/crud-single.ts";
+import {
+  executeLink,
+  executeUnlink,
+  executeDelete,
+  executeClear,
+} from "../src/relation-commands.ts";
 import { defineModel, fields } from "../src/model-dsl.ts";
 
 describe("relation-commands (W040)", () => {
@@ -20,8 +29,12 @@ describe("relation-commands (W040)", () => {
       },
     });
 
-    const instructor1 = createRecord(storage, partnerModel, "res.partner", { name: "John" });
-    const instructor2 = createRecord(storage, partnerModel, "res.partner", { name: "Jane" });
+    const instructor1 = createRecord(storage, partnerModel, "res.partner", {
+      name: "John",
+    });
+    const instructor2 = createRecord(storage, partnerModel, "res.partner", {
+      name: "Jane",
+    });
 
     const course = createRecord(storage, courseModel, "academy.course", {
       title: "Math",
@@ -29,7 +42,13 @@ describe("relation-commands (W040)", () => {
     });
 
     // Link to new instructor
-    const result = executeLink(storage, "academy.course", course.id, "instructor_id", [instructor2.id]);
+    const result = executeLink(
+      storage,
+      "academy.course",
+      course.id,
+      "instructor_id",
+      [instructor2.id],
+    );
 
     expect(result.changed).toBe(true);
 
@@ -37,7 +56,11 @@ describe("relation-commands (W040)", () => {
     expect(updated?.instructor_id).toBe(instructor2.id);
 
     // Original instructor unchanged
-    const originalInstructor = readRecord(storage, "res.partner", instructor1.id);
+    const originalInstructor = readRecord(
+      storage,
+      "res.partner",
+      instructor1.id,
+    );
     expect(originalInstructor?.name).toBe("John");
   });
 
@@ -57,13 +80,20 @@ describe("relation-commands (W040)", () => {
       },
     });
 
-    const instructor = createRecord(storage, partnerModel, "res.partner", { name: "John" });
+    const instructor = createRecord(storage, partnerModel, "res.partner", {
+      name: "John",
+    });
     const course = createRecord(storage, courseModel, "academy.course", {
       title: "Math",
       instructor_id: instructor.id,
     });
 
-    const result = executeUnlink(storage, "academy.course", course.id, "instructor_id");
+    const result = executeUnlink(
+      storage,
+      "academy.course",
+      course.id,
+      "instructor_id",
+    );
 
     expect(result.changed).toBe(true);
 
@@ -91,10 +121,21 @@ describe("relation-commands (W040)", () => {
       },
     });
 
-    const course = createRecord(storage, courseModel, "academy.course", { title: "Math 101" });
-    const session1 = createRecord(storage, sessionModel, "academy.session", { name: "Session 1", course_id: course.id });
-    const session2 = createRecord(storage, sessionModel, "academy.session", { name: "Session 2", course_id: course.id });
-    const session3 = createRecord(storage, sessionModel, "academy.session", { name: "Session 3", course_id: 999 });
+    const course = createRecord(storage, courseModel, "academy.course", {
+      title: "Math 101",
+    });
+    const session1 = createRecord(storage, sessionModel, "academy.session", {
+      name: "Session 1",
+      course_id: course.id,
+    });
+    const session2 = createRecord(storage, sessionModel, "academy.session", {
+      name: "Session 2",
+      course_id: course.id,
+    });
+    const session3 = createRecord(storage, sessionModel, "academy.session", {
+      name: "Session 3",
+      course_id: 999,
+    });
 
     // Delete course (target) with cascade - should delete sessions pointing to it
     const result = executeDelete(
@@ -137,11 +178,24 @@ describe("relation-commands (W040)", () => {
       },
     });
 
-    const course = createRecord(storage, courseModel, "academy.course", { title: "Math 101" });
-    const session = createRecord(storage, sessionModel, "academy.session", { name: "Session 1", course_id: course.id });
+    const course = createRecord(storage, courseModel, "academy.course", {
+      title: "Math 101",
+    });
+    const session = createRecord(storage, sessionModel, "academy.session", {
+      name: "Session 1",
+      course_id: course.id,
+    });
 
     expect(() =>
-      executeDelete(storage, "academy.course", [course.id], "restrict", "course_id", "academy.session", session.id),
+      executeDelete(
+        storage,
+        "academy.course",
+        [course.id],
+        "restrict",
+        "course_id",
+        "academy.session",
+        session.id,
+      ),
     ).toThrow("Cannot delete academy.course record");
   });
 
@@ -161,10 +215,23 @@ describe("relation-commands (W040)", () => {
       },
     });
 
-    const course = createRecord(storage, courseModel, "academy.course", { title: "Math 101" });
-    const session = createRecord(storage, sessionModel, "academy.session", { name: "Session 1", course_id: course.id });
+    const course = createRecord(storage, courseModel, "academy.course", {
+      title: "Math 101",
+    });
+    const session = createRecord(storage, sessionModel, "academy.session", {
+      name: "Session 1",
+      course_id: course.id,
+    });
 
-    executeDelete(storage, "academy.course", [course.id], "set null", "course_id", "academy.session", session.id);
+    executeDelete(
+      storage,
+      "academy.course",
+      [course.id],
+      "set null",
+      "course_id",
+      "academy.session",
+      session.id,
+    );
 
     const sessionRecord = readRecord(storage, "academy.session", session.id);
     expect(sessionRecord?.course_id).toBeNull();

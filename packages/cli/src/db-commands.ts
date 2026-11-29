@@ -15,10 +15,12 @@ export interface CliContext {
   readonly backups: Set<string>;
 }
 
-export async function createCliContext(config: DbConfig): Promise<CliContext> {
-  validateDbConfig(config);
-  const pool = openPool(config);
-  return { pool, tables: new Map(), backups: new Set() };
+export function createCliContext(config: DbConfig): Promise<CliContext> {
+  return Promise.resolve().then(() => {
+    validateDbConfig(config);
+    const pool = openPool(config);
+    return { pool, tables: new Map(), backups: new Set() };
+  });
 }
 
 export async function destroyCliContext(ctx: CliContext): Promise<void> {
@@ -30,42 +32,44 @@ export interface InitResult {
   readonly tablesCreated: number;
 }
 
-export async function dbInit(ctx: CliContext): Promise<InitResult> {
-  if (ctx.tables.size > 0) {
-    throw new ApplicationError(
-      "CONFLICT",
-      "CONFLICT: database already initialized",
-      {
-        tables: [...ctx.tables.keys()],
-      },
-    );
-  }
+export function dbInit(ctx: CliContext): Promise<InitResult> {
+  return Promise.resolve().then(() => {
+    if (ctx.tables.size > 0) {
+      throw new ApplicationError(
+        "CONFLICT",
+        "CONFLICT: database already initialized",
+        {
+          tables: [...ctx.tables.keys()],
+        },
+      );
+    }
 
-  const migrationLedger: TableRecord = {
-    name: "_migration_ledger",
-    columns: [
-      { name: "id", type: "integer" },
-      { name: "name", type: "text" },
-      { name: "applied_at", type: "timestamp with time zone" },
-    ],
-  };
+    const migrationLedger: TableRecord = {
+      name: "_migration_ledger",
+      columns: [
+        { name: "id", type: "integer" },
+        { name: "name", type: "text" },
+        { name: "applied_at", type: "timestamp with time zone" },
+      ],
+    };
 
-  const schemaVersion: TableRecord = {
-    name: "_schema_version",
-    columns: [{ name: "version", type: "integer" }],
-  };
+    const schemaVersion: TableRecord = {
+      name: "_schema_version",
+      columns: [{ name: "version", type: "integer" }],
+    };
 
-  ctx.tables.set(migrationLedger.name, migrationLedger);
-  ctx.tables.set(schemaVersion.name, schemaVersion);
+    ctx.tables.set(migrationLedger.name, migrationLedger);
+    ctx.tables.set(schemaVersion.name, schemaVersion);
 
-  return { success: true, tablesCreated: ctx.tables.size };
+    return { success: true, tablesCreated: ctx.tables.size };
+  });
 }
 
 function createIntrospectionConnection(
   ctx: CliContext,
 ): IntrospectionConnection {
   return {
-    query: async (sql: string) => {
+    query(sql: string): Promise<unknown[]> {
       if (sql.includes("information_schema.columns")) {
         const rows: {
           table_name: string;
@@ -81,19 +85,19 @@ function createIntrospectionConnection(
             });
           }
         }
-        return rows;
+        return Promise.resolve(rows);
       }
       if (sql.includes("_migration_ledger") && sql.includes("INSERT")) {
-        return [];
+        return Promise.resolve([]);
       }
       if (sql.includes("_migration_ledger") && sql.includes("SELECT")) {
         const backupName = sql.match(/backup:([^'"]+)/)?.[1];
         if (backupName && ctx.tables.has("_migration_ledger")) {
-          return [{ name: `backup:${backupName}` }];
+          return Promise.resolve([{ name: `backup:${backupName}` }]);
         }
-        return [];
+        return Promise.resolve([]);
       }
-      return [];
+      return Promise.resolve([]);
     },
   };
 }

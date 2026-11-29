@@ -15,7 +15,7 @@ describe("principal type", () => {
 
     expect(principal.resolveGroupIds()).toEqual([1, 2]);
     expect(principal.resolveActiveCompanies()).toEqual([1, 3]);
- expect(principal.login).toBe("admin");
+    expect(principal.login).toBe("admin");
     expect(principal.id).toBe(1);
   });
 

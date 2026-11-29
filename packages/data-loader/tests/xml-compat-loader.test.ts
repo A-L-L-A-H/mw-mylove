@@ -26,31 +26,43 @@ describe("parseXmlRecords", () => {
 
   test("unsupported XML element fails load", () => {
     const bad = `<odoo><data><template id="t"/><record id="r" model="m"><field name="a">1</field></record></data></odoo>`;
-    expect(() => parseXmlRecords(bad, "/data/bad.xml")).toThrow("XML_ELEMENT_UNSUPPORTED");
+    expect(() => parseXmlRecords(bad, "/data/bad.xml")).toThrow(
+      "XML_ELEMENT_UNSUPPORTED",
+    );
   });
 
   test("unsupported element inside record fails", () => {
     const bad = `<odoo><data><record id="r" model="m"><delete model="m"/></record></data></odoo>`;
-    expect(() => parseXmlRecords(bad, "/data/bad.xml")).toThrow("XML_ELEMENT_UNSUPPORTED");
+    expect(() => parseXmlRecords(bad, "/data/bad.xml")).toThrow(
+      "XML_ELEMENT_UNSUPPORTED",
+    );
   });
 
   test("missing container fails", () => {
-    expect(() => parseXmlRecords("<records/>", "/data/bad.xml")).toThrow("XML_CONTAINER_MISSING");
+    expect(() => parseXmlRecords("<records/>", "/data/bad.xml")).toThrow(
+      "XML_CONTAINER_MISSING",
+    );
   });
 
   test("record without id fails", () => {
     const bad = `<odoo><data><record model="m"><field name="a">1</field></record></data></odoo>`;
-    expect(() => parseXmlRecords(bad, "/data/bad.xml")).toThrow("XML_RECORD_INCOMPLETE");
+    expect(() => parseXmlRecords(bad, "/data/bad.xml")).toThrow(
+      "XML_RECORD_INCOMPLETE",
+    );
   });
 
   test("field without name fails", () => {
     const bad = `<odoo><data><record id="r" model="m"><field>1</field></record></data></odoo>`;
-    expect(() => parseXmlRecords(bad, "/data/bad.xml")).toThrow("XML_FIELD_NAME_MISSING");
+    expect(() => parseXmlRecords(bad, "/data/bad.xml")).toThrow(
+      "XML_FIELD_NAME_MISSING",
+    );
   });
 
   test("malformed XML fails", () => {
     const bad = `<odoo><data><record id="r" model="m"></data></odoo>`;
-    expect(() => parseXmlRecords(bad, "/data/bad.xml")).toThrow("XML_MALFORMED");
+    expect(() => parseXmlRecords(bad, "/data/bad.xml")).toThrow(
+      "XML_MALFORMED",
+    );
   });
 
   test("entities are decoded in field values", () => {

@@ -18,10 +18,10 @@ export function createConstraintViolation(
   constraintName: string,
   table: string,
   columns: readonly string[],
-  detail?: string
+  detail?: string,
 ): ConstraintViolation {
   const error = new Error(
-    `constraint violation: ${constraintName} on ${table} (${columns.join(", ")})`
+    `constraint violation: ${constraintName} on ${table} (${columns.join(", ")})`,
   ) as ConstraintViolation;
   error.name = "ConstraintViolation";
   error.code = "CONSTRAINT_VIOLATION";
@@ -32,11 +32,19 @@ export function createConstraintViolation(
   return error;
 }
 
-export function isConstraintViolation(error: unknown): error is ConstraintViolation {
-  return error instanceof Error && (error as ConstraintViolation).code === "CONSTRAINT_VIOLATION";
+export function isConstraintViolation(
+  error: unknown,
+): error is ConstraintViolation {
+  return (
+    error instanceof Error &&
+    (error as ConstraintViolation).code === "CONSTRAINT_VIOLATION"
+  );
 }
 
-export function buildUniqueConstraintName(table: string, columns: readonly string[]): string {
+export function buildUniqueConstraintName(
+  table: string,
+  columns: readonly string[],
+): string {
   return `uniq_${table}_${columns.join("_")}`;
 }
 
@@ -47,14 +55,17 @@ export function buildCheckConstraintName(table: string, name: string): string {
 export function buildForeignKeyConstraintName(
   table: string,
   columns: readonly string[],
-  refTable: string
+  refTable: string,
 ): string {
   return `fk_${table}_${columns.join("_")}_${refTable}`;
 }
 
-export function parseConstraintError(
-  dbError: { message: string; constraint?: string; table?: string; detail?: string }
-): ConstraintViolation | null {
+export function parseConstraintError(dbError: {
+  message: string;
+  constraint?: string;
+  table?: string;
+  detail?: string;
+}): ConstraintViolation | null {
   if (!dbError.constraint) {
     return null;
   }
@@ -63,6 +74,6 @@ export function parseConstraintError(
     dbError.constraint,
     dbError.table ?? "unknown",
     dbError.detail ? [dbError.detail] : ["unknown"],
-    dbError.detail
+    dbError.detail,
   );
 }

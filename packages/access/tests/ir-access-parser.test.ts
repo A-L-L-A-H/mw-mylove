@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { parseOperations, parseIrAccessCsv, AccessParserError } from "../src/ir-access-parser.ts";
+import {
+  parseOperations,
+  parseIrAccessCsv,
+  AccessParserError,
+} from "../src/ir-access-parser.ts";
 
 describe("ir-access-parser (W063)", () => {
   test("parser reads c r u d operations", () => {
@@ -50,7 +54,9 @@ describe("ir-access-parser (W063)", () => {
   });
 
   test("bad header rejected", () => {
-    expect(() => parseIrAccessCsv("a,b,c\n1,2,3")).toThrow("ACCESS_CSV_HEADER_INVALID");
+    expect(() => parseIrAccessCsv("a,b,c\n1,2,3")).toThrow(
+      "ACCESS_CSV_HEADER_INVALID",
+    );
   });
 
   test("invalid perm in row rejected with ACCESS_OP_INVALID", () => {

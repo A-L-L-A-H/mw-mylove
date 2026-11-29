@@ -22,12 +22,15 @@ export class CronRegistry {
 
   register(row: CronRow): void {
     if (this.#crons.has(row.name)) {
-      throw new CronConfigError("CRON_EXISTS", `Cron ${row.name} already registered`);
+      throw new CronConfigError(
+        "CRON_EXISTS",
+        `Cron ${row.name} already registered`,
+      );
     }
     if (row.intervalNumber <= 0) {
       throw new CronConfigError(
         "INTERVAL_INVALID",
-        `Cron ${row.name} interval must be positive`
+        `Cron ${row.name} interval must be positive`,
       );
     }
     this.#crons.set(row.name, row);
@@ -40,7 +43,10 @@ export class CronRegistry {
   require(name: string): CronRow {
     const cron = this.#crons.get(name);
     if (!cron) {
-      throw new CronConfigError("CRON_NOT_FOUND", `Cron ${name} not registered`);
+      throw new CronConfigError(
+        "CRON_NOT_FOUND",
+        `Cron ${name} not registered`,
+      );
     }
     return cron;
   }
@@ -51,14 +57,17 @@ export class CronRegistry {
       minutes: 1,
       hours: 60,
       days: 1440,
-      weeks: 10080,
+      weeks: 10_080,
     };
     return cron.intervalNumber * unitMinutes[cron.intervalUnit];
   }
 }
 
 export class ConfigParameterStore {
-  readonly #params = new Map<string, { type: ConfigValueType; value: string }>();
+  readonly #params = new Map<
+    string,
+    { type: ConfigValueType; value: string }
+  >();
 
   set(name: string, type: ConfigValueType, value: string): void {
     this.#params.set(name, { type, value });
@@ -67,7 +76,10 @@ export class ConfigParameterStore {
   readString(name: string): string {
     const param = this.#requireParam(name);
     if (param.type !== "string") {
-      throw new CronConfigError("TYPE_MISMATCH", `Parameter ${name} is not a string`);
+      throw new CronConfigError(
+        "TYPE_MISMATCH",
+        `Parameter ${name} is not a string`,
+      );
     }
     return param.value;
   }
@@ -75,11 +87,17 @@ export class ConfigParameterStore {
   readInt(name: string): number {
     const param = this.#requireParam(name);
     if (param.type !== "int") {
-      throw new CronConfigError("TYPE_MISMATCH", `Parameter ${name} is not an int`);
+      throw new CronConfigError(
+        "TYPE_MISMATCH",
+        `Parameter ${name} is not an int`,
+      );
     }
     const parsed = Number.parseInt(param.value, 10);
     if (Number.isNaN(parsed)) {
-      throw new CronConfigError("VALUE_INVALID", `Parameter ${name} is not a valid int`);
+      throw new CronConfigError(
+        "VALUE_INVALID",
+        `Parameter ${name} is not a valid int`,
+      );
     }
     return parsed;
   }
@@ -87,11 +105,17 @@ export class ConfigParameterStore {
   readFloat(name: string): number {
     const param = this.#requireParam(name);
     if (param.type !== "float") {
-      throw new CronConfigError("TYPE_MISMATCH", `Parameter ${name} is not a float`);
+      throw new CronConfigError(
+        "TYPE_MISMATCH",
+        `Parameter ${name} is not a float`,
+      );
     }
     const parsed = Number.parseFloat(param.value);
     if (Number.isNaN(parsed)) {
-      throw new CronConfigError("VALUE_INVALID", `Parameter ${name} is not a valid float`);
+      throw new CronConfigError(
+        "VALUE_INVALID",
+        `Parameter ${name} is not a valid float`,
+      );
     }
     return parsed;
   }
@@ -99,24 +123,34 @@ export class ConfigParameterStore {
   readBool(name: string): boolean {
     const param = this.#requireParam(name);
     if (param.type !== "bool") {
-      throw new CronConfigError("TYPE_MISMATCH", `Parameter ${name} is not a bool`);
+      throw new CronConfigError(
+        "TYPE_MISMATCH",
+        `Parameter ${name} is not a bool`,
+      );
     }
     if (param.value === "true") return true;
     if (param.value === "false") return false;
-    throw new CronConfigError("VALUE_INVALID", `Parameter ${name} is not a valid bool`);
+    throw new CronConfigError(
+      "VALUE_INVALID",
+      `Parameter ${name} is not a valid bool`,
+    );
   }
 
   readTyped(name: string): string | number | boolean {
     const param = this.#requireParam(name);
     switch (param.type) {
-      case "string":
+      case "string": {
         return param.value;
-      case "int":
+      }
+      case "int": {
         return this.readInt(name);
-      case "float":
+      }
+      case "float": {
         return this.readFloat(name);
-      case "bool":
+      }
+      case "bool": {
         return this.readBool(name);
+      }
     }
   }
 

@@ -22,10 +22,18 @@ describe("related-fields (W048)", () => {
       },
     };
 
-    expect(getRelatedValue(record, { path: "partner_id.name" })).toBe("Test Partner");
-    expect(getRelatedValue(record, { path: "partner_id.email" })).toBe("test@example.com");
-    expect(getRelatedValue(record, { path: "partner_id.country_id.name" })).toBe("USA");
-    expect(getRelatedValue(record, { path: "partner_id.country_id.code" })).toBe("US");
+    expect(getRelatedValue(record, { path: "partner_id.name" })).toBe(
+      "Test Partner",
+    );
+    expect(getRelatedValue(record, { path: "partner_id.email" })).toBe(
+      "test@example.com",
+    );
+    expect(
+      getRelatedValue(record, { path: "partner_id.country_id.name" }),
+    ).toBe("USA");
+    expect(
+      getRelatedValue(record, { path: "partner_id.country_id.code" }),
+    ).toBe("US");
   });
 
   test("related path returns undefined for missing intermediate", () => {
@@ -35,7 +43,9 @@ describe("related-fields (W048)", () => {
       },
     };
 
-    expect(getRelatedValue(record, { path: "partner_id.country_id.name" })).toBeUndefined();
+    expect(
+      getRelatedValue(record, { path: "partner_id.country_id.name" }),
+    ).toBeUndefined();
   });
 
   test("related path returns undefined for null intermediate", () => {
@@ -43,7 +53,9 @@ describe("related-fields (W048)", () => {
       partner_id: null,
     };
 
-    expect(getRelatedValue(record, { path: "partner_id.name" })).toBeUndefined();
+    expect(
+      getRelatedValue(record, { path: "partner_id.name" }),
+    ).toBeUndefined();
   });
 
   test("stored related field updates on source write", () => {
@@ -59,11 +71,14 @@ describe("related-fields (W048)", () => {
       stored: true,
     };
 
-    const targetRecords = new Map([
-      ["partner_id", { name: "Old Name" }],
-    ]);
+    const targetRecords = new Map([["partner_id", { name: "Old Name" }]]);
 
-    const result = setRelatedValue(sourceRecord, config, "New Name", targetRecords.get("partner_id")!);
+    const result = setRelatedValue(
+      sourceRecord,
+      config,
+      "New Name",
+      targetRecords.get("partner_id")!,
+    );
 
     expect(result).toBe(true);
     expect(targetRecords.get("partner_id")!.name).toBe("New Name");
@@ -85,17 +100,27 @@ describe("related-fields (W048)", () => {
     };
 
     const targetRecords = new Map([
-      ["partner_id", {
-        country_id: {
-          name: "Old Country",
+      [
+        "partner_id",
+        {
+          country_id: {
+            name: "Old Country",
+          },
         },
-      }],
+      ],
     ]);
 
-    const result = setRelatedValue(sourceRecord, config, "New Country", targetRecords.get("partner_id")!);
+    const result = setRelatedValue(
+      sourceRecord,
+      config,
+      "New Country",
+      targetRecords.get("partner_id")!,
+    );
 
     expect(result).toBe(true);
-    expect(targetRecords.get("partner_id")!.country_id!.name).toBe("New Country");
+    expect(targetRecords.get("partner_id")!.country_id.name).toBe(
+      "New Country",
+    );
   });
 
   test("readonly related field does not update target", () => {
@@ -124,7 +149,7 @@ describe("related-fields (W048)", () => {
     const config: RelatedFieldConfig = {
       path: "partner_id.name",
       stored: true,
-      inverse: (value, source) => {
+      inverse: (value, _source) => {
         inverseCalled = true;
         inverseValue = value;
       },
@@ -142,15 +167,29 @@ describe("related-fields (W048)", () => {
       name: {},
       partner_name: { related: { path: "partner_id.name", stored: true } },
       partner_email: { related: { path: "partner_id.email" } },
-      country_name: { related: { path: "partner_id.country_id.name", stored: true, readonly: true } },
+      country_name: {
+        related: {
+          path: "partner_id.country_id.name",
+          stored: true,
+          readonly: true,
+        },
+      },
     };
 
     const definitions = buildRelatedFieldsDefinitions(fields);
 
     expect(definitions).toHaveLength(3);
-    expect(definitions.map(d => d.name)).toEqual(["partner_name", "partner_email", "country_name"]);
-    expect(definitions.find(d => d.name === "partner_name")!.config.stored).toBe(true);
-    expect(definitions.find(d => d.name === "country_name")!.config.readonly).toBe(true);
+    expect(definitions.map((d) => d.name)).toEqual([
+      "partner_name",
+      "partner_email",
+      "country_name",
+    ]);
+    expect(
+      definitions.find((d) => d.name === "partner_name")!.config.stored,
+    ).toBe(true);
+    expect(
+      definitions.find((d) => d.name === "country_name")!.config.readonly,
+    ).toBe(true);
   });
 
   test("computeStoredRelatedFields updates multiple targets", () => {
@@ -160,18 +199,31 @@ describe("related-fields (W048)", () => {
     };
 
     const relatedFields = [
-      { name: "partner_name", config: { path: "partner_id.name", stored: true } },
-      { name: "partner_country", config: { path: "partner_id.country_id.name", stored: true } },
+      {
+        name: "partner_name",
+        config: { path: "partner_id.name", stored: true },
+      },
+      {
+        name: "partner_country",
+        config: { path: "partner_id.country_id.name", stored: true },
+      },
     ];
 
     const targetRecords = new Map([
-      ["partner_id", {
-        name: "Old Partner",
-        country_id: { name: "Old Country" },
-      }],
+      [
+        "partner_id",
+        {
+          name: "Old Partner",
+          country_id: { name: "Old Country" },
+        },
+      ],
     ]);
 
-    const updates = computeStoredRelatedFields(sourceRecord, relatedFields, targetRecords);
+    const updates = computeStoredRelatedFields(
+      sourceRecord,
+      relatedFields,
+      targetRecords,
+    );
 
     expect(updates.has("partner_id")).toBe(true);
     expect(updates.get("partner_id")!.name).toBe("Updated Partner");
@@ -185,15 +237,25 @@ describe("related-fields (W048)", () => {
     };
 
     const relatedFields = [
-      { name: "partner_name", config: { path: "partner_id.name", stored: true } },
-      { name: "partner_email", config: { path: "partner_id.email", stored: false } },
+      {
+        name: "partner_name",
+        config: { path: "partner_id.name", stored: true },
+      },
+      {
+        name: "partner_email",
+        config: { path: "partner_id.email", stored: false },
+      },
     ];
 
     const targetRecords = new Map([
       ["partner_id", { name: "Old", email: "old@test.com" }],
     ]);
 
-    const updates = computeStoredRelatedFields(sourceRecord, relatedFields, targetRecords);
+    const updates = computeStoredRelatedFields(
+      sourceRecord,
+      relatedFields,
+      targetRecords,
+    );
 
     expect(updates.get("partner_id")!.name).toBe("Updated");
     expect(updates.get("partner_id")!.email).toBe("old@test.com"); // unchanged
@@ -205,15 +267,25 @@ describe("related-fields (W048)", () => {
     };
 
     const relatedFields = [
-      { name: "partner_name", config: { path: "partner_id.name", stored: true } },
-      { name: "partner_email", config: { path: "partner_id.email", stored: true } },
+      {
+        name: "partner_name",
+        config: { path: "partner_id.name", stored: true },
+      },
+      {
+        name: "partner_email",
+        config: { path: "partner_id.email", stored: true },
+      },
     ];
 
     const targetRecords = new Map([
       ["partner_id", { name: "Old", email: "old@test.com" }],
     ]);
 
-    const updates = computeStoredRelatedFields(sourceRecord, relatedFields, targetRecords);
+    const updates = computeStoredRelatedFields(
+      sourceRecord,
+      relatedFields,
+      targetRecords,
+    );
 
     expect(updates.get("partner_id")!.name).toBe("Updated");
     expect(updates.get("partner_id")!.email).toBe("old@test.com"); // unchanged
@@ -228,7 +300,10 @@ describe("related-fields (W048)", () => {
 
   test("resolveRelatedPath handles array values", () => {
     const record = { items: [{ name: "first" }, { name: "second" }] };
-    expect(resolveRelatedPath(record, ["items"])).toEqual([{ name: "first" }, { name: "second" }]);
+    expect(resolveRelatedPath(record, ["items"])).toEqual([
+      { name: "first" },
+      { name: "second" },
+    ]);
     expect(resolveRelatedPath(record, ["items", "0"])).toBeUndefined(); // arrays not traversed
   });
 });

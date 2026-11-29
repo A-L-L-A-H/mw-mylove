@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { createInMemoryStorage, createRecord } from "../src/crud-single.ts";
-import { defineModel, fields } from "../src/model-dsl.ts";
+import { defineModel } from "../src/model-dsl.ts";
 import {
   createRecordset,
   withUser,
@@ -14,7 +14,6 @@ import {
   mapped,
   exists,
   count,
-  RecordsetError,
 } from "../src/recordset.ts";
 
 describe("recordset (W043)", () => {
@@ -32,11 +31,24 @@ describe("recordset (W043)", () => {
       sudo: false,
     };
 
-    const r1 = createRecord(storage, model, "test.model", { name: "A", value: 10 });
-    const r2 = createRecord(storage, model, "test.model", { name: "B", value: 20 });
-    const r3 = createRecord(storage, model, "test.model", { name: "C", value: 30 });
+    const r1 = createRecord(storage, model, "test.model", {
+      name: "A",
+      value: 10,
+    });
+    const r2 = createRecord(storage, model, "test.model", {
+      name: "B",
+      value: 20,
+    });
+    const r3 = createRecord(storage, model, "test.model", {
+      name: "C",
+      value: 30,
+    });
 
-    const rs = createRecordset(storage, model, "test.model", env, [r1.id, r2.id, r3.id]);
+    const rs = createRecordset(storage, model, "test.model", env, [
+      r1.id,
+      r2.id,
+      r3.id,
+    ]);
 
     expect(rs.env.user).toBe(1);
     expect(rs.env.company).toBe(1);
@@ -90,12 +102,29 @@ describe("recordset (W043)", () => {
     });
 
     const env = { user: 1, company: 1, context: {}, sudo: false };
-    const r1 = createRecord(storage, model, "test.model", { name: "A", value: 10 });
-    const r2 = createRecord(storage, model, "test.model", { name: "B", value: 20 });
-    const r3 = createRecord(storage, model, "test.model", { name: "C", value: 5 });
+    const r1 = createRecord(storage, model, "test.model", {
+      name: "A",
+      value: 10,
+    });
+    const r2 = createRecord(storage, model, "test.model", {
+      name: "B",
+      value: 20,
+    });
+    const r3 = createRecord(storage, model, "test.model", {
+      name: "C",
+      value: 5,
+    });
 
-    const rs = createRecordset(storage, model, "test.model", env, [r1.id, r2.id, r3.id]);
-    const filteredRs = filtered(rs, { field: "value", operator: ">", value: 10 });
+    const rs = createRecordset(storage, model, "test.model", env, [
+      r1.id,
+      r2.id,
+      r3.id,
+    ]);
+    const filteredRs = filtered(rs, {
+      field: "value",
+      operator: ">",
+      value: 10,
+    });
 
     expect(filteredRs.ids).toEqual([r2.id]);
     expect(filteredRs.env).toEqual(rs.env);
@@ -109,11 +138,24 @@ describe("recordset (W043)", () => {
     });
 
     const env = { user: 1, company: 1, context: {}, sudo: false };
-    const r1 = createRecord(storage, model, "test.model", { name: "C", value: 30 });
-    const r2 = createRecord(storage, model, "test.model", { name: "A", value: 10 });
-    const r3 = createRecord(storage, model, "test.model", { name: "B", value: 20 });
+    const r1 = createRecord(storage, model, "test.model", {
+      name: "C",
+      value: 30,
+    });
+    const r2 = createRecord(storage, model, "test.model", {
+      name: "A",
+      value: 10,
+    });
+    const r3 = createRecord(storage, model, "test.model", {
+      name: "B",
+      value: 20,
+    });
 
-    const rs = createRecordset(storage, model, "test.model", env, [r1.id, r2.id, r3.id]);
+    const rs = createRecordset(storage, model, "test.model", env, [
+      r1.id,
+      r2.id,
+      r3.id,
+    ]);
     const sortedRs = sorted(rs, "value ASC");
 
     expect(sortedRs.ordering).toEqual([r2.id, r3.id, r1.id]);
@@ -127,10 +169,19 @@ describe("recordset (W043)", () => {
     });
 
     const env = { user: 1, company: 1, context: {}, sudo: false };
-    const r1 = createRecord(storage, model, "test.model", { name: "A", value: 10 });
-    const r2 = createRecord(storage, model, "test.model", { name: "B", value: 20 });
+    const r1 = createRecord(storage, model, "test.model", {
+      name: "A",
+      value: 10,
+    });
+    const r2 = createRecord(storage, model, "test.model", {
+      name: "B",
+      value: 20,
+    });
 
-    const rs = createRecordset(storage, model, "test.model", env, [r1.id, r2.id]);
+    const rs = createRecordset(storage, model, "test.model", env, [
+      r1.id,
+      r2.id,
+    ]);
     const sortedRs = sorted(rs, "value DESC");
 
     expect(sortedRs.ordering).toEqual([r2.id, r1.id]);
@@ -148,7 +199,11 @@ describe("recordset (W043)", () => {
     const r2 = createRecord(storage, model, "test.model", { name: "B" });
     const r3 = createRecord(storage, model, "test.model", { name: "C" });
 
-    const rs = createRecordset(storage, model, "test.model", env, [r1.id, r2.id, r3.id]);
+    const rs = createRecordset(storage, model, "test.model", env, [
+      r1.id,
+      r2.id,
+      r3.id,
+    ]);
     const limitedRs = limited(rs, 2, 1);
 
     expect(limitedRs.limit).toBe(2);
@@ -163,7 +218,9 @@ describe("recordset (W043)", () => {
     const rs = createRecordset(storage, model, "test.model", env, [1]);
 
     expect(() => limited(rs, -1)).toThrow("Limit must be non-negative integer");
-    expect(() => limited(rs, 1.5)).toThrow("Limit must be non-negative integer");
+    expect(() => limited(rs, 1.5)).toThrow(
+      "Limit must be non-negative integer",
+    );
   });
 
   test("limited with invalid offset throws", () => {
@@ -172,7 +229,9 @@ describe("recordset (W043)", () => {
     const env = { user: 1, company: 1, context: {}, sudo: false };
     const rs = createRecordset(storage, model, "test.model", env, [1]);
 
-    expect(() => limited(rs, 10, -1)).toThrow("Offset must be non-negative integer");
+    expect(() => limited(rs, 10, -1)).toThrow(
+      "Offset must be non-negative integer",
+    );
   });
 
   test("first returns first record or undefined", () => {
@@ -222,7 +281,10 @@ describe("recordset (W043)", () => {
     const env = { user: 1, company: 1, context: {}, sudo: false };
     const r1 = createRecord(storage, model, "test.model", { name: "A" });
     const r2 = createRecord(storage, model, "test.model", { name: "B" });
-    const rs = createRecordset(storage, model, "test.model", env, [r1.id, r2.id]);
+    const rs = createRecordset(storage, model, "test.model", env, [
+      r1.id,
+      r2.id,
+    ]);
 
     expect(() => ensureOne(rs)).toThrow("Expected exactly one record, got 2");
   });
@@ -235,7 +297,10 @@ describe("recordset (W043)", () => {
     });
 
     const env = { user: 1, company: 1, context: {}, sudo: false };
-    const r1 = createRecord(storage, model, "test.model", { name: "A", value: 42 });
+    const r1 = createRecord(storage, model, "test.model", {
+      name: "A",
+      value: 42,
+    });
 
     const rs = createRecordset(storage, model, "test.model", env, [r1.id]);
     expect(getScalar(rs, "name")).toBe("A");
@@ -248,9 +313,14 @@ describe("recordset (W043)", () => {
     const env = { user: 1, company: 1, context: {}, sudo: false };
     const r1 = createRecord(storage, model, "test.model", { name: "A" });
     const r2 = createRecord(storage, model, "test.model", { name: "B" });
-    const rs = createRecordset(storage, model, "test.model", env, [r1.id, r2.id]);
+    const rs = createRecordset(storage, model, "test.model", env, [
+      r1.id,
+      r2.id,
+    ]);
 
-    expect(() => getScalar(rs, "name")).toThrow("Expected exactly one record, got 2");
+    expect(() => getScalar(rs, "name")).toThrow(
+      "Expected exactly one record, got 2",
+    );
   });
 
   test("mapped applies function to each record", () => {
@@ -261,10 +331,19 @@ describe("recordset (W043)", () => {
     });
 
     const env = { user: 1, company: 1, context: {}, sudo: false };
-    const r1 = createRecord(storage, model, "test.model", { name: "A", value: 10 });
-    const r2 = createRecord(storage, model, "test.model", { name: "B", value: 20 });
+    const r1 = createRecord(storage, model, "test.model", {
+      name: "A",
+      value: 10,
+    });
+    const r2 = createRecord(storage, model, "test.model", {
+      name: "B",
+      value: 20,
+    });
 
-    const rs = createRecordset(storage, model, "test.model", env, [r1.id, r2.id]);
+    const rs = createRecordset(storage, model, "test.model", env, [
+      r1.id,
+      r2.id,
+    ]);
     const names = mapped(rs, (r) => r.name);
     const doubled = mapped(rs, (r) => r.value * 2);
 
@@ -297,7 +376,10 @@ describe("recordset (W043)", () => {
     const env = { user: 1, company: 1, context: {}, sudo: false };
     const r1 = createRecord(storage, model, "test.model", { name: "A" });
     const r2 = createRecord(storage, model, "test.model", { name: "B" });
-    const rs = createRecordset(storage, model, "test.model", env, [r1.id, r2.id]);
+    const rs = createRecordset(storage, model, "test.model", env, [
+      r1.id,
+      r2.id,
+    ]);
 
     expect(count(rs)).toBe(2);
   });
@@ -308,8 +390,13 @@ describe("recordset (W043)", () => {
     const env = { user: 1, company: 1, context: {}, sudo: false };
     const r1 = createRecord(storage, model, "test.model", { name: "A" });
     const r2 = createRecord(storage, model, "test.model", { name: "B" });
-    const rs = createRecordset(storage, model, "test.model", env, [r1.id, r2.id]);
+    const rs = createRecordset(storage, model, "test.model", env, [
+      r1.id,
+      r2.id,
+    ]);
 
-    expect(() => getScalar(rs, "name")).toThrow("Expected exactly one record, got 2");
+    expect(() => getScalar(rs, "name")).toThrow(
+      "Expected exactly one record, got 2",
+    );
   });
 });

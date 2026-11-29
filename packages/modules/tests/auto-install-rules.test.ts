@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { AutoInstallEvaluator } from "../src/auto-install-rules.ts";
 
-const makeCandidate = (overrides: Partial<Parameters<AutoInstallEvaluator["shouldInstall"]>[0]>) => ({
+const makeCandidate = (
+  overrides: Partial<Parameters<AutoInstallEvaluator["shouldInstall"]>[0]>,
+) => ({
   name: "mod",
   autoInstall: true as const,
   depends: ["base"],
@@ -17,12 +19,16 @@ describe("AutoInstallEvaluator", () => {
 
   test("auto_install true blocks when dependency missing", () => {
     const evaluator = new AutoInstallEvaluator(true);
-    expect(evaluator.shouldInstall(makeCandidate({ installedDependencies: [] }))).toBe(false);
+    expect(
+      evaluator.shouldInstall(makeCandidate({ installedDependencies: [] })),
+    ).toBe(false);
   });
 
   test("auto_install false never installs", () => {
     const evaluator = new AutoInstallEvaluator(true);
-    expect(evaluator.shouldInstall(makeCandidate({ autoInstall: false }))).toBe(false);
+    expect(evaluator.shouldInstall(makeCandidate({ autoInstall: false }))).toBe(
+      false,
+    );
   });
 
   test("auto_install array uses listed subset", () => {
@@ -46,7 +52,9 @@ describe("AutoInstallEvaluator", () => {
 
   test("rejects empty auto_install array", () => {
     const evaluator = new AutoInstallEvaluator(true);
-    expect(() => evaluator.shouldInstall(makeCandidate({ autoInstall: [] }))).toThrow("SUBSET_EMPTY");
+    expect(() =>
+      evaluator.shouldInstall(makeCandidate({ autoInstall: [] })),
+    ).toThrow("SUBSET_EMPTY");
   });
 
   test("disabled evaluator never installs", () => {
@@ -57,8 +65,16 @@ describe("AutoInstallEvaluator", () => {
   test("plan installs eligible modules", () => {
     const evaluator = new AutoInstallEvaluator(true);
     const plan = evaluator.plan([
-      makeCandidate({ name: "ready", depends: ["base"], installedDependencies: ["base"] }),
-      makeCandidate({ name: "blocked", depends: ["sale"], installedDependencies: ["base"] }),
+      makeCandidate({
+        name: "ready",
+        depends: ["base"],
+        installedDependencies: ["base"],
+      }),
+      makeCandidate({
+        name: "blocked",
+        depends: ["sale"],
+        installedDependencies: ["base"],
+      }),
       makeCandidate({ name: "manual", autoInstall: false }),
     ]);
     expect(plan).toEqual(["ready"]);

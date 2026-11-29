@@ -6,7 +6,6 @@ import {
   readRecord,
   writeRecord,
   unlinkRecords,
-  CrudSingleError,
 } from "../src/crud-single.ts";
 import { defineModel, fields } from "../src/model-dsl.ts";
 
@@ -42,9 +41,15 @@ describe("crud-single (W037)", () => {
       fields: { title: "Char" },
     });
 
-    const c1 = createRecord(storage, courseModel, "academy.course", { title: "Course 1" });
-    const c2 = createRecord(storage, courseModel, "academy.course", { title: "Course 2" });
-    const c3 = createRecord(storage, courseModel, "academy.course", { title: "Course 3" });
+    const c1 = createRecord(storage, courseModel, "academy.course", {
+      title: "Course 1",
+    });
+    const c2 = createRecord(storage, courseModel, "academy.course", {
+      title: "Course 2",
+    });
+    const c3 = createRecord(storage, courseModel, "academy.course", {
+      title: "Course 3",
+    });
 
     expect(c1.id).toBe(1);
     expect(c2.id).toBe(2);
@@ -58,7 +63,9 @@ describe("crud-single (W037)", () => {
       fields: { title: "Char" },
     });
 
-    const created = createRecord(storage, courseModel, "academy.course", { title: "To Delete" });
+    const created = createRecord(storage, courseModel, "academy.course", {
+      title: "To Delete",
+    });
     expect(readRecord(storage, "academy.course", created.id)).toBeDefined();
 
     const result = unlinkRecord(storage, "academy.course", created.id);
@@ -79,8 +86,14 @@ describe("crud-single (W037)", () => {
       fields: { title: "Char", seats: "Integer" },
     });
 
-    const created = createRecord(storage, courseModel, "academy.course", { title: "Original", seats: 10 });
-    const updated = writeRecord(storage, "academy.course", created.id, { title: "Updated", seats: 20 });
+    const created = createRecord(storage, courseModel, "academy.course", {
+      title: "Original",
+      seats: 10,
+    });
+    const updated = writeRecord(storage, "academy.course", created.id, {
+      title: "Updated",
+      seats: 20,
+    });
 
     expect(updated).toBeDefined();
     expect(updated?.title).toBe("Updated");
@@ -93,12 +106,14 @@ describe("crud-single (W037)", () => {
 
   test("write non-existent returns undefined", () => {
     const storage = createInMemoryStorage();
-    const courseModel = defineModel({
+    defineModel({
       name: "academy.course",
       fields: { title: "Char" },
     });
 
-    const result = writeRecord(storage, "academy.course", 999, { title: "New" });
+    const result = writeRecord(storage, "academy.course", 999, {
+      title: "New",
+    });
     expect(result).toBeUndefined();
   });
 
@@ -109,9 +124,15 @@ describe("crud-single (W037)", () => {
       fields: { title: "Char" },
     });
 
-    const c1 = createRecord(storage, courseModel, "academy.course", { title: "Course 1" });
-    const c2 = createRecord(storage, courseModel, "academy.course", { title: "Course 2" });
-    const c3 = createRecord(storage, courseModel, "academy.course", { title: "Course 3" });
+    const c1 = createRecord(storage, courseModel, "academy.course", {
+      title: "Course 1",
+    });
+    const c2 = createRecord(storage, courseModel, "academy.course", {
+      title: "Course 2",
+    });
+    const c3 = createRecord(storage, courseModel, "academy.course", {
+      title: "Course 3",
+    });
 
     const result = unlinkRecords(storage, "academy.course", [c1.id, c3.id]);
     expect(result.count).toBe(2);

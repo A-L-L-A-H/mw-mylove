@@ -1,5 +1,8 @@
 export class AutoInstallError extends Error {
-  constructor(readonly code: string, message: string) {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
     super(message);
     this.name = "AutoInstallError";
   }
@@ -27,12 +30,19 @@ export class AutoInstallEvaluator {
       return false;
     }
     if (candidate.autoInstall === true) {
-      return candidate.depends.every((dep) => candidate.installedDependencies.includes(dep));
+      return candidate.depends.every((dep) =>
+        candidate.installedDependencies.includes(dep),
+      );
     }
     if (candidate.autoInstall.length === 0) {
-      throw new AutoInstallError("SUBSET_EMPTY", `SUBSET_EMPTY: auto_install array must not be empty for ${candidate.name}`);
+      throw new AutoInstallError(
+        "SUBSET_EMPTY",
+        `SUBSET_EMPTY: auto_install array must not be empty for ${candidate.name}`,
+      );
     }
-    return candidate.autoInstall.every((dep) => candidate.installedDependencies.includes(dep));
+    return candidate.autoInstall.every((dep) =>
+      candidate.installedDependencies.includes(dep),
+    );
   }
 
   plan(candidates: CandidateModule[]): string[] {

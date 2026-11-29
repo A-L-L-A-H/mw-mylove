@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { ModuleCatalog, ModuleCatalogError, type ModuleRow } from "../src/ir-module-module.ts";
+import {
+  ModuleCatalog,
+  ModuleCatalogError,
+  type ModuleRow,
+} from "../src/ir-module-module.ts";
 
 const row = (overrides: Partial<ModuleRow> & { name: string }): ModuleRow => ({
   state: "installable",
@@ -33,8 +37,12 @@ describe("ir-module-module (W059)", () => {
     catalog.register(row({ name: "broken", state: "unavailable" }));
 
     expect(catalog.canInstall("broken")).toBe(false);
-    expect(() => catalog.assertInstallable("broken")).toThrow(ModuleCatalogError);
-    expect(() => catalog.assertInstallable("broken")).toThrow("INSTALL_BLOCKED");
+    expect(() => catalog.assertInstallable("broken")).toThrow(
+      ModuleCatalogError,
+    );
+    expect(() => catalog.assertInstallable("broken")).toThrow(
+      "INSTALL_BLOCKED",
+    );
   });
 
   test("installable state allows install", () => {
@@ -74,7 +82,9 @@ describe("ir-module-module (W059)", () => {
   test("duplicate module registration throws", () => {
     const catalog = new ModuleCatalog();
     catalog.register(row({ name: "dup" }));
-    expect(() => catalog.register(row({ name: "dup" }))).toThrow("MODULE_EXISTS");
+    expect(() => catalog.register(row({ name: "dup" }))).toThrow(
+      "MODULE_EXISTS",
+    );
   });
 
   test("setState updates module state", () => {
@@ -86,7 +96,9 @@ describe("ir-module-module (W059)", () => {
 
   test("setState on unknown module throws", () => {
     const catalog = new ModuleCatalog();
-    expect(() => catalog.setState("ghost", "installed")).toThrow("MODULE_NOT_FOUND");
+    expect(() => catalog.setState("ghost", "installed")).toThrow(
+      "MODULE_NOT_FOUND",
+    );
   });
 
   test("listInstalled filters installed modules", () => {

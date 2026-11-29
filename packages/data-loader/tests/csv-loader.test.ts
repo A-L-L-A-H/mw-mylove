@@ -1,8 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import {
-  CsvRecordStore,
-  parseCsv,
-} from "../src/csv-loader.ts";
+import { CsvRecordStore, parseCsv } from "../src/csv-loader.ts";
 
 const CSV = [
   "id,name,price",
@@ -22,11 +19,15 @@ describe("parseCsv", () => {
   });
 
   test("rejects header without id column", () => {
-    expect(() => parseCsv("name,price\nWidget,10")).toThrow("CSV_HEADER_INVALID");
+    expect(() => parseCsv("name,price\nWidget,10")).toThrow(
+      "CSV_HEADER_INVALID",
+    );
   });
 
   test("rejects malformed row length", () => {
-    expect(() => parseCsv("id,name\nproduct_a,Widget,10")).toThrow("CSV_ROW_MALFORMED");
+    expect(() => parseCsv("id,name\nproduct_a,Widget,10")).toThrow(
+      "CSV_ROW_MALFORMED",
+    );
   });
 
   test("rejects empty id cell", () => {
@@ -34,7 +35,9 @@ describe("parseCsv", () => {
   });
 
   test("rejects duplicate external id", () => {
-    expect(() => parseCsv("id,name\nproduct_a,A\nproduct_a,B")).toThrow("CSV_DUPLICATE_ID");
+    expect(() => parseCsv("id,name\nproduct_a,A\nproduct_a,B")).toThrow(
+      "CSV_DUPLICATE_ID",
+    );
   });
 
   test("handles CRLF line endings", () => {

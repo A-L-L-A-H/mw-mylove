@@ -23,11 +23,17 @@ export class ModelRegistryError extends Error {
 }
 
 export class ModelRegistry {
-  readonly #models = new Map<string, { name: string; ownerAddon: string; fields: Map<string, FieldDef> }>();
+  readonly #models = new Map<
+    string,
+    { name: string; ownerAddon: string; fields: Map<string, FieldDef> }
+  >();
 
   registerModel(name: string, ownerAddon: string): void {
     if (this.#models.has(name)) {
-      throw new ModelRegistryError("MODEL_EXISTS", `Model ${name} already registered`);
+      throw new ModelRegistryError(
+        "MODEL_EXISTS",
+        `Model ${name} already registered`,
+      );
     }
     this.#models.set(name, { name, ownerAddon, fields: new Map() });
   }
@@ -35,7 +41,10 @@ export class ModelRegistry {
   addField(modelName: string, field: FieldDef): void {
     const model = this.#models.get(modelName);
     if (!model) {
-      throw new ModelRegistryError("MODEL_NOT_FOUND", `Model ${modelName} not registered`);
+      throw new ModelRegistryError(
+        "MODEL_NOT_FOUND",
+        `Model ${modelName} not registered`,
+      );
     }
     model.fields.set(field.name, field);
   }
@@ -43,13 +52,20 @@ export class ModelRegistry {
   getModel(name: string): ModelDef | undefined {
     const model = this.#models.get(name);
     if (!model) return undefined;
-    return { name: model.name, ownerAddon: model.ownerAddon, fields: model.fields };
+    return {
+      name: model.name,
+      ownerAddon: model.ownerAddon,
+      fields: model.fields,
+    };
   }
 
   reflectFields(modelName: string): FieldDef[] {
     const model = this.#models.get(modelName);
     if (!model) {
-      throw new ModelRegistryError("MODEL_NOT_FOUND", `Model ${modelName} not registered`);
+      throw new ModelRegistryError(
+        "MODEL_NOT_FOUND",
+        `Model ${modelName} not registered`,
+      );
     }
     return [...model.fields.values()];
   }

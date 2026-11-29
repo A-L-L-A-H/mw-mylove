@@ -22,7 +22,7 @@ export function parseOperations(token: string): AccessOperation[] {
   if (token.length === 0) {
     throw new AccessParserError(
       "ACCESS_OP_INVALID",
-      "Invalid operation token: empty"
+      "Invalid operation token: empty",
     );
   }
 
@@ -33,7 +33,7 @@ export function parseOperations(token: string): AccessOperation[] {
     if (!VALID_OPERATIONS.has(char)) {
       throw new AccessParserError(
         "ACCESS_OP_INVALID",
-        `Invalid operation token '${char}' in '${token}'`
+        `Invalid operation token '${char}' in '${token}'`,
       );
     }
     const op = char as AccessOperation;
@@ -56,10 +56,10 @@ export function parseIrAccessCsv(csv: string): AccessRow[] {
   const groupIdx = header.indexOf("group");
   const opsIdx = header.indexOf("perm");
 
-  if (modelIdx < 0 || groupIdx < 0 || opsIdx < 0) {
+  if (modelIdx === -1 || groupIdx === -1 || opsIdx === -1) {
     throw new AccessParserError(
       "ACCESS_CSV_HEADER_INVALID",
-      "ir.access CSV requires columns: model,group,perm"
+      "ir.access CSV requires columns: model,group,perm",
     );
   }
 

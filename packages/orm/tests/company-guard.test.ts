@@ -33,7 +33,9 @@ describe("company-guard (W052)", () => {
   test("allowed company subset validated - invalid company throws", () => {
     const env = createEnv(99);
     expect(() => validateCompanyAccess(env, config)).toThrow(CompanyGuardError);
-    expect(() => validateCompanyAccess(env, config)).toThrow("COMPANY_NOT_ALLOWED");
+    expect(() => validateCompanyAccess(env, config)).toThrow(
+      "COMPANY_NOT_ALLOWED",
+    );
   });
 
   test("allowed company subset validated - no company throws", () => {
@@ -50,7 +52,9 @@ describe("company-guard (W052)", () => {
   test("checkCompany throws for non-matching company", () => {
     const record = { id: 1, name: "Test", company_id: 99 };
     expect(() => checkCompany(record, config)).toThrow(CompanyGuardError);
-    expect(() => checkCompany(record, config)).toThrow("CROSS_COMPANY_VIOLATION");
+    expect(() => checkCompany(record, config)).toThrow(
+      "CROSS_COMPANY_VIOLATION",
+    );
   });
 
   test("checkCompany skips when field missing", () => {
@@ -67,8 +71,12 @@ describe("company-guard (W052)", () => {
     const source = { id: 1, name: "Source", company_id: 1 };
     const target = { id: 2, name: "Target", company_id: 2 };
 
-    expect(() => checkCompanyRelation(source, target, config)).toThrow(CompanyGuardError);
-    expect(() => checkCompanyRelation(source, target, config)).toThrow("CROSS_COMPANY_RELATION");
+    expect(() => checkCompanyRelation(source, target, config)).toThrow(
+      CompanyGuardError,
+    );
+    expect(() => checkCompanyRelation(source, target, config)).toThrow(
+      "CROSS_COMPANY_RELATION",
+    );
   });
 
   test("checkCompanyRelation passes for same company", () => {
@@ -104,7 +112,7 @@ describe("company-guard (W052)", () => {
     const filtered = filterByCompany(records, config);
 
     expect(filtered).toHaveLength(3);
-    expect(filtered.map(r => r.id)).toEqual([1, 2, 4]);
+    expect(filtered.map((r) => r.id)).toEqual([1, 2, 4]);
   });
 
   test("filterByCompany removes disallowed companies", () => {
@@ -130,10 +138,7 @@ describe("company-guard (W052)", () => {
   });
 
   test("assertSameCompany passes for no company field", () => {
-    const records = [
-      { id: 1 },
-      { id: 2 },
-    ];
+    const records = [{ id: 1 }, { id: 2 }];
 
     expect(() => assertSameCompany(records, "company_id")).not.toThrow();
   });
@@ -144,8 +149,12 @@ describe("company-guard (W052)", () => {
       { id: 2, company_id: 2 },
     ];
 
-    expect(() => assertSameCompany(records, "company_id")).toThrow(CompanyGuardError);
-    expect(() => assertSameCompany(records, "company_id")).toThrow("MULTIPLE_COMPANIES");
+    expect(() => assertSameCompany(records, "company_id")).toThrow(
+      CompanyGuardError,
+    );
+    expect(() => assertSameCompany(records, "company_id")).toThrow(
+      "MULTIPLE_COMPANIES",
+    );
   });
 
   test("assertSameCompany throws for mixed null and company", () => {
@@ -155,18 +164,20 @@ describe("company-guard (W052)", () => {
       { id: 3, company_id: 2 },
     ];
 
-    expect(() => assertSameCompany(records, "company_id")).toThrow("MULTIPLE_COMPANIES");
+    expect(() => assertSameCompany(records, "company_id")).toThrow(
+      "MULTIPLE_COMPANIES",
+    );
   });
 
   test("CompanyGuardError contains correct metadata", () => {
     try {
       const env = createEnv(99);
       validateCompanyAccess(env, config);
-    } catch (e) {
-      expect(e).toBeInstanceOf(CompanyGuardError);
-      expect((e as CompanyGuardError).code).toBe("COMPANY_NOT_ALLOWED");
-      expect((e as CompanyGuardError).companyId).toBe(99);
-      expect((e as CompanyGuardError).allowedCompanies).toEqual([1, 2, 3]);
+    } catch (error) {
+      expect(error).toBeInstanceOf(CompanyGuardError);
+      expect((error as CompanyGuardError).code).toBe("COMPANY_NOT_ALLOWED");
+      expect((error as CompanyGuardError).companyId).toBe(99);
+      expect((error as CompanyGuardError).allowedCompanies).toEqual([1, 2, 3]);
     }
   });
 
@@ -179,6 +190,8 @@ describe("company-guard (W052)", () => {
     const source = { id: 1, tenant_id: 1 };
     const target = { id: 2, tenant_id: 2 };
 
-    expect(() => checkCompanyRelation(source, target, customConfig)).toThrow("CROSS_COMPANY_RELATION");
+    expect(() => checkCompanyRelation(source, target, customConfig)).toThrow(
+      "CROSS_COMPANY_RELATION",
+    );
   });
 });

@@ -14,7 +14,7 @@ export class CompanyGuardError extends Error {
     code: string,
     message: string,
     companyId: string | number,
-    allowedCompanies: readonly (string | number)[]
+    allowedCompanies: readonly (string | number)[],
   ) {
     super(`${code}: ${message}`);
     this.name = "CompanyGuardError";
@@ -26,16 +26,16 @@ export class CompanyGuardError extends Error {
 
 export function validateCompanyAccess(
   env: Environment,
-  config: CompanyGuardConfig
+  config: CompanyGuardConfig,
 ): void {
   const userCompany = env.company;
-  
-  if (userCompany === null || userCompany === undefined) {
+
+  if (userCompany === null) {
     throw new CompanyGuardError(
       "NO_COMPANY",
       "User has no company assigned",
       "none",
-      config.allowedCompanies
+      config.allowedCompanies,
     );
   }
 
@@ -44,17 +44,17 @@ export function validateCompanyAccess(
       "COMPANY_NOT_ALLOWED",
       `Company ${userCompany} not in allowed companies: ${config.allowedCompanies.join(", ")}`,
       userCompany,
-      config.allowedCompanies
+      config.allowedCompanies,
     );
   }
 }
 
 export function checkCompany(
   record: Record<string, unknown>,
-  config: CompanyGuardConfig
+  config: CompanyGuardConfig,
 ): void {
   const recordCompany = record[config.checkCompanyField];
-  
+
   if (recordCompany === undefined || recordCompany === null) {
     return; // No company field, skip check
   }
@@ -65,9 +65,10 @@ export function checkCompany(
   if (!allowedCompanies.includes(envCompany)) {
     throw new CompanyGuardError(
       "CROSS_COMPANY_VIOLATION",
-      `Cross-company access denied: record belongs to company ${envCompany}, user allowed companies: ${allowedCompanies.join(", ")}`,
+      `Cross-company access denied: record belongs to company ${envCompany}, ` +
+        `user allowed companies: ${allowedCompanies.join(", ")}`,
       envCompany,
-      allowedCompanies
+      allowedCompanies,
     );
   }
 }
@@ -75,7 +76,7 @@ export function checkCompany(
 export function checkCompanyRelation(
   sourceRecord: Record<string, unknown>,
   targetRecord: Record<string, unknown>,
-  config: CompanyGuardConfig
+  config: CompanyGuardConfig,
 ): void {
   const sourceCompany = sourceRecord[config.checkCompanyField];
   const targetCompany = targetRecord[config.checkCompanyField];
@@ -89,28 +90,35 @@ export function checkCompanyRelation(
       "CROSS_COMPANY_RELATION",
       `Cross-company relation: source company ${sourceCompany} != target company ${targetCompany}`,
       targetCompany,
-      [sourceCompany]
+      [sourceCompany],
     );
   }
 }
 
-export function createCompanyGuard(
-  config: CompanyGuardConfig
-): {
+export function createCompanyGuard(config: CompanyGuardConfig): {
   validateAccess: (env: Environment) => void;
   checkRecord: (record: Record<string, unknown>) => void;
-  checkRelation: (source: Record<string, unknown>, target: Record<string, unknown>) => void;
+  checkRelation: (
+    source: Record<string, unknown>,
+    target: Record<string, unknown>,
+  ) => void;
 } {
   return {
-    validateAccess: (env) => validateCompanyAccess(env, config),
-    checkRecord: (record) => checkCompany(record, config),
-    checkRelation: (source, target) => checkCompanyRelation(source, target, config),
+    validateAccess: (env) => {
+      validateCompanyAccess(env, config);
+    },
+    checkRecord: (record) => {
+      checkCompany(record, config);
+    },
+    checkRelation: (source, target) => {
+      checkCompanyRelation(source, target, config);
+    },
   };
 }
 
 export function filterByCompany<T extends Record<string, unknown>>(
   records: readonly T[],
-  config: CompanyGuardConfig
+  config: CompanyGuardConfig,
 ): T[] {
   return records.filter((record) => {
     const company = record[config.checkCompanyField];
@@ -120,10 +128,10 @@ export function filterByCompany<T extends Record<string, unknown>>(
 
 export function assertSameCompany(
   records: readonly Record<string, unknown>[],
-  checkCompanyField: string
+  checkCompanyField: string,
 ): void {
   const companies = new Set<string | number>();
-  
+
   for (const record of records) {
     const company = record[checkCompanyField];
     if (company !== undefined && company !== null) {
@@ -136,7 +144,7 @@ export function assertSameCompany(
       "MULTIPLE_COMPANIES",
       `Records belong to multiple companies: ${[...companies].join(", ")}`,
       [...companies][0],
-      [...companies]
+      [...companies],
     );
   }
 }

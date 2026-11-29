@@ -1,5 +1,6 @@
-import { InMemoryStorage, createInMemoryStorage, createRecord, readRecord } from "./crud-single.ts";
-import { ModelDescriptor } from "./model-dsl.ts";
+import type { InMemoryStorage } from "./crud-single.ts";
+import { createRecord, readRecord } from "./crud-single.ts";
+import type { ModelDescriptor } from "./model-dsl.ts";
 
 export interface BatchCreateResult {
   readonly ids: readonly (number | string)[];

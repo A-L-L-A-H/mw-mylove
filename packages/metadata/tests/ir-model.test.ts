@@ -21,7 +21,11 @@ describe("ir-model (W055)", () => {
   test("reflection returns registered fields", () => {
     const registry = new ModelRegistry();
     registry.registerModel("res.partner", "base");
-    registry.addField("res.partner", { name: "name", type: "char", required: true });
+    registry.addField("res.partner", {
+      name: "name",
+      type: "char",
+      required: true,
+    });
     registry.addField("res.partner", { name: "email", type: "char" });
 
     const fields = registry.reflectFields("res.partner");
@@ -47,13 +51,19 @@ describe("ir-model (W055)", () => {
   test("duplicate model registration throws", () => {
     const registry = new ModelRegistry();
     registry.registerModel("res.partner", "base");
-    expect(() => registry.registerModel("res.partner", "other")).toThrow(ModelRegistryError);
-    expect(() => registry.registerModel("res.partner", "other")).toThrow("MODEL_EXISTS");
+    expect(() => registry.registerModel("res.partner", "other")).toThrow(
+      ModelRegistryError,
+    );
+    expect(() => registry.registerModel("res.partner", "other")).toThrow(
+      "MODEL_EXISTS",
+    );
   });
 
   test("adding field to unknown model throws", () => {
     const registry = new ModelRegistry();
-    expect(() => registry.addField("nope", { name: "x", type: "char" })).toThrow("MODEL_NOT_FOUND");
+    expect(() =>
+      registry.addField("nope", { name: "x", type: "char" }),
+    ).toThrow("MODEL_NOT_FOUND");
   });
 
   test("reflecting unknown model throws", () => {
@@ -77,7 +87,11 @@ describe("ir-model (W055)", () => {
     const registry = new ModelRegistry();
     registry.registerModel("res.partner", "base");
     registry.registerModel("res.country", "base");
-    registry.addField("res.partner", { name: "country_id", type: "many2one", relation: "res.country" });
+    registry.addField("res.partner", {
+      name: "country_id",
+      type: "many2one",
+      relation: "res.country",
+    });
 
     const fields = registry.reflectFields("res.partner");
     expect(fields[0].relation).toBe("res.country");

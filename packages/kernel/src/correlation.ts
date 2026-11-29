@@ -44,7 +44,9 @@ export interface IncomingRequestMeta {
   readonly requestId?: unknown;
 }
 
-export function resolveCorrelationId(incoming: IncomingRequestMeta): CorrelationIds {
+export function resolveCorrelationId(
+  incoming: IncomingRequestMeta,
+): CorrelationIds {
   const raw = incoming.requestId;
   if (typeof raw === "string" && raw.trim().length > 0) {
     return { request_id: raw.trim() };

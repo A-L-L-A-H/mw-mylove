@@ -27,7 +27,7 @@ export function buildComputeGraph(nodes: readonly ComputeNode[]): ComputeGraph {
     if (nodeMap.has(node.field)) {
       throw new ComputeGraphError(
         "DUPLICATE_FIELD",
-        `Duplicate compute field: ${node.field}`
+        `Duplicate compute field: ${node.field}`,
       );
     }
     nodeMap.set(node.field, node);
@@ -43,7 +43,7 @@ export function buildComputeGraph(nodes: readonly ComputeNode[]): ComputeGraph {
       throw new ComputeGraphError(
         "CYCLE_DETECTED",
         `Cycle detected in compute graph: ${cyclePath.join(" -> ")}`,
-        cyclePath
+        cyclePath,
       );
     }
     if (visited.has(field)) {
@@ -54,7 +54,7 @@ export function buildComputeGraph(nodes: readonly ComputeNode[]): ComputeGraph {
     if (!node) {
       throw new ComputeGraphError(
         "MISSING_DEPENDENCY",
-        `Missing dependency: ${field}`
+        `Missing dependency: ${field}`,
       );
     }
 
@@ -79,13 +79,19 @@ export function buildComputeGraph(nodes: readonly ComputeNode[]): ComputeGraph {
 
 export function evaluateComputeGraph(
   graph: ComputeGraph,
-  initialValues: Record<string, unknown>
+  initialValues: Record<string, unknown>,
 ): Record<string, unknown> {
   const values = { ...initialValues };
 
   for (const field of graph.order) {
     if (!(field in values)) {
-      const node = graph.nodes.get(field)!;
+      const node = graph.nodes.get(field);
+      if (!node) {
+        throw new ComputeGraphError(
+          "MISSING_DEPENDENCY",
+          `Missing compute node for field: ${field}`,
+        );
+      }
       const depValues: Record<string, unknown> = {};
       for (const dep of node.depends) {
         depValues[dep] = values[dep];
@@ -97,7 +103,10 @@ export function evaluateComputeGraph(
   return values;
 }
 
-export function getComputeDependencies(graph: ComputeGraph, field: string): readonly string[] {
+export function getComputeDependencies(
+  graph: ComputeGraph,
+  field: string,
+): readonly string[] {
   const node = graph.nodes.get(field);
   if (!node) {
     return [];

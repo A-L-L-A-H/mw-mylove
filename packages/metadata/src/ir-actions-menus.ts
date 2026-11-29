@@ -26,12 +26,15 @@ export class ActionsMenusRegistry {
 
   registerAction(row: ActionRow): void {
     if (this.#actions.has(row.name)) {
-      throw new ActionsMenusError("ACTION_EXISTS", `Action ${row.name} already registered`);
+      throw new ActionsMenusError(
+        "ACTION_EXISTS",
+        `Action ${row.name} already registered`,
+      );
     }
     if (row.viewMode.length === 0) {
       throw new ActionsMenusError(
         "VIEW_MODE_EMPTY",
-        `Action ${row.name} requires at least one view mode`
+        `Action ${row.name} requires at least one view mode`,
       );
     }
     this.#actions.set(row.name, row);
@@ -39,18 +42,21 @@ export class ActionsMenusRegistry {
 
   registerMenu(row: MenuRow): void {
     if (this.#menus.has(row.name)) {
-      throw new ActionsMenusError("MENU_EXISTS", `Menu ${row.name} already registered`);
+      throw new ActionsMenusError(
+        "MENU_EXISTS",
+        `Menu ${row.name} already registered`,
+      );
     }
     if (row.action !== undefined && !this.#actions.has(row.action)) {
       throw new ActionsMenusError(
         "ACTION_NOT_FOUND",
-        `Menu ${row.name} references unknown action ${row.action}`
+        `Menu ${row.name} references unknown action ${row.action}`,
       );
     }
     if (row.parentId !== undefined && !this.#menus.has(row.parentId)) {
       throw new ActionsMenusError(
         "PARENT_MENU_NOT_FOUND",
-        `Menu ${row.name} references unknown parent menu ${row.parentId}`
+        `Menu ${row.name} references unknown parent menu ${row.parentId}`,
       );
     }
     this.#menus.set(row.name, row);
@@ -63,7 +69,10 @@ export class ActionsMenusRegistry {
   requireAction(name: string): ActionRow {
     const action = this.#actions.get(name);
     if (!action) {
-      throw new ActionsMenusError("ACTION_NOT_FOUND", `Action ${name} not registered`);
+      throw new ActionsMenusError(
+        "ACTION_NOT_FOUND",
+        `Action ${name} not registered`,
+      );
     }
     return action;
   }
@@ -71,7 +80,10 @@ export class ActionsMenusRegistry {
   requireMenu(name: string): MenuRow {
     const menu = this.#menus.get(name);
     if (!menu) {
-      throw new ActionsMenusError("MENU_NOT_FOUND", `Menu ${name} not registered`);
+      throw new ActionsMenusError(
+        "MENU_NOT_FOUND",
+        `Menu ${name} not registered`,
+      );
     }
     return menu;
   }

@@ -1,6 +1,14 @@
 import { describe, expect, test } from "bun:test";
-import { createInMemoryStorage, createRecord, readRecord } from "../src/crud-single.ts";
-import { resolveMany2one, resolveOne2many, applyRelationCommand } from "../src/relation-fields.ts";
+import {
+  createInMemoryStorage,
+  createRecord,
+  readRecord,
+} from "../src/crud-single.ts";
+import {
+  resolveMany2one,
+  resolveOne2many,
+  applyRelationCommand,
+} from "../src/relation-fields.ts";
 import { defineModel, fields } from "../src/model-dsl.ts";
 
 describe("relation-fields (W039)", () => {
@@ -21,7 +29,9 @@ describe("relation-fields (W039)", () => {
     });
 
     // Create partner
-    const instructor = createRecord(storage, partnerModel, "res.partner", { name: "John Doe" });
+    const instructor = createRecord(storage, partnerModel, "res.partner", {
+      name: "John Doe",
+    });
 
     // Create course with instructor
     const course = createRecord(storage, courseModel, "academy.course", {
@@ -62,7 +72,9 @@ describe("relation-fields (W039)", () => {
     });
 
     // Create course
-    const course = createRecord(storage, courseModel, "academy.course", { title: "Math 101" });
+    const course = createRecord(storage, courseModel, "academy.course", {
+      title: "Math 101",
+    });
 
     // Create sessions linked to course
     const session1 = createRecord(storage, sessionModel, "academy.session", {
@@ -111,8 +123,12 @@ describe("relation-fields (W039)", () => {
       },
     });
 
-    const instructor1 = createRecord(storage, partnerModel, "res.partner", { name: "John" });
-    const instructor2 = createRecord(storage, partnerModel, "res.partner", { name: "Jane" });
+    const instructor1 = createRecord(storage, partnerModel, "res.partner", {
+      name: "John",
+    });
+    const instructor2 = createRecord(storage, partnerModel, "res.partner", {
+      name: "Jane",
+    });
 
     const course = createRecord(storage, courseModel, "academy.course", {
       title: "Math",
@@ -148,7 +164,9 @@ describe("relation-fields (W039)", () => {
       },
     });
 
-    const instructor = createRecord(storage, partnerModel, "res.partner", { name: "John" });
+    const instructor = createRecord(storage, partnerModel, "res.partner", {
+      name: "John",
+    });
     const course = createRecord(storage, courseModel, "academy.course", {
       title: "Math",
       instructor_id: instructor.id,

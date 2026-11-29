@@ -10,7 +10,11 @@ import {
 describe("compute-graph (W047)", () => {
   test("graph builds from depends paths", () => {
     const nodes = [
-      { field: "total", depends: ["price", "qty"], compute: (v) => (v.price as number) * (v.qty as number) },
+      {
+        field: "total",
+        depends: ["price", "qty"],
+        compute: (v) => (v.price as number) * (v.qty as number),
+      },
       { field: "price", depends: [], compute: () => 10 },
       { field: "qty", depends: [], compute: () => 5 },
     ];
@@ -37,7 +41,11 @@ describe("compute-graph (W047)", () => {
     const nodes = [
       { field: "x", depends: [], compute: () => 1 },
       { field: "y", depends: [], compute: () => 2 },
-      { field: "z", depends: ["x", "y"], compute: (v) => (v.x as number) + (v.y as number) },
+      {
+        field: "z",
+        depends: ["x", "y"],
+        compute: (v) => (v.x as number) + (v.y as number),
+      },
     ];
 
     const graph = buildComputeGraph(nodes);
@@ -77,17 +85,21 @@ describe("compute-graph (W047)", () => {
 
     try {
       buildComputeGraph(nodes);
-    } catch (e) {
-      expect(e).toBeInstanceOf(ComputeGraphError);
-      expect((e as ComputeGraphError).code).toBe("CYCLE_DETECTED");
-      expect((e as ComputeGraphError).cycle).toContain("a");
-      expect((e as ComputeGraphError).cycle).toContain("b");
+    } catch (error) {
+      expect(error).toBeInstanceOf(ComputeGraphError);
+      expect((error as ComputeGraphError).code).toBe("CYCLE_DETECTED");
+      expect((error as ComputeGraphError).cycle).toContain("a");
+      expect((error as ComputeGraphError).cycle).toContain("b");
     }
   });
 
   test("evaluateComputeGraph computes values in order", () => {
     const nodes = [
-      { field: "total", depends: ["price", "qty"], compute: (v) => (v.price as number) * (v.qty as number) },
+      {
+        field: "total",
+        depends: ["price", "qty"],
+        compute: (v) => (v.price as number) * (v.qty as number),
+      },
       { field: "price", depends: [], compute: () => 10 },
       { field: "qty", depends: [], compute: () => 5 },
     ];
@@ -102,7 +114,11 @@ describe("compute-graph (W047)", () => {
 
   test("evaluateComputeGraph uses initial values", () => {
     const nodes = [
-      { field: "total", depends: ["price", "qty"], compute: (v) => (v.price as number) * (v.qty as number) },
+      {
+        field: "total",
+        depends: ["price", "qty"],
+        compute: (v) => (v.price as number) * (v.qty as number),
+      },
       { field: "price", depends: [], compute: () => 10 },
       { field: "qty", depends: [], compute: () => 5 },
     ];
@@ -129,9 +145,7 @@ describe("compute-graph (W047)", () => {
   });
 
   test("getComputeDependencies returns empty for unknown field", () => {
-    const nodes = [
-      { field: "a", depends: [], compute: () => 0 },
-    ];
+    const nodes = [{ field: "a", depends: [], compute: () => 0 }];
     const graph = buildComputeGraph(nodes);
 
     const deps = getComputeDependencies(graph, "unknown");
@@ -161,21 +175,19 @@ describe("compute-graph (W047)", () => {
     expect(() => buildComputeGraph(nodes)).toThrow(ComputeGraphError);
     try {
       buildComputeGraph(nodes);
-    } catch (e) {
-      expect((e as ComputeGraphError).code).toBe("DUPLICATE_FIELD");
+    } catch (error) {
+      expect((error as ComputeGraphError).code).toBe("DUPLICATE_FIELD");
     }
   });
 
   test("missing dependency throws", () => {
-    const nodes = [
-      { field: "a", depends: ["missing"], compute: () => 0 },
-    ];
+    const nodes = [{ field: "a", depends: ["missing"], compute: () => 0 }];
 
     expect(() => buildComputeGraph(nodes)).toThrow(ComputeGraphError);
     try {
       buildComputeGraph(nodes);
-    } catch (e) {
-      expect((e as ComputeGraphError).code).toBe("MISSING_DEPENDENCY");
+    } catch (error) {
+      expect((error as ComputeGraphError).code).toBe("MISSING_DEPENDENCY");
     }
   });
 });

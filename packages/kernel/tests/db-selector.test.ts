@@ -36,7 +36,10 @@ describe("database selector", () => {
       selectDatabase({ ...BASE_INPUT, registry_generation: undefined }),
     ).toThrow("registry_generation");
     expect(() =>
-      selectDatabase({ ...BASE_INPUT, registry_generation: null as unknown as number }),
+      selectDatabase({
+        ...BASE_INPUT,
+        registry_generation: null as unknown as number,
+      }),
     ).toThrow("registry_generation");
   });
 });

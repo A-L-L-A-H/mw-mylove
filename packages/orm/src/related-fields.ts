@@ -1,10 +1,11 @@
-import type { Environment } from "./env-api.ts";
-
 export interface RelatedFieldConfig {
   readonly path: string;
   readonly readonly?: boolean;
   readonly stored?: boolean;
-  readonly inverse?: (value: unknown, sourceRecord: Record<string, unknown>) => void;
+  readonly inverse?: (
+    value: unknown,
+    sourceRecord: Record<string, unknown>,
+  ) => void;
 }
 
 export interface RelatedFieldDefinition {
@@ -18,7 +19,7 @@ export function parseRelatedPath(path: string): readonly string[] {
 
 export function resolveRelatedPath(
   record: Record<string, unknown>,
-  path: readonly string[]
+  path: readonly string[],
 ): unknown {
   let current: unknown = record;
   for (const segment of path) {
@@ -35,7 +36,7 @@ export function resolveRelatedPath(
 
 export function getRelatedValue(
   record: Record<string, unknown>,
-  config: RelatedFieldConfig
+  config: RelatedFieldConfig,
 ): unknown {
   const path = parseRelatedPath(config.path);
   return resolveRelatedPath(record, path);
@@ -45,7 +46,7 @@ export function setRelatedValue(
   sourceRecord: Record<string, unknown>,
   config: RelatedFieldConfig,
   value: unknown,
-  targetRecord: Record<string, unknown>
+  targetRecord: Record<string, unknown>,
 ): boolean {
   if (config.readonly) {
     return false;
@@ -57,7 +58,7 @@ export function setRelatedValue(
   }
 
   let current: Record<string, unknown> = targetRecord;
-  
+
   // If path has only one segment, set directly on targetRecord
   if (path.length === 1) {
     current[path[0]] = value;
@@ -70,7 +71,11 @@ export function setRelatedValue(
   // For nested paths, traverse/create intermediate objects
   for (let i = 0; i < path.length - 1; i++) {
     const segment = path[i];
-    if (!(segment in current) || current[segment] === null || current[segment] === undefined) {
+    if (
+      !(segment in current) ||
+      current[segment] === null ||
+      current[segment] === undefined
+    ) {
       current[segment] = {};
     }
     const next = current[segment];
@@ -80,7 +85,7 @@ export function setRelatedValue(
     current = next as Record<string, unknown>;
   }
 
-  const lastSegment = path[path.length - 1];
+  const lastSegment = path.at(-1);
   current[lastSegment] = value;
 
   if (config.inverse) {
@@ -91,20 +96,21 @@ export function setRelatedValue(
 }
 
 export function buildRelatedFieldsDefinitions(
-  fields: Record<string, { related?: RelatedFieldConfig }>
+  fields: Record<string, { related?: RelatedFieldConfig }>,
 ): readonly RelatedFieldDefinition[] {
-  return Object.entries(fields)
-    .filter(([, def]) => def.related)
-    .map(([name, def]) => ({
-      name,
-      config: def.related!,
-    }));
+  const definitions: RelatedFieldDefinition[] = [];
+  for (const [name, def] of Object.entries(fields)) {
+    if (def.related) {
+      definitions.push({ name, config: def.related });
+    }
+  }
+  return definitions;
 }
 
 export function computeStoredRelatedFields(
   sourceRecord: Record<string, unknown>,
   relatedFields: readonly RelatedFieldDefinition[],
-  targetRecords: Map<string, Record<string, unknown>>
+  targetRecords: Map<string, Record<string, unknown>>,
 ): Map<string, Record<string, unknown>> {
   const updates = new Map<string, Record<string, unknown>>();
 
@@ -128,7 +134,12 @@ export function computeStoredRelatedFields(
       path: relativePath,
     };
 
-    const success = setRelatedValue(sourceRecord, relativeConfig, value, targetRecord);
+    const success = setRelatedValue(
+      sourceRecord,
+      relativeConfig,
+      value,
+      targetRecord,
+    );
     if (success) {
       updates.set(targetModel, { ...targetRecord });
     }

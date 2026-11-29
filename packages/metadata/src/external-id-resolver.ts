@@ -1,4 +1,4 @@
-import { ExternalIdRegistry } from "./ir-model-data.ts";
+import type { ExternalIdRegistry } from "./ir-model-data.ts";
 
 export class ResolverError extends Error {
   readonly code: string;
@@ -33,14 +33,19 @@ export class ExternalIdResolver {
     this.#registry.register({ module, name, model, resId });
   }
 
-  addAlias(module: string, aliasName: string, targetModule: string, targetName: string): void {
+  addAlias(
+    module: string,
+    aliasName: string,
+    targetModule: string,
+    targetName: string,
+  ): void {
     const aliasKey = ExternalIdResolver.#key(module, aliasName);
     const targetKey = ExternalIdResolver.#key(targetModule, targetName);
 
     if (!this.#registry.resolve(targetModule, targetName)) {
       throw new ResolverError(
         "ALIAS_TARGET_NOT_FOUND",
-        `Alias target ${targetKey} not published`
+        `Alias target ${targetKey} not published`,
       );
     }
 
@@ -50,14 +55,22 @@ export class ExternalIdResolver {
   resolve(module: string, name: string): ResolvedRecord {
     const direct = this.#registry.resolve(module, name);
     if (direct) {
-      return { module: direct.module, name: direct.name, model: direct.model, resId: direct.resId };
+      return {
+        module: direct.module,
+        name: direct.name,
+        model: direct.model,
+        resId: direct.resId,
+      };
     }
 
     const aliasKey = ExternalIdResolver.#key(module, name);
     const targetKey = this.#aliases.get(aliasKey);
     if (targetKey) {
       const dotIndex = targetKey.indexOf(".");
-      const target = this.#registry.resolve(targetKey.slice(0, dotIndex), targetKey.slice(dotIndex + 1));
+      const target = this.#registry.resolve(
+        targetKey.slice(0, dotIndex),
+        targetKey.slice(dotIndex + 1),
+      );
       if (target) {
         return {
           module: target.module,
@@ -70,7 +83,7 @@ export class ExternalIdResolver {
 
     throw new ResolverError(
       "RESOLVE_NOT_FOUND",
-      `External id ${module}.${name} not resolvable`
+      `External id ${module}.${name} not resolvable`,
     );
   }
 
@@ -79,11 +92,19 @@ export class ExternalIdResolver {
     if (!record) {
       throw new ResolverError(
         "RENAME_SOURCE_NOT_FOUND",
-        `External id ${module}.${oldName} not published`
+        `External id ${module}.${oldName} not published`,
       );
     }
 
-    this.#registry.register({ module, name: newName, model: record.model, resId: record.resId });
-    this.#aliases.set(ExternalIdResolver.#key(module, oldName), ExternalIdResolver.#key(module, newName));
+    this.#registry.register({
+      module,
+      name: newName,
+      model: record.model,
+      resId: record.resId,
+    });
+    this.#aliases.set(
+      ExternalIdResolver.#key(module, oldName),
+      ExternalIdResolver.#key(module, newName),
+    );
   }
 }

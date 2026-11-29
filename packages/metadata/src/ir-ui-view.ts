@@ -25,12 +25,15 @@ export class ViewRegistry {
 
   register(row: ViewRow): void {
     if (this.#views.has(row.name)) {
-      throw new ViewRegistryError("VIEW_EXISTS", `View ${row.name} already registered`);
+      throw new ViewRegistryError(
+        "VIEW_EXISTS",
+        `View ${row.name} already registered`,
+      );
     }
     if (row.inheritId !== undefined && !this.#views.has(row.inheritId)) {
       throw new ViewRegistryError(
         "PARENT_VIEW_NOT_FOUND",
-        `View ${row.name} inherits unknown view ${row.inheritId}`
+        `View ${row.name} inherits unknown view ${row.inheritId}`,
       );
     }
     this.#views.set(row.name, row);
@@ -43,7 +46,10 @@ export class ViewRegistry {
   require(name: string): ViewRow {
     const view = this.#views.get(name);
     if (!view) {
-      throw new ViewRegistryError("VIEW_NOT_FOUND", `View ${name} not registered`);
+      throw new ViewRegistryError(
+        "VIEW_NOT_FOUND",
+        `View ${name} not registered`,
+      );
     }
     return view;
   }

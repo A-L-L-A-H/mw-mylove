@@ -1,5 +1,8 @@
 export class NoupdateError extends Error {
-  constructor(readonly code: string, message: string) {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
     super(message);
     this.name = "NoupdateError";
   }
@@ -23,7 +26,10 @@ export class NoupdateApplier {
 
   seed(state: RecordState): RecordState {
     this.assertExternalId(state.externalId);
-    const stored: RecordState = { externalId: state.externalId, values: { ...state.values } };
+    const stored: RecordState = {
+      externalId: state.externalId,
+      values: { ...state.values },
+    };
     this.records.set(stored.externalId, stored);
     return stored;
   }
@@ -32,12 +38,18 @@ export class NoupdateApplier {
     this.assertExternalId(plan.externalId);
     const current = this.records.get(plan.externalId);
     if (!current) {
-      throw new NoupdateError("RECORD_NOT_FOUND", `RECORD_NOT_FOUND: ${plan.externalId}`);
+      throw new NoupdateError(
+        "RECORD_NOT_FOUND",
+        `RECORD_NOT_FOUND: ${plan.externalId}`,
+      );
     }
     if (plan.noupdate) {
       return current;
     }
-    const updated: RecordState = { externalId: plan.externalId, values: { ...plan.values } };
+    const updated: RecordState = {
+      externalId: plan.externalId,
+      values: { ...plan.values },
+    };
     this.records.set(updated.externalId, updated);
     return updated;
   }
@@ -45,14 +57,20 @@ export class NoupdateApplier {
   get(externalId: string): RecordState {
     const state = this.records.get(externalId);
     if (!state) {
-      throw new NoupdateError("RECORD_NOT_FOUND", `RECORD_NOT_FOUND: ${externalId}`);
+      throw new NoupdateError(
+        "RECORD_NOT_FOUND",
+        `RECORD_NOT_FOUND: ${externalId}`,
+      );
     }
     return state;
   }
 
   private assertExternalId(externalId: string): void {
     if (!RECORD_ID.test(externalId)) {
-      throw new NoupdateError("EXTERNAL_ID_INVALID", `EXTERNAL_ID_INVALID: ${externalId}`);
+      throw new NoupdateError(
+        "EXTERNAL_ID_INVALID",
+        `EXTERNAL_ID_INVALID: ${externalId}`,
+      );
     }
   }
 }

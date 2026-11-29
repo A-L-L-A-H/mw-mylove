@@ -20,8 +20,8 @@ describe("identifier-normalizer (W034)", () => {
     let thrownError: IdentifierNormalizerError | null = null;
     try {
       normalizeIdentifier(longName);
-    } catch (e) {
-      thrownError = e as IdentifierNormalizerError;
+    } catch (error) {
+      thrownError = error as IdentifierNormalizerError;
     }
     expect(thrownError).toBeInstanceOf(IdentifierNormalizerError);
     expect(thrownError?.code).toBe("IDENTIFIER_TOO_LONG");
@@ -34,10 +34,16 @@ describe("identifier-normalizer (W034)", () => {
     expect(normalizeIdentifier("with.dots")).toBe("with_dots");
     expect(normalizeIdentifier("UPPERCASE")).toBe("uppercase");
     expect(normalizeIdentifier("MixedCase.Name")).toBe("mixedcase_name");
-    expect(normalizeIdentifier("_leading_underscore")).toBe("leading_underscore");
-    expect(normalizeIdentifier("trailing_underscore_")).toBe("trailing_underscore");
+    expect(normalizeIdentifier("_leading_underscore")).toBe(
+      "leading_underscore",
+    );
+    expect(normalizeIdentifier("trailing_underscore_")).toBe(
+      "trailing_underscore",
+    );
     expect(normalizeIdentifier("123numeric")).toBe("123numeric");
-    expect(normalizeIdentifier("name-with-special!@#chars")).toBe("namewithspecialchars");
+    expect(normalizeIdentifier("name-with-special!@#chars")).toBe(
+      "namewithspecialchars",
+    );
   });
 
   test("normalizeIdentifier at max length passes", () => {

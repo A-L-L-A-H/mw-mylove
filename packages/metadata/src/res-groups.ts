@@ -32,7 +32,7 @@ export class GroupRegistry {
       if (!this.#groups.has(implied)) {
         throw new GroupsError(
           "IMPLIED_GROUP_NOT_FOUND",
-          `Group ${name} implies unknown group ${implied}`
+          `Group ${name} implies unknown group ${implied}`,
         );
       }
     }
@@ -52,11 +52,12 @@ export class GroupRegistry {
   }
 
   impliedGroups(name: string): string[] {
-    this.require(name);
+    const group = this.require(name);
     const result = new Set<string>();
-    const stack = [...this.#groups.get(name)!.implies];
+    const stack = [...group.implies];
     while (stack.length > 0) {
-      const current = stack.pop()!;
+      const current = stack.pop();
+      if (current === undefined) continue;
       if (result.has(current)) continue;
       result.add(current);
       stack.push(...(this.#groups.get(current)?.implies ?? []));
@@ -67,7 +68,10 @@ export class GroupRegistry {
   addPrivilege(row: PrivilegeRow): void {
     this.require(row.group);
     if (!row.operation) {
-      throw new GroupsError("EMPTY_OPERATION", `Privilege for ${row.group} has empty operation`);
+      throw new GroupsError(
+        "EMPTY_OPERATION",
+        `Privilege for ${row.group} has empty operation`,
+      );
     }
     this.#privileges.push(row);
   }
@@ -79,8 +83,8 @@ export class GroupRegistry {
 
   effectivePrivileges(group: string): PrivilegeRow[] {
     this.require(group);
-    const allGroups = [group, ...this.impliedGroups(group)];
-    return this.#privileges.filter((p) => allGroups.includes(p.group));
+    const allGroups = new Set([group, ...this.impliedGroups(group)]);
+    return this.#privileges.filter((p) => allGroups.has(p.group));
   }
 
   addUserToGroup(user: string, group: string): void {
@@ -90,15 +94,13 @@ export class GroupRegistry {
     this.#userMemberships.set(user, memberships);
   }
 
-  userHasPrivilege(
-    user: string,
-    model: string,
-    operation: string
-  ): boolean {
+  userHasPrivilege(user: string, model: string, operation: string): boolean {
     const memberships = this.#userMemberships.get(user) ?? new Set<string>();
     for (const group of memberships) {
       const effective = this.effectivePrivileges(group);
-      if (effective.some((p) => p.model === model && p.operation === operation)) {
+      if (
+        effective.some((p) => p.model === model && p.operation === operation)
+      ) {
         return true;
       }
     }

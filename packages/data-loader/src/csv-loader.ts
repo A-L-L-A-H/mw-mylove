@@ -1,5 +1,8 @@
 export class CsvLoaderError extends Error {
-  constructor(readonly code: string, message: string) {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
     super(message);
     this.name = "CsvLoaderError";
   }
@@ -18,7 +21,10 @@ export function parseCsv(raw: string): CsvRow[] {
   }
   const header = splitLine(lines[0]);
   if (!header.includes("id")) {
-    throw new CsvLoaderError("CSV_HEADER_INVALID", "CSV_HEADER_INVALID: header must contain an id column");
+    throw new CsvLoaderError(
+      "CSV_HEADER_INVALID",
+      "CSV_HEADER_INVALID: header must contain an id column",
+    );
   }
   const rows: CsvRow[] = [];
   for (let lineIndex = 1; lineIndex < lines.length; lineIndex += 1) {
@@ -27,21 +33,31 @@ export function parseCsv(raw: string): CsvRow[] {
     }
     const cells = splitLine(lines[lineIndex]);
     if (cells.length !== header.length) {
-      throw new CsvLoaderError("CSV_ROW_MALFORMED", `CSV_ROW_MALFORMED: row ${lineIndex + 1} has ${cells.length} cells, expected ${header.length}`);
+      throw new CsvLoaderError(
+        "CSV_ROW_MALFORMED",
+        `CSV_ROW_MALFORMED: row ${lineIndex + 1} has ${cells.length} cells, ` +
+          `expected ${header.length}`,
+      );
     }
     const fields: Record<string, string> = {};
-    header.forEach((column, index) => {
+    for (const [index, column] of header.entries()) {
       fields[column] = cells[index];
-    });
+    }
     if (!fields.id) {
-      throw new CsvLoaderError("CSV_ID_MISSING", `CSV_ID_MISSING: row ${lineIndex + 1} has empty id`);
+      throw new CsvLoaderError(
+        "CSV_ID_MISSING",
+        `CSV_ID_MISSING: row ${lineIndex + 1} has empty id`,
+      );
     }
     rows.push({ id: fields.id, fields });
   }
   const seen = new Set<string>();
   for (const row of rows) {
     if (seen.has(row.id)) {
-      throw new CsvLoaderError("CSV_DUPLICATE_ID", `CSV_DUPLICATE_ID: duplicate external id: ${row.id}`);
+      throw new CsvLoaderError(
+        "CSV_DUPLICATE_ID",
+        `CSV_DUPLICATE_ID: duplicate external id: ${row.id}`,
+      );
     }
     seen.add(row.id);
   }
@@ -49,7 +65,7 @@ export function parseCsv(raw: string): CsvRow[] {
 }
 
 function splitLines(raw: string): string[] {
-  return raw.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
+  return raw.replaceAll("\r\n", "\n").replace(/\n$/, "").split("\n");
 }
 
 function splitLine(line: string): string[] {
@@ -102,7 +118,10 @@ export class CsvRecordStore {
   get(id: string): Record<string, string> {
     const row = this.rows.get(id);
     if (!row) {
-      throw new CsvLoaderError("RECORD_NOT_FOUND", `RECORD_NOT_FOUND: no record with external id: ${id}`);
+      throw new CsvLoaderError(
+        "RECORD_NOT_FOUND",
+        `RECORD_NOT_FOUND: no record with external id: ${id}`,
+      );
     }
     return row;
   }

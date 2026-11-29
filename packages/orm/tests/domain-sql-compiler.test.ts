@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { compileDomain, compileSelect, compileCount, DomainSqlCompilerError } from "../src/domain-sql-compiler.ts";
+import {
+  compileDomain,
+  compileSelect,
+  compileCount,
+} from "../src/domain-sql-compiler.ts";
 
 describe("domain-sql-compiler (W042)", () => {
   test("compiler emits placeholders for all values", () => {
@@ -54,7 +58,11 @@ describe("domain-sql-compiler (W042)", () => {
   });
 
   test("AND compiles to AND", () => {
-    const domain = ["&", { field: "a", operator: "=", value: 1 }, { field: "b", operator: ">", value: 2 }];
+    const domain = [
+      "&",
+      { field: "a", operator: "=", value: 1 },
+      { field: "b", operator: ">", value: 2 },
+    ];
     const result = compileDomain(domain);
 
     expect(result.sql).toBe("WHERE (a = $1 AND b > $2)");
@@ -62,7 +70,11 @@ describe("domain-sql-compiler (W042)", () => {
   });
 
   test("OR compiles to OR", () => {
-    const domain = ["|", { field: "a", operator: "=", value: 1 }, { field: "b", operator: "=", value: 2 }];
+    const domain = [
+      "|",
+      { field: "a", operator: "=", value: 1 },
+      { field: "b", operator: "=", value: 2 },
+    ];
     const result = compileDomain(domain);
 
     expect(result.sql).toBe("WHERE (a = $1 OR b = $2)");
@@ -78,7 +90,11 @@ describe("domain-sql-compiler (W042)", () => {
   });
 
   test("in operator compiles with multiple placeholders", () => {
-    const domain = { field: "status", operator: "in", value: ["active", "pending", "done"] };
+    const domain = {
+      field: "status",
+      operator: "in",
+      value: ["active", "pending", "done"],
+    };
     const result = compileDomain(domain);
 
     expect(result.sql).toBe("WHERE status IN ($1, $2, $3)");
@@ -86,7 +102,11 @@ describe("domain-sql-compiler (W042)", () => {
   });
 
   test("not in operator compiles with multiple placeholders", () => {
-    const domain = { field: "status", operator: "not in", value: ["cancelled", "rejected"] };
+    const domain = {
+      field: "status",
+      operator: "not in",
+      value: ["cancelled", "rejected"],
+    };
     const result = compileDomain(domain);
 
     expect(result.sql).toBe("WHERE status NOT IN ($1, $2)");
@@ -112,7 +132,11 @@ describe("domain-sql-compiler (W042)", () => {
   test("complex nested domain compiles correctly", () => {
     const domain = [
       "&",
-      ["|", { field: "a", operator: "=", value: 1 }, { field: "b", operator: "=", value: 2 }],
+      [
+        "|",
+        { field: "a", operator: "=", value: 1 },
+        { field: "b", operator: "=", value: 2 },
+      ],
       ["!", { field: "c", operator: "=", value: 3 }],
     ];
     const result = compileDomain(domain);
@@ -131,7 +155,9 @@ describe("domain-sql-compiler (W042)", () => {
       offset: 20,
     });
 
-    expect(result.sql).toBe('SELECT id, name, email FROM users WHERE active = $1 ORDER BY name ASC LIMIT 10 OFFSET 20');
+    expect(result.sql).toBe(
+      "SELECT id, name, email FROM users WHERE active = $1 ORDER BY name ASC LIMIT 10 OFFSET 20",
+    );
     expect(result.params).toEqual([true]);
   });
 
@@ -143,7 +169,9 @@ describe("domain-sql-compiler (W042)", () => {
       columns: ["u.id", "u.name"],
     });
 
-    expect(result.sql).toBe("SELECT u.id, u.name FROM users AS u WHERE u.name = $1");
+    expect(result.sql).toBe(
+      "SELECT u.id, u.name FROM users AS u WHERE u.name = $1",
+    );
     expect(result.params).toEqual(["test"]);
   });
 
@@ -181,14 +209,18 @@ describe("domain-sql-compiler (W042)", () => {
     const domain = { field: "name", operator: "=", value: "test" };
     const result = compileCount(domain, { table: "users", tableAlias: "u" });
 
-    expect(result.sql).toBe("SELECT COUNT(*) FROM users AS u WHERE u.name = $1");
+    expect(result.sql).toBe(
+      "SELECT COUNT(*) FROM users AS u WHERE u.name = $1",
+    );
     expect(result.params).toEqual(["test"]);
   });
 
   test("empty IN array throws", () => {
     const domain = { field: "id", operator: "in", value: [] };
 
-    expect(() => compileDomain(domain)).toThrow("IN/NOT IN requires non-empty array");
+    expect(() => compileDomain(domain)).toThrow(
+      "IN/NOT IN requires non-empty array",
+    );
   });
 
   test("invalid LIMIT throws", () => {

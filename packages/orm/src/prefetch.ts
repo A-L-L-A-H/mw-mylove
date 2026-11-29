@@ -13,16 +13,19 @@ export interface PrefetchResult {
 
 export interface PrefetchableRecordset {
   prefetch(config: PrefetchConfig): Promise<PrefetchResult>;
-  prefetchRelated(field: string, config: PrefetchConfig): Promise<PrefetchResult>;
+  prefetchRelated(
+    field: string,
+    config: PrefetchConfig,
+  ): Promise<PrefetchResult>;
 }
 
 export function createPrefetchPlan(
   recordset: Recordset<unknown>,
-  config: PrefetchConfig
+  config: PrefetchConfig,
 ): PrefetchResult {
   const records = recordset.toArray();
   const fieldsToFetch = config.fields.filter(
-    (f) => !records.every((r) => f in r)
+    (f) => !records.every((r) => f in r),
   );
 
   if (fieldsToFetch.length === 0) {
@@ -43,7 +46,7 @@ export function createPrefetchPlan(
 export function createRelatedPrefetchPlan(
   recordset: Recordset<unknown>,
   field: string,
-  config: PrefetchConfig
+  config: PrefetchConfig,
 ): PrefetchResult {
   const records = recordset.toArray();
   const relatedRecords: unknown[] = [];
@@ -58,7 +61,7 @@ export function createRelatedPrefetchPlan(
   }
 
   const fieldsToFetch = config.fields.filter(
-    (f) => !relatedRecords.every((r) => f in (r as Record<string, unknown>))
+    (f) => !relatedRecords.every((r) => f in (r as Record<string, unknown>)),
   );
 
   if (fieldsToFetch.length === 0 || relatedRecords.length === 0) {
@@ -79,18 +82,20 @@ export function createRelatedPrefetchPlan(
 export function applyPrefetchResults<T extends Record<string, unknown>>(
   records: readonly T[],
   fields: readonly string[],
-  values: Map<string, Map<string | number, unknown>>
+  values: Map<string, Map<string | number, unknown>>,
 ): T[] {
   return records.map((record) => {
     const id = record.id;
+    const validId =
+      typeof id === "string" || typeof id === "number" ? id : undefined;
     const updated = { ...record };
 
     for (const field of fields) {
       // Only set if field is not already present (undefined)
       if (!(field in updated) || updated[field] === undefined) {
         const fieldValues = values.get(field);
-        if (fieldValues && fieldValues.has(id!)) {
-          updated[field] = fieldValues.get(id!);
+        if (validId !== undefined && fieldValues?.has(validId)) {
+          updated[field] = fieldValues.get(validId);
         }
       }
     }
@@ -103,7 +108,7 @@ export function applyRelatedPrefetchResults<T extends Record<string, unknown>>(
   records: readonly T[],
   field: string,
   fields: readonly string[],
-  values: Map<string, Map<string | number, unknown>>
+  values: Map<string, Map<string | number, unknown>>,
 ): T[] {
   return records.map((record) => {
     const related = (record as Record<string, unknown>)[field];
@@ -127,7 +132,9 @@ export function applyRelatedPrefetchResults<T extends Record<string, unknown>>(
     });
 
     const updated = { ...record };
-    updated[field] = Array.isArray(related) ? updatedRelated : updatedRelated[0];
+    updated[field] = Array.isArray(related)
+      ? updatedRelated
+      : updatedRelated[0];
     return updated;
   });
 }
@@ -135,18 +142,23 @@ export function applyRelatedPrefetchResults<T extends Record<string, unknown>>(
 export function prefetchScalarFields<T extends Record<string, unknown>>(
   records: readonly T[],
   fields: readonly string[],
-  fetchFn: (ids: readonly (string | number)[], fields: readonly string[]) => Map<string, Map<string | number, unknown>>
+  fetchFn: (
+    ids: readonly (string | number)[],
+    fields: readonly string[],
+  ) => Map<string, Map<string | number, unknown>>,
 ): PrefetchResult {
   if (records.length === 0 || fields.length === 0) {
     return { queryCount: 0, prefetchedFields: [], recordCount: 0 };
   }
 
-  const ids = records.map((r) => r.id).filter((id): id is string | number => id != null);
+  const ids = records
+    .map((r) => r.id)
+    .filter((id): id is string | number => id != null);
   if (ids.length === 0) {
     return { queryCount: 0, prefetchedFields: [], recordCount: 0 };
   }
 
-  const values = fetchFn(ids, fields);
+  fetchFn(ids, fields);
 
   return {
     queryCount: 1,
@@ -159,7 +171,10 @@ export function prefetchRelatedFields<T extends Record<string, unknown>>(
   records: readonly T[],
   field: string,
   fields: readonly string[],
-  fetchFn: (ids: readonly (string | number)[], fields: readonly string[]) => Map<string, Map<string | number, unknown>>
+  fetchFn: (
+    ids: readonly (string | number)[],
+    fields: readonly string[],
+  ) => Map<string, Map<string | number, unknown>>,
 ): PrefetchResult {
   const relatedIds = new Set<string | number>();
 
@@ -181,7 +196,7 @@ export function prefetchRelatedFields<T extends Record<string, unknown>>(
   }
 
   const ids = [...relatedIds];
-  const values = fetchFn(ids, fields);
+  fetchFn(ids, fields);
 
   return {
     queryCount: 1,

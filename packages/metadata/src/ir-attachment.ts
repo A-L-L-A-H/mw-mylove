@@ -1,5 +1,8 @@
 export class AttachmentError extends Error {
-  constructor(readonly code: string, message: string) {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
     super(message);
     this.name = "AttachmentError";
   }
@@ -28,10 +31,16 @@ export class AttachmentStore {
     size?: number;
   }): AttachmentRecord {
     if (!CHECKSUM_PATTERN.test(input.checksum)) {
-      throw new AttachmentError("CHECKSUM_INVALID", `CHECKSUM_INVALID: checksum must be sha256 hex: ${input.checksum}`);
+      throw new AttachmentError(
+        "CHECKSUM_INVALID",
+        `CHECKSUM_INVALID: checksum must be sha256 hex: ${input.checksum}`,
+      );
     }
     if (this.rows.has(input.name)) {
-      throw new AttachmentError("ATTACHMENT_EXISTS", `ATTACHMENT_EXISTS: attachment already registered: ${input.name}`);
+      throw new AttachmentError(
+        "ATTACHMENT_EXISTS",
+        `ATTACHMENT_EXISTS: attachment already registered: ${input.name}`,
+      );
     }
     const record: AttachmentRecord = {
       name: input.name,
@@ -47,7 +56,10 @@ export class AttachmentStore {
   get(name: string): AttachmentRecord {
     const record = this.rows.get(name);
     if (!record) {
-      throw new AttachmentError("ATTACHMENT_NOT_FOUND", `ATTACHMENT_NOT_FOUND: attachment not found: ${name}`);
+      throw new AttachmentError(
+        "ATTACHMENT_NOT_FOUND",
+        `ATTACHMENT_NOT_FOUND: attachment not found: ${name}`,
+      );
     }
     return record;
   }
@@ -61,7 +73,10 @@ export interface SignedUrl {
 export class SignedUrlIssuer {
   constructor(readonly policyTtlSeconds: number) {
     if (!(Number.isFinite(policyTtlSeconds) && policyTtlSeconds > 0)) {
-      throw new AttachmentError("TTL_INVALID", `TTL_INVALID: policy TTL must be positive: ${policyTtlSeconds}`);
+      throw new AttachmentError(
+        "TTL_INVALID",
+        `TTL_INVALID: policy TTL must be positive: ${policyTtlSeconds}`,
+      );
     }
   }
 
@@ -74,7 +89,10 @@ export class SignedUrlIssuer {
 
   verify(signed: SignedUrl, nowSeconds: number): void {
     if (nowSeconds > signed.expiresAt) {
-      throw new AttachmentError("URL_EXPIRED", `URL_EXPIRED: signed URL expired at ${signed.expiresAt}`);
+      throw new AttachmentError(
+        "URL_EXPIRED",
+        `URL_EXPIRED: signed URL expired at ${signed.expiresAt}`,
+      );
     }
   }
 }

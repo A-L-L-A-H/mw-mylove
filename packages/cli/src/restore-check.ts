@@ -57,13 +57,38 @@ export async function dbBackup(
   };
 }
 
+type UnknownArchive = Partial<Record<keyof BackupArchive, unknown>>;
+
+function isBackupArchive(value: unknown): value is BackupArchive {
+  if (typeof value !== "object" || value === null) return false;
+  const candidate = value as UnknownArchive;
+  return (
+    candidate.format === "mw-db-backup" &&
+    candidate.version === 1 &&
+    typeof candidate.contents === "string" &&
+    typeof candidate.sourcePath === "string" &&
+    typeof candidate.createdAt === "string" &&
+    typeof candidate.checksum === "string"
+  );
+}
+
 export async function dbRestoreCheck(
   archivePath: string,
 ): Promise<RestoreCheckResult> {
   let archive: BackupArchive;
   try {
     const raw = await readFile(archivePath, "utf8");
-    archive = JSON.parse(raw) as BackupArchive;
+    const parsed: unknown = JSON.parse(raw);
+    if (!isBackupArchive(parsed)) {
+      return {
+        success: false,
+        valid: false,
+        exitCode: 1,
+        archivePath,
+        error: "invalid archive format",
+      };
+    }
+    archive = parsed;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     return {
@@ -72,20 +97,6 @@ export async function dbRestoreCheck(
       exitCode: 1,
       archivePath,
       error: message,
-    };
-  }
-
-  if (
-    archive.format !== "mw-db-backup" ||
-    archive.version !== 1 ||
-    typeof archive.contents !== "string"
-  ) {
-    return {
-      success: false,
-      valid: false,
-      exitCode: 1,
-      archivePath,
-      error: "invalid archive format",
     };
   }
 

@@ -2,7 +2,6 @@ import { describe, expect, test } from "bun:test";
 import {
   CronRegistry,
   ConfigParameterStore,
-  CronConfigError,
   type CronRow,
 } from "../src/ir-cron-config.ts";
 
@@ -16,7 +15,9 @@ const cron = (overrides: Partial<CronRow> & { name: string }): CronRow => ({
 describe("ir-cron-config (W068)", () => {
   test("cron row stores interval and nextcall", () => {
     const registry = new CronRegistry();
-    registry.register(cron({ name: "cleanup", intervalNumber: 2, intervalUnit: "days" }));
+    registry.register(
+      cron({ name: "cleanup", intervalNumber: 2, intervalUnit: "days" }),
+    );
 
     const row = registry.require("cleanup");
     expect(row.intervalNumber).toBe(2);
@@ -81,17 +82,25 @@ describe("ir-cron-config (W068)", () => {
 
   test("non-positive interval rejected", () => {
     const registry = new CronRegistry();
-    expect(() => registry.register(cron({ name: "c", intervalNumber: 0 }))).toThrow(
-      "INTERVAL_INVALID"
-    );
+    expect(() =>
+      registry.register(cron({ name: "c", intervalNumber: 0 })),
+    ).toThrow("INTERVAL_INVALID");
   });
 
   test("intervalMinutes converts units", () => {
     const registry = new CronRegistry();
-    registry.register(cron({ name: "m", intervalNumber: 30, intervalUnit: "minutes" }));
-    registry.register(cron({ name: "h", intervalNumber: 2, intervalUnit: "hours" }));
-    registry.register(cron({ name: "d", intervalNumber: 1, intervalUnit: "days" }));
-    registry.register(cron({ name: "w", intervalNumber: 1, intervalUnit: "weeks" }));
+    registry.register(
+      cron({ name: "m", intervalNumber: 30, intervalUnit: "minutes" }),
+    );
+    registry.register(
+      cron({ name: "h", intervalNumber: 2, intervalUnit: "hours" }),
+    );
+    registry.register(
+      cron({ name: "d", intervalNumber: 1, intervalUnit: "days" }),
+    );
+    registry.register(
+      cron({ name: "w", intervalNumber: 1, intervalUnit: "weeks" }),
+    );
 
     expect(registry.intervalMinutes("m")).toBe(30);
     expect(registry.intervalMinutes("h")).toBe(120);

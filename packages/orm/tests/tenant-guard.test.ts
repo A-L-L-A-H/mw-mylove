@@ -33,7 +33,9 @@ describe("tenant-guard (W053)", () => {
   test("allowed tenant subset validated - invalid tenant throws", () => {
     const env = createEnv(99);
     expect(() => validateTenantAccess(env, config)).toThrow(TenantGuardError);
-    expect(() => validateTenantAccess(env, config)).toThrow("TENANT_NOT_ALLOWED");
+    expect(() => validateTenantAccess(env, config)).toThrow(
+      "TENANT_NOT_ALLOWED",
+    );
   });
 
   test("allowed tenant subset validated - no tenant throws", () => {
@@ -67,8 +69,12 @@ describe("tenant-guard (W053)", () => {
     const source = { id: 1, name: "Source", tenant_id: 1 };
     const target = { id: 2, name: "Target", tenant_id: 2 };
 
-    expect(() => checkTenantRelation(source, target, config)).toThrow(TenantGuardError);
-    expect(() => checkTenantRelation(source, target, config)).toThrow("CROSS_TENANT_RELATION");
+    expect(() => checkTenantRelation(source, target, config)).toThrow(
+      TenantGuardError,
+    );
+    expect(() => checkTenantRelation(source, target, config)).toThrow(
+      "CROSS_TENANT_RELATION",
+    );
   });
 
   test("checkTenantRelation passes for same tenant", () => {
@@ -130,10 +136,7 @@ describe("tenant-guard (W053)", () => {
   });
 
   test("assertSameTenant passes for no tenant field", () => {
-    const records = [
-      { id: 1 },
-      { id: 2 },
-    ];
+    const records = [{ id: 1 }, { id: 2 }];
 
     expect(() => assertSameTenant(records, "tenant_id")).not.toThrow();
   });
@@ -144,8 +147,12 @@ describe("tenant-guard (W053)", () => {
       { id: 2, tenant_id: 2 },
     ];
 
-    expect(() => assertSameTenant(records, "tenant_id")).toThrow(TenantGuardError);
-    expect(() => assertSameTenant(records, "tenant_id")).toThrow("MULTIPLE_TENANTS");
+    expect(() => assertSameTenant(records, "tenant_id")).toThrow(
+      TenantGuardError,
+    );
+    expect(() => assertSameTenant(records, "tenant_id")).toThrow(
+      "MULTIPLE_TENANTS",
+    );
   });
 
   test("assertSameTenant throws for mixed null and tenant", () => {
@@ -155,18 +162,20 @@ describe("tenant-guard (W053)", () => {
       { id: 3, tenant_id: 2 },
     ];
 
-    expect(() => assertSameTenant(records, "tenant_id")).toThrow("MULTIPLE_TENANTS");
+    expect(() => assertSameTenant(records, "tenant_id")).toThrow(
+      "MULTIPLE_TENANTS",
+    );
   });
 
   test("TenantGuardError contains correct metadata", () => {
     try {
       const env = createEnv(99);
       validateTenantAccess(env, config);
-    } catch (e) {
-      expect(e).toBeInstanceOf(TenantGuardError);
-      expect((e as TenantGuardError).code).toBe("TENANT_NOT_ALLOWED");
-      expect((e as TenantGuardError).tenantId).toBe(99);
-      expect((e as TenantGuardError).allowedTenants).toEqual([1, 2, 3]);
+    } catch (error) {
+      expect(error).toBeInstanceOf(TenantGuardError);
+      expect((error as TenantGuardError).code).toBe("TENANT_NOT_ALLOWED");
+      expect((error as TenantGuardError).tenantId).toBe(99);
+      expect((error as TenantGuardError).allowedTenants).toEqual([1, 2, 3]);
     }
   });
 
@@ -179,6 +188,8 @@ describe("tenant-guard (W053)", () => {
     const source = { id: 1, org_id: 1 };
     const target = { id: 2, org_id: 2 };
 
-    expect(() => checkTenantRelation(source, target, customConfig)).toThrow("CROSS_TENANT_RELATION");
+    expect(() => checkTenantRelation(source, target, customConfig)).toThrow(
+      "CROSS_TENANT_RELATION",
+    );
   });
 });

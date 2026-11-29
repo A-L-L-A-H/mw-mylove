@@ -1,10 +1,5 @@
 import { describe, expect, test, beforeEach } from "bun:test";
-import {
-  FieldCache,
-  createCacheKey,
-  type CacheKey,
-  type CachePolicy,
-} from "../src/field-cache.ts";
+import { FieldCache, createCacheKey } from "../src/field-cache.ts";
 
 describe("field-cache (W050)", () => {
   let cache: FieldCache<string>;

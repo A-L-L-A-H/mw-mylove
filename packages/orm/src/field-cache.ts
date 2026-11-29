@@ -28,9 +28,12 @@ export class FieldCache<T = unknown> {
 
   constructor(policy: Partial<CachePolicy> = {}) {
     this.policy = {
-      maxSize: policy.maxSize ?? 10000,
-      defaultTtl: policy.defaultTtl ?? 300000, // 5 minutes
-      invalidationTriggers: policy.invalidationTriggers ?? ["policy_change", "registry_change"],
+      maxSize: policy.maxSize ?? 10_000,
+      defaultTtl: policy.defaultTtl ?? 300_000, // 5 minutes
+      invalidationTriggers: policy.invalidationTriggers ?? [
+        "policy_change",
+        "registry_change",
+      ],
     };
   }
 
@@ -104,7 +107,7 @@ export class FieldCache<T = unknown> {
 
   invalidateByRegistryGeneration(registryGeneration: number): number {
     return this.invalidateByPredicate(
-      (entry) => entry.key.registryGeneration !== registryGeneration
+      (entry) => entry.key.registryGeneration !== registryGeneration,
     );
   }
 

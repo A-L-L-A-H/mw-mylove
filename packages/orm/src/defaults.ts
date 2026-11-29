@@ -8,12 +8,12 @@ export interface DefaultValue<T = unknown> {
 
 export type DefaultResolver<T = unknown> = (
   env: Environment,
-  defaultValue?: DefaultValue<T>
+  defaultValue?: DefaultValue<T>,
 ) => T | undefined;
 
 export function resolveDefault<T>(
   env: Environment,
-  defaultValue?: DefaultValue<T>
+  defaultValue?: DefaultValue<T>,
 ): T | undefined {
   if (!defaultValue) {
     return undefined;
@@ -36,7 +36,7 @@ export function resolveDefault<T>(
 export function applyDefaults<T extends Record<string, unknown>>(
   env: Environment,
   data: T,
-  defaults: Record<keyof T, DefaultValue | undefined>
+  defaults: Record<keyof T, DefaultValue | undefined>,
 ): T {
   const result = { ...data };
   for (const key of Object.keys(defaults) as Array<keyof T>) {
@@ -52,7 +52,7 @@ export function applyDefaults<T extends Record<string, unknown>>(
 }
 
 export function createDefaultResolver<T extends Record<string, unknown>>(
-  defaults: Record<keyof T, DefaultValue | undefined>
+  defaults: Record<keyof T, DefaultValue | undefined>,
 ): DefaultResolver {
   return (env, _defaultValue) => {
     const data = {} as T;

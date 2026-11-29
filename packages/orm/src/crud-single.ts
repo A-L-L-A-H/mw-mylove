@@ -1,4 +1,4 @@
-import { ModelDescriptor } from "./model-dsl.ts";
+import type { ModelDescriptor } from "./model-dsl.ts";
 
 export interface RecordData {
   readonly id: number | string;
@@ -43,7 +43,10 @@ export function getNextId(storage: InMemoryStorage, modelName: string): number {
   return next;
 }
 
-export function ensureModelStorage(storage: InMemoryStorage, modelName: string): Map<number | string, RecordData> {
+export function ensureModelStorage(
+  storage: InMemoryStorage,
+  modelName: string,
+): Map<number | string, RecordData> {
   let modelRecords = storage.records.get(modelName);
   if (!modelRecords) {
     modelRecords = new Map();

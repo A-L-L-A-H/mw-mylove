@@ -1,5 +1,3 @@
-import { ModelDslError } from "./model-dsl.ts";
-
 const RESERVED_FIELD_NAMES = [
   "id",
   "create_uid",
@@ -17,7 +15,9 @@ export interface DslValidationError {
   readonly fieldName?: string;
 }
 
-export function validateModelDescriptor(descriptor: unknown): DslValidationError[] {
+export function validateModelDescriptor(
+  descriptor: unknown,
+): DslValidationError[] {
   const errors: DslValidationError[] = [];
 
   if (!descriptor || typeof descriptor !== "object") {
@@ -30,10 +30,14 @@ export function validateModelDescriptor(descriptor: unknown): DslValidationError
 
   const desc = descriptor as Record<string, unknown>;
 
-  if (desc.fields && typeof desc.fields === "object" && desc.fields !== null) {
+  if (desc.fields && typeof desc.fields === "object") {
     const fields = desc.fields as Record<string, unknown>;
-    for (const [fieldName, fieldValue] of Object.entries(fields)) {
-      if (RESERVED_FIELD_NAMES.includes(fieldName as (typeof RESERVED_FIELD_NAMES)[number])) {
+    for (const fieldName of Object.keys(fields)) {
+      if (
+        RESERVED_FIELD_NAMES.includes(
+          fieldName as (typeof RESERVED_FIELD_NAMES)[number],
+        )
+      ) {
         errors.push({
           code: "RESERVED_FIELD_NAME",
           message: `Field name "${fieldName}" is reserved and cannot be used`,
@@ -46,10 +50,17 @@ export function validateModelDescriptor(descriptor: unknown): DslValidationError
   return errors;
 }
 
-export function validateFieldDescriptor(fieldName: string, fieldDescriptor: unknown): DslValidationError[] {
+export function validateFieldDescriptor(
+  fieldName: string,
+  _fieldDescriptor: unknown,
+): DslValidationError[] {
   const errors: DslValidationError[] = [];
 
-  if (RESERVED_FIELD_NAMES.includes(fieldName as (typeof RESERVED_FIELD_NAMES)[number])) {
+  if (
+    RESERVED_FIELD_NAMES.includes(
+      fieldName as (typeof RESERVED_FIELD_NAMES)[number],
+    )
+  ) {
     errors.push({
       code: "RESERVED_FIELD_NAME",
       message: `Field name "${fieldName}" is reserved and cannot be used`,
@@ -61,11 +72,17 @@ export function validateFieldDescriptor(fieldName: string, fieldDescriptor: unkn
 }
 
 export function isAcceptedReservedConvention(fieldName: string): boolean {
-  return ACCEPTED_RESERVED_CONVENTIONS.includes(fieldName as (typeof ACCEPTED_RESERVED_CONVENTIONS)[number]);
+  return ACCEPTED_RESERVED_CONVENTIONS.includes(
+    fieldName as (typeof ACCEPTED_RESERVED_CONVENTIONS)[number],
+  );
 }
 
 export function validateAndAcceptReserved(fieldName: string): boolean {
-  if (RESERVED_FIELD_NAMES.includes(fieldName as (typeof RESERVED_FIELD_NAMES)[number])) {
+  if (
+    RESERVED_FIELD_NAMES.includes(
+      fieldName as (typeof RESERVED_FIELD_NAMES)[number],
+    )
+  ) {
     return isAcceptedReservedConvention(fieldName);
   }
   return true;

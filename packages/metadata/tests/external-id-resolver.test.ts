@@ -1,6 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { ExternalIdRegistry } from "../src/ir-model-data.ts";
-import { ExternalIdResolver, ResolverError } from "../src/external-id-resolver.ts";
+import {
+  ExternalIdResolver,
+  ResolverError,
+} from "../src/external-id-resolver.ts";
 
 describe("external-id-resolver (W058)", () => {
   test("resolver returns record for published external id", () => {
@@ -48,7 +51,9 @@ describe("external-id-resolver (W058)", () => {
   test("alias to unpublished target throws", () => {
     const registry = new ExternalIdRegistry();
     const resolver = new ExternalIdResolver(registry);
-    expect(() => resolver.addAlias("base", "a", "base", "missing")).toThrow("ALIAS_TARGET_NOT_FOUND");
+    expect(() => resolver.addAlias("base", "a", "base", "missing")).toThrow(
+      "ALIAS_TARGET_NOT_FOUND",
+    );
   });
 
   test("resolve unknown id throws RESOLVE_NOT_FOUND", () => {
@@ -61,7 +66,9 @@ describe("external-id-resolver (W058)", () => {
   test("rename unpublished source throws", () => {
     const registry = new ExternalIdRegistry();
     const resolver = new ExternalIdResolver(registry);
-    expect(() => resolver.rename("base", "ghost", "anything")).toThrow("RENAME_SOURCE_NOT_FOUND");
+    expect(() => resolver.rename("base", "ghost", "anything")).toThrow(
+      "RENAME_SOURCE_NOT_FOUND",
+    );
   });
 
   test("alias chain resolves through alias of alias", () => {

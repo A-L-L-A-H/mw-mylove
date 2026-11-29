@@ -1,5 +1,8 @@
 export class ExternalIdOwnerError extends Error {
-  constructor(readonly code: string, message: string) {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
     super(message);
     this.name = "ExternalIdOwnerError";
   }
@@ -18,7 +21,11 @@ const DOTTED_NAME = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)*$/;
 export class ExternalIdOwnerRegistry {
   private readonly records = new Map<string, ExternalIdRecord>();
 
-  register(externalId: string, model: string, ownerAddon: string): ExternalIdRecord {
+  register(
+    externalId: string,
+    model: string,
+    ownerAddon: string,
+  ): ExternalIdRecord {
     this.assertIdentifier(externalId, "EXTERNAL_ID_INVALID");
     this.assertIdentifier(model, "MODEL_INVALID");
     this.assertIdentifier(ownerAddon, "OWNER_ADDON_INVALID");
@@ -32,7 +39,12 @@ export class ExternalIdOwnerRegistry {
       }
       return existing;
     }
-    const created: ExternalIdRecord = { externalId, model, ownerAddon, references: [] };
+    const created: ExternalIdRecord = {
+      externalId,
+      model,
+      ownerAddon,
+      references: [],
+    };
     this.records.set(externalId, created);
     return created;
   }
@@ -42,7 +54,10 @@ export class ExternalIdOwnerRegistry {
     this.assertIdentifier(referencingAddon, "OWNER_ADDON_INVALID");
     const record = this.records.get(externalId);
     if (!record) {
-      throw new ExternalIdOwnerError("RECORD_NOT_FOUND", `RECORD_NOT_FOUND: ${externalId}`);
+      throw new ExternalIdOwnerError(
+        "RECORD_NOT_FOUND",
+        `RECORD_NOT_FOUND: ${externalId}`,
+      );
     }
     if (record.references.includes(referencingAddon)) {
       return record;
@@ -58,7 +73,10 @@ export class ExternalIdOwnerRegistry {
   get(externalId: string): ExternalIdRecord {
     const record = this.records.get(externalId);
     if (!record) {
-      throw new ExternalIdOwnerError("RECORD_NOT_FOUND", `RECORD_NOT_FOUND: ${externalId}`);
+      throw new ExternalIdOwnerError(
+        "RECORD_NOT_FOUND",
+        `RECORD_NOT_FOUND: ${externalId}`,
+      );
     }
     return record;
   }
@@ -70,7 +88,10 @@ export class ExternalIdOwnerRegistry {
   private assertIdentifier(value: string, code: string): void {
     const pattern = code === "OWNER_ADDON_INVALID" ? ADDON_NAME : DOTTED_NAME;
     if (!pattern.test(value)) {
-      throw new ExternalIdOwnerError(code, `${code}: invalid identifier: ${value}`);
+      throw new ExternalIdOwnerError(
+        code,
+        `${code}: invalid identifier: ${value}`,
+      );
     }
   }
 }

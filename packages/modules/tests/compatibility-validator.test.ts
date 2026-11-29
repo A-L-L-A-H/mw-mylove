@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { CompatibilityValidator } from "../src/compatibility-validator.ts";
 
-const makeValidator = () => new CompatibilityValidator({ minVersion: "17.0.0", maxVersion: "17.9.9" });
+const makeValidator = () =>
+  new CompatibilityValidator({ minVersion: "17.0.0", maxVersion: "17.9.9" });
 
 describe("CompatibilityValidator", () => {
   test("accepts version inside core range", () => {
@@ -32,18 +33,25 @@ describe("CompatibilityValidator", () => {
 
   test("rejects unparseable module version", () => {
     const validator = makeValidator();
-    expect(() => validator.validate("x", "latest")).toThrow("VERSION_UNPARSEABLE");
+    expect(() => validator.validate("x", "latest")).toThrow(
+      "VERSION_UNPARSEABLE",
+    );
   });
 
   test("rejects invalid range bounds", () => {
     expect(
-      () => new CompatibilityValidator({ minVersion: "17", maxVersion: "17.9.9" }),
+      () =>
+        new CompatibilityValidator({ minVersion: "17", maxVersion: "17.9.9" }),
     ).toThrow("RANGE_INVALID");
   });
 
   test("rejects inverted range", () => {
     expect(
-      () => new CompatibilityValidator({ minVersion: "18.0.0", maxVersion: "17.0.0" }),
+      () =>
+        new CompatibilityValidator({
+          minVersion: "18.0.0",
+          maxVersion: "17.0.0",
+        }),
     ).toThrow("RANGE_INVERTED");
   });
 

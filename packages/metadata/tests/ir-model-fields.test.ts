@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { FieldMetadataStore, FieldMetadataError } from "../src/ir-model-fields.ts";
+import {
+  FieldMetadataStore,
+  FieldMetadataError,
+} from "../src/ir-model-fields.ts";
 
 describe("ir-model-fields (W056)", () => {
   test("field metadata stores type, label, help, required", () => {
@@ -50,7 +53,7 @@ describe("ir-model-fields (W056)", () => {
         type: "selection",
         label: "State",
         required: false,
-      })
+      }),
     ).toThrow(FieldMetadataError);
     expect(() =>
       store.define({
@@ -59,7 +62,7 @@ describe("ir-model-fields (W056)", () => {
         type: "selection",
         label: "State",
         required: false,
-      })
+      }),
     ).toThrow("SELECTION_REQUIRED");
   });
 
@@ -83,7 +86,9 @@ describe("ir-model-fields (W056)", () => {
 
   test("selectionOf unknown field throws FIELD_NOT_FOUND", () => {
     const store = new FieldMetadataStore();
-    expect(() => store.selectionOf("res.partner", "nope")).toThrow("FIELD_NOT_FOUND");
+    expect(() => store.selectionOf("res.partner", "nope")).toThrow(
+      "FIELD_NOT_FOUND",
+    );
   });
 
   test("selectionOf non-selection field throws NOT_SELECTION_FIELD", () => {
@@ -95,14 +100,34 @@ describe("ir-model-fields (W056)", () => {
       label: "Name",
       required: false,
     });
-    expect(() => store.selectionOf("res.partner", "name")).toThrow("NOT_SELECTION_FIELD");
+    expect(() => store.selectionOf("res.partner", "name")).toThrow(
+      "NOT_SELECTION_FIELD",
+    );
   });
 
   test("listForModel returns only that model's fields", () => {
     const store = new FieldMetadataStore();
-    store.define({ modelName: "a.model", name: "x", type: "char", label: "X", required: false });
-    store.define({ modelName: "b.model", name: "y", type: "char", label: "Y", required: false });
-    store.define({ modelName: "a.model", name: "z", type: "char", label: "Z", required: false });
+    store.define({
+      modelName: "a.model",
+      name: "x",
+      type: "char",
+      label: "X",
+      required: false,
+    });
+    store.define({
+      modelName: "b.model",
+      name: "y",
+      type: "char",
+      label: "Y",
+      required: false,
+    });
+    store.define({
+      modelName: "a.model",
+      name: "z",
+      type: "char",
+      label: "Z",
+      required: false,
+    });
 
     const fields = store.listForModel("a.model");
     expect(fields).toHaveLength(2);

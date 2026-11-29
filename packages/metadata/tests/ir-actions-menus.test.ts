@@ -1,7 +1,13 @@
 import { describe, expect, test } from "bun:test";
-import { ActionsMenusRegistry, ActionsMenusError, type ActionRow } from "../src/ir-actions-menus.ts";
+import {
+  ActionsMenusRegistry,
+  ActionsMenusError,
+  type ActionRow,
+} from "../src/ir-actions-menus.ts";
 
-const action = (overrides: Partial<ActionRow> & { name: string }): ActionRow => ({
+const action = (
+  overrides: Partial<ActionRow> & { name: string },
+): ActionRow => ({
   bindingModel: "res.partner",
   viewMode: ["tree", "form"],
   ...overrides,
@@ -10,7 +16,13 @@ const action = (overrides: Partial<ActionRow> & { name: string }): ActionRow => 
 describe("ir-actions-menus (W066)", () => {
   test("action row stores binding model and view mode", () => {
     const registry = new ActionsMenusRegistry();
-    registry.registerAction(action({ name: "partner_action", bindingModel: "res.partner", viewMode: ["kanban"] }));
+    registry.registerAction(
+      action({
+        name: "partner_action",
+        bindingModel: "res.partner",
+        viewMode: ["kanban"],
+      }),
+    );
 
     const row = registry.requireAction("partner_action");
     expect(row.bindingModel).toBe("res.partner");
@@ -28,20 +40,24 @@ describe("ir-actions-menus (W066)", () => {
 
   test("menu referencing unknown action rejected", () => {
     const registry = new ActionsMenusRegistry();
-    expect(() => registry.registerMenu({ name: "m", action: "ghost" })).toThrow("ACTION_NOT_FOUND");
+    expect(() => registry.registerMenu({ name: "m", action: "ghost" })).toThrow(
+      "ACTION_NOT_FOUND",
+    );
   });
 
   test("menu with unknown parent rejected", () => {
     const registry = new ActionsMenusRegistry();
-    expect(() => registry.registerMenu({ name: "m", parentId: "ghost" })).toThrow(
-      "PARENT_MENU_NOT_FOUND"
-    );
+    expect(() =>
+      registry.registerMenu({ name: "m", parentId: "ghost" }),
+    ).toThrow("PARENT_MENU_NOT_FOUND");
   });
 
   test("duplicate action rejected", () => {
     const registry = new ActionsMenusRegistry();
     registry.registerAction(action({ name: "a" }));
-    expect(() => registry.registerAction(action({ name: "a" }))).toThrow("ACTION_EXISTS");
+    expect(() => registry.registerAction(action({ name: "a" }))).toThrow(
+      "ACTION_EXISTS",
+    );
   });
 
   test("duplicate menu rejected", () => {
@@ -52,9 +68,9 @@ describe("ir-actions-menus (W066)", () => {
 
   test("action without view modes rejected", () => {
     const registry = new ActionsMenusRegistry();
-    expect(() => registry.registerAction(action({ name: "a", viewMode: [] }))).toThrow(
-      "VIEW_MODE_EMPTY"
-    );
+    expect(() =>
+      registry.registerAction(action({ name: "a", viewMode: [] })),
+    ).toThrow("VIEW_MODE_EMPTY");
   });
 
   test("actionsForModel filters by binding model", () => {
@@ -77,7 +93,11 @@ describe("ir-actions-menus (W066)", () => {
     registry.registerMenu({ name: "mid", parentId: "root" });
     registry.registerMenu({ name: "leaf", parentId: "mid" });
 
-    expect(registry.menuPathOf("leaf").map((m) => m.name)).toEqual(["root", "mid", "leaf"]);
+    expect(registry.menuPathOf("leaf").map((m) => m.name)).toEqual([
+      "root",
+      "mid",
+      "leaf",
+    ]);
   });
 
   test("requireMenu unknown menu throws", () => {
@@ -89,8 +109,8 @@ describe("ir-actions-menus (W066)", () => {
     const registry = new ActionsMenusRegistry();
     try {
       registry.requireAction("ghost");
-    } catch (e) {
-      expect(e).toBeInstanceOf(ActionsMenusError);
+    } catch (error) {
+      expect(error).toBeInstanceOf(ActionsMenusError);
     }
   });
 });

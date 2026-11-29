@@ -16,7 +16,11 @@ export function redact(fields: LogFields): LogFields {
   for (const [key, value] of Object.entries(fields)) {
     if (REDACT_KEYS.has(key.toLowerCase())) {
       out[key] = REDACTED;
-    } else if (value !== null && typeof value === "object" && !Array.isArray(value)) {
+    } else if (
+      value !== null &&
+      typeof value === "object" &&
+      !Array.isArray(value)
+    ) {
       out[key] = redact(value as LogFields);
     } else {
       out[key] = value;

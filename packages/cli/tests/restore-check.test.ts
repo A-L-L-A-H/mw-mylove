@@ -2,7 +2,11 @@ import { describe, it, expect, beforeEach, afterEach } from "bun:test";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { dbBackup, dbRestoreCheck, runRestoreCheck } from "../src/restore-check.ts";
+import {
+  dbBackup,
+  dbRestoreCheck,
+  runRestoreCheck,
+} from "../src/restore-check.ts";
 
 describe("restore-check", () => {
   let workDir: string;
@@ -30,7 +34,7 @@ describe("restore-check", () => {
       const raw = await readFile(archivePath, "utf8");
       expect(raw).toContain("CREATE TABLE t");
       expect(raw).toContain("mw-db-backup");
-    expect(raw).toContain(result.checksum);
+      expect(raw).toContain(result.checksum);
     });
   });
 
@@ -65,7 +69,16 @@ describe("restore-check", () => {
     });
 
     it("returns exitCode=1 for wrong format marker", async () => {
-      await writeFile(archivePath, JSON.stringify({ format: "other", version: 1, checksum: "x", contents: "y" }), "utf8");
+      await writeFile(
+        archivePath,
+        JSON.stringify({
+          format: "other",
+          version: 1,
+          checksum: "x",
+          contents: "y",
+        }),
+        "utf8",
+      );
       const result = await dbRestoreCheck(archivePath);
       expect(result.valid).toBe(false);
       expect(result.exitCode).toBe(1);
@@ -76,7 +89,11 @@ describe("restore-check", () => {
     it("exits 1 on corrupt archive", async () => {
       await dbBackup(sourcePath, archivePath);
       const raw = await readFile(archivePath, "utf8");
-      await writeFile(archivePath, raw.replace("CREATE TABLE t", "CORRUPTED"), "utf8");
+      await writeFile(
+        archivePath,
+        raw.replace("CREATE TABLE t", "CORRUPTED"),
+        "utf8",
+      );
       const code = await runRestoreCheck(archivePath);
       expect(code).toBe(1);
     });

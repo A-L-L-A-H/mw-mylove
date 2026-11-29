@@ -71,7 +71,12 @@ describe("ReportActionRegistry", () => {
     formats.register(A4);
     const reports = new ReportActionRegistry(formats);
     expect(() =>
-      reports.register({ name: "r", bindingModel: "", template: "t", paperFormat: "a4" }),
+      reports.register({
+        name: "r",
+        bindingModel: "",
+        template: "t",
+        paperFormat: "a4",
+      }),
     ).toThrow("BINDING_MODEL_REQUIRED");
   });
 
@@ -80,7 +85,12 @@ describe("ReportActionRegistry", () => {
     formats.register(A4);
     const reports = new ReportActionRegistry(formats);
     expect(() =>
-      reports.register({ name: "r", bindingModel: "m", template: "", paperFormat: "a4" }),
+      reports.register({
+        name: "r",
+        bindingModel: "m",
+        template: "",
+        paperFormat: "a4",
+      }),
     ).toThrow("TEMPLATE_REQUIRED");
   });
 
@@ -88,7 +98,12 @@ describe("ReportActionRegistry", () => {
     const formats = new PaperFormatRegistry();
     const reports = new ReportActionRegistry(formats);
     expect(() =>
-      reports.register({ name: "r", bindingModel: "m", template: "t", paperFormat: "a4" }),
+      reports.register({
+        name: "r",
+        bindingModel: "m",
+        template: "t",
+        paperFormat: "a4",
+      }),
     ).toThrow("FORMAT_NOT_FOUND");
   });
 
@@ -96,7 +111,12 @@ describe("ReportActionRegistry", () => {
     const formats = new PaperFormatRegistry();
     formats.register(A4);
     const reports = new ReportActionRegistry(formats);
-    const base = { name: "r", bindingModel: "m", template: "t", paperFormat: "a4" };
+    const base = {
+      name: "r",
+      bindingModel: "m",
+      template: "t",
+      paperFormat: "a4",
+    };
     reports.register(base);
     expect(() => reports.register({ ...base })).toThrow("ACTION_EXISTS");
   });

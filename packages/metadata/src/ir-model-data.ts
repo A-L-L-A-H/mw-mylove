@@ -27,7 +27,7 @@ export class ExternalIdRegistry {
     if (this.#ids.has(key)) {
       throw new ExternalIdError(
         "DUPLICATE_EXTERNAL_ID",
-        `External id ${key} already registered`
+        `External id ${key} already registered`,
       );
     }
     this.#ids.set(key, externalId);
@@ -42,7 +42,7 @@ export class ExternalIdRegistry {
     if (!record) {
       throw new ExternalIdError(
         "EXTERNAL_ID_NOT_FOUND",
-        `External id ${module}.${name} not found`
+        `External id ${module}.${name} not found`,
       );
     }
     return record.resId;

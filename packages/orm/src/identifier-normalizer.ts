@@ -20,9 +20,9 @@ export function normalizeIdentifier(input: string): string {
 
   return input
     .toLowerCase()
-    .replace(/\./g, "_")
-    .replace(/[^a-z0-9_]/g, "")
-    .replace(/^_+|_+$/g, "");
+    .replaceAll(".", "_")
+    .replaceAll(/[^a-z0-9_]/g, "")
+    .replaceAll(/^_+|_+$/g, "");
 }
 
 export function normalizeModelName(name: string): string {

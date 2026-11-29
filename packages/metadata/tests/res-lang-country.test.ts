@@ -1,13 +1,14 @@
 import { describe, expect, test } from "bun:test";
-import {
-  CountryRegistry,
-  LanguageRegistry,
-} from "../src/res-lang-country.ts";
+import { CountryRegistry, LanguageRegistry } from "../src/res-lang-country.ts";
 
 describe("LanguageRegistry", () => {
   test("stores code and timezone", () => {
     const registry = new LanguageRegistry();
-    const row = registry.register({ code: "id_ID", name: "Indonesian", timeZone: "Asia/Jakarta" });
+    const row = registry.register({
+      code: "id_ID",
+      name: "Indonesian",
+      timeZone: "Asia/Jakarta",
+    });
     expect(row.code).toBe("id_ID");
     expect(row.timeZone).toBe("Asia/Jakarta");
     expect(registry.get("id_ID")).toBe(row);
@@ -51,14 +52,20 @@ describe("CountryRegistry", () => {
   test("state references country", () => {
     const registry = new CountryRegistry();
     registry.registerCountry({ code: "ID", name: "Indonesia" });
-    const state = registry.registerState({ code: "ID-JK", name: "Jakarta", countryCode: "ID" });
+    const state = registry.registerState({
+      code: "ID-JK",
+      name: "Jakarta",
+      countryCode: "ID",
+    });
     expect(state.countryCode).toBe("ID");
     expect(registry.statesOf("ID")).toEqual([state]);
   });
 
   test("rejects malformed country code", () => {
     const registry = new CountryRegistry();
-    expect(() => registry.registerCountry({ code: "idd", name: "Bad" })).toThrow("COUNTRY_CODE_INVALID");
+    expect(() =>
+      registry.registerCountry({ code: "idd", name: "Bad" }),
+    ).toThrow("COUNTRY_CODE_INVALID");
   });
 
   test("state on unknown country throws", () => {

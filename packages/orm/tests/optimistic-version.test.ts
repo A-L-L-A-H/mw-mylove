@@ -33,17 +33,19 @@ describe("optimistic-version (W054)", () => {
   });
 
   test("expected version with no actual version throws", () => {
-    expect(() => assertVersionMatch(1, undefined)).toThrow("CONCURRENCY_CONFLICT");
+    expect(() => assertVersionMatch(1, undefined)).toThrow(
+      "CONCURRENCY_CONFLICT",
+    );
   });
 
   test("ConcurrencyError carries metadata", () => {
     try {
       assertVersionMatch(2, 5);
-    } catch (e) {
-      expect(e).toBeInstanceOf(ConcurrencyError);
-      expect((e as ConcurrencyError).code).toBe("CONCURRENCY_CONFLICT");
-      expect((e as ConcurrencyError).expectedVersion).toBe(2);
-      expect((e as ConcurrencyError).actualVersion).toBe(5);
+    } catch (error) {
+      expect(error).toBeInstanceOf(ConcurrencyError);
+      expect((error as ConcurrencyError).code).toBe("CONCURRENCY_CONFLICT");
+      expect((error as ConcurrencyError).expectedVersion).toBe(2);
+      expect((error as ConcurrencyError).actualVersion).toBe(5);
     }
   });
 
@@ -68,7 +70,9 @@ describe("optimistic-version (W054)", () => {
 
   test("applyOptimisticVersion throws on stale version", () => {
     const record = { id: 1, __version: 7 };
-    expect(() => applyOptimisticVersion(record, "__version", 2)).toThrow("CONCURRENCY_CONFLICT");
+    expect(() => applyOptimisticVersion(record, "__version", 2)).toThrow(
+      "CONCURRENCY_CONFLICT",
+    );
   });
 
   test("applyOptimisticVersion uses default version field", () => {

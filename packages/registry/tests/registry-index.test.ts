@@ -1,6 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { buildModelFieldRegistry } from "../src/model-field-registry.ts";
-import { createRegistryIndex, lookupModel, hasModelInIndex } from "../src/registry-index.ts";
+import {
+  createRegistryIndex,
+  lookupModel,
+  hasModelInIndex,
+} from "../src/registry-index.ts";
 import { defineModel, fields } from "../../orm/src/model-dsl.ts";
 
 describe("registry-index (W036)", () => {

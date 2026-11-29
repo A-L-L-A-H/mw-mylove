@@ -133,6 +133,18 @@
         "typescript": "^5.8.2",
       },
     },
+    "packages/registry": {
+      "name": "@mw/registry",
+      "version": "1.0.0",
+      "dependencies": {
+        "@mw/orm": "workspace:*",
+      },
+      "devDependencies": {
+        "@mw/tsconfig": "workspace:*",
+        "@types/bun": "latest",
+        "typescript": "^5.8.2",
+      },
+    },
     "packages/seo": {
       "name": "@mw/seo",
       "version": "1.0.0",
@@ -338,6 +350,8 @@
     "@mw/orm": ["@mw/orm@workspace:packages/orm"],
 
     "@mw/portal": ["@mw/portal@workspace:packages/portal"],
+
+    "@mw/registry": ["@mw/registry@workspace:packages/registry"],
 
     "@mw/seo": ["@mw/seo@workspace:packages/seo"],
 

@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { UsersCompanyRegistry, UsersCompanyError } from "../src/res-users-company.ts";
+import {
+  UsersCompanyRegistry,
+  UsersCompanyError,
+} from "../src/res-users-company.ts";
 
 describe("res-users-company (W062)", () => {
   test("user allowed companies subset validated", () => {
@@ -14,8 +17,12 @@ describe("res-users-company (W062)", () => {
 
     expect(() => registry.validateCompanyAccess("alice", 1)).not.toThrow();
     expect(() => registry.validateCompanyAccess("alice", 2)).not.toThrow();
-    expect(() => registry.validateCompanyAccess("alice", 3)).toThrow(UsersCompanyError);
-    expect(() => registry.validateCompanyAccess("alice", 3)).toThrow("COMPANY_NOT_ALLOWED");
+    expect(() => registry.validateCompanyAccess("alice", 3)).toThrow(
+      UsersCompanyError,
+    );
+    expect(() => registry.validateCompanyAccess("alice", 3)).toThrow(
+      "COMPANY_NOT_ALLOWED",
+    );
   });
 
   test("first user bootstrap role separated from operator role", () => {
@@ -32,14 +39,18 @@ describe("res-users-company (W062)", () => {
   test("unknown company in allowed list rejected", () => {
     const registry = new UsersCompanyRegistry();
     registry.registerCompany(1);
-    expect(() => registry.createUser("bob", [1, 99])).toThrow("UNKNOWN_COMPANY");
+    expect(() => registry.createUser("bob", [1, 99])).toThrow(
+      "UNKNOWN_COMPANY",
+    );
   });
 
   test("default company must be in allowed companies", () => {
     const registry = new UsersCompanyRegistry();
     registry.registerCompany(1);
     registry.registerCompany(2);
-    expect(() => registry.createUser("carol", [1], 2)).toThrow("DEFAULT_COMPANY_NOT_ALLOWED");
+    expect(() => registry.createUser("carol", [1], 2)).toThrow(
+      "DEFAULT_COMPANY_NOT_ALLOWED",
+    );
   });
 
   test("duplicate user rejected", () => {

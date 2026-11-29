@@ -1,30 +1,35 @@
 import { describe, expect, test } from "bun:test";
-import {
-  ChecksumGate,
-  SignaturePolicy,
-} from "../src/checksum-policy.ts";
+import { ChecksumGate, SignaturePolicy } from "../src/checksum-policy.ts";
 
 const SHA = (seed: string) => seed.padEnd(64, "0").slice(0, 64);
 
 describe("ChecksumGate", () => {
   test("admits matching checksums", () => {
     const gate = new ChecksumGate([{ path: "sale/main.js", sha256: SHA("a") }]);
-    expect(gate.admit([{ path: "sale/main.js", sha256: SHA("a") }])).toEqual([]);
+    expect(gate.admit([{ path: "sale/main.js", sha256: SHA("a") }])).toEqual(
+      [],
+    );
   });
 
   test("blocks discovery on checksum mismatch", () => {
     const gate = new ChecksumGate([{ path: "sale/main.js", sha256: SHA("a") }]);
-    expect(gate.admit([{ path: "sale/main.js", sha256: SHA("b") }])).toEqual(["sale/main.js"]);
+    expect(gate.admit([{ path: "sale/main.js", sha256: SHA("b") }])).toEqual([
+      "sale/main.js",
+    ]);
   });
 
   test("blocks missing computed file", () => {
-    const gate = new ChecksumGate([{ path: "sale/removed.js", sha256: SHA("a") }]);
+    const gate = new ChecksumGate([
+      { path: "sale/removed.js", sha256: SHA("a") },
+    ]);
     expect(gate.admit([])).toEqual(["sale/removed.js"]);
   });
 
   test("blocks unexpected extra file", () => {
     const gate = new ChecksumGate([]);
-    expect(gate.admit([{ path: "sale/extra.js", sha256: SHA("a") }])).toEqual(["sale/extra.js"]);
+    expect(gate.admit([{ path: "sale/extra.js", sha256: SHA("a") }])).toEqual([
+      "sale/extra.js",
+    ]);
   });
 
   test("rejects malformed checksum format", () => {
@@ -53,7 +58,9 @@ describe("SignaturePolicy", () => {
 
   test("rejects negative timestamp", () => {
     const policy = new SignaturePolicy(["release-bot"]);
-    expect(() => policy.verify("sale", "release-bot", -1)).toThrow("TIMESTAMP_INVALID");
+    expect(() => policy.verify("sale", "release-bot", -1)).toThrow(
+      "TIMESTAMP_INVALID",
+    );
   });
 
   test("unknown record throws", () => {

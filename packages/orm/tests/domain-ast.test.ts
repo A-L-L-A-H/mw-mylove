@@ -1,17 +1,20 @@
 import { describe, expect, test } from "bun:test";
+import type { DomainNode } from "../src/domain-ast.ts";
 import {
   validateDomain,
   normalizeDomain,
   evaluateDomain,
   isValidOperator,
   DomainError,
-  DomainLeaf,
-  DomainNode,
 } from "../src/domain-ast.ts";
 
 describe("domain-ast (W041)", () => {
   test("AST supports AND OR NOT", () => {
-    const domain: DomainNode = ["&", ["=", "state", "active"], ["|", [">", "amount", 100], ["=", "type", "service"]]];
+    const domain: DomainNode = [
+      "&",
+      ["=", "state", "active"],
+      ["|", [">", "amount", 100], ["=", "type", "service"]],
+    ];
     validateDomain(domain);
 
     const record1 = { state: "active", amount: 150, type: "product" };
@@ -24,14 +27,35 @@ describe("domain-ast (W041)", () => {
   });
 
   test("operator not in catalogue fails DOMAIN_OPERATOR_INVALID", () => {
-    const domain: DomainNode = { field: "name", operator: "invalid_op" as any, value: "test" };
+    const domain: DomainNode = {
+      field: "name",
+      operator: "invalid_op" as any,
+      value: "test",
+    };
 
     expect(() => validateDomain(domain)).toThrow(DomainError);
-    expect(() => validateDomain(domain)).toThrow("Invalid operator: invalid_op");
+    expect(() => validateDomain(domain)).toThrow(
+      "Invalid operator: invalid_op",
+    );
   });
 
   test("leaf domain with valid operators", () => {
-    const operators = ["=", "!=", ">", "<", ">=", "<=", "in", "not in", "like", "ilike", "not like", "not ilike", "=like", "=ilike"];
+    const operators = [
+      "=",
+      "!=",
+      ">",
+      "<",
+      ">=",
+      "<=",
+      "in",
+      "not in",
+      "like",
+      "ilike",
+      "not like",
+      "not ilike",
+      "=like",
+      "=ilike",
+    ];
 
     for (const op of operators) {
       const domain: DomainNode = { field: "name", operator: op, value: "test" };
@@ -40,7 +64,11 @@ describe("domain-ast (W041)", () => {
   });
 
   test("binary operator AND with two leaves", () => {
-    const domain: DomainNode = ["&", { field: "a", operator: "=", value: 1 }, { field: "b", operator: ">", value: 2 }];
+    const domain: DomainNode = [
+      "&",
+      { field: "a", operator: "=", value: 1 },
+      { field: "b", operator: ">", value: 2 },
+    ];
     validateDomain(domain);
 
     expect(evaluateDomain(domain, { a: 1, b: 3 })).toBe(true);
@@ -49,7 +77,11 @@ describe("domain-ast (W041)", () => {
   });
 
   test("binary operator OR with two leaves", () => {
-    const domain: DomainNode = ["|", { field: "a", operator: "=", value: 1 }, { field: "b", operator: "=", value: 2 }];
+    const domain: DomainNode = [
+      "|",
+      { field: "a", operator: "=", value: 1 },
+      { field: "b", operator: "=", value: 2 },
+    ];
     validateDomain(domain);
 
     expect(evaluateDomain(domain, { a: 1, b: 3 })).toBe(true);
@@ -76,7 +108,11 @@ describe("domain-ast (W041)", () => {
   test("nested complex domain", () => {
     const domain: DomainNode = [
       "&",
-      ["|", { field: "a", operator: "=", value: 1 }, { field: "b", operator: "=", value: 2 }],
+      [
+        "|",
+        { field: "a", operator: "=", value: 1 },
+        { field: "b", operator: "=", value: 2 },
+      ],
       ["!", { field: "c", operator: "=", value: 3 }],
     ];
     validateDomain(domain);
@@ -88,7 +124,11 @@ describe("domain-ast (W041)", () => {
   });
 
   test("in operator", () => {
-    const domain: DomainNode = { field: "status", operator: "in", value: ["active", "pending"] };
+    const domain: DomainNode = {
+      field: "status",
+      operator: "in",
+      value: ["active", "pending"],
+    };
     validateDomain(domain);
 
     expect(evaluateDomain(domain, { status: "active" })).toBe(true);
@@ -97,7 +137,11 @@ describe("domain-ast (W041)", () => {
   });
 
   test("not in operator", () => {
-    const domain: DomainNode = { field: "status", operator: "not in", value: ["cancelled", "rejected"] };
+    const domain: DomainNode = {
+      field: "status",
+      operator: "not in",
+      value: ["cancelled", "rejected"],
+    };
     validateDomain(domain);
 
     expect(evaluateDomain(domain, { status: "active" })).toBe(true);
@@ -105,7 +149,11 @@ describe("domain-ast (W041)", () => {
   });
 
   test("like operator case insensitive", () => {
-    const domain: DomainNode = { field: "name", operator: "like", value: "%test%" };
+    const domain: DomainNode = {
+      field: "name",
+      operator: "like",
+      value: "%test%",
+    };
     validateDomain(domain);
 
     expect(evaluateDomain(domain, { name: "Test Value" })).toBe(true);
@@ -114,7 +162,11 @@ describe("domain-ast (W041)", () => {
   });
 
   test("ilike operator", () => {
-    const domain: DomainNode = { field: "name", operator: "ilike", value: "%TEST%" };
+    const domain: DomainNode = {
+      field: "name",
+      operator: "ilike",
+      value: "%TEST%",
+    };
     validateDomain(domain);
 
     expect(evaluateDomain(domain, { name: "test value" })).toBe(true);
@@ -131,7 +183,11 @@ describe("domain-ast (W041)", () => {
     const domain: DomainNode = ["&", ["name", "=", "test"], ["age", ">", 18]];
     const normalized = normalizeDomain(domain);
 
-    expect(normalized).toEqual(["&", { field: "name", operator: "=", value: "test" }, { field: "age", operator: ">", value: 18 }]);
+    expect(normalized).toEqual([
+      "&",
+      { field: "name", operator: "=", value: "test" },
+      { field: "age", operator: ">", value: 18 },
+    ]);
   });
 
   test("isValidOperator returns true for valid operators", () => {
@@ -148,12 +204,20 @@ describe("domain-ast (W041)", () => {
   test("binary operator validation fails with wrong arg count", () => {
     const domain: DomainNode = ["&", { field: "a", operator: "=", value: 1 }];
 
-    expect(() => validateDomain(domain)).toThrow("Binary operator & requires 2 arguments");
+    expect(() => validateDomain(domain)).toThrow(
+      "Binary operator & requires 2 arguments",
+    );
   });
 
   test("unary operator validation fails with wrong arg count", () => {
-    const domain: DomainNode = ["!", { field: "a", operator: "=", value: 1 }, { field: "b", operator: "=", value: 2 }];
+    const domain: DomainNode = [
+      "!",
+      { field: "a", operator: "=", value: 1 },
+      { field: "b", operator: "=", value: 2 },
+    ];
 
-    expect(() => validateDomain(domain)).toThrow("Unary operator ! requires 1 argument");
+    expect(() => validateDomain(domain)).toThrow(
+      "Unary operator ! requires 1 argument",
+    );
   });
 });

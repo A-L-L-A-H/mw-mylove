@@ -1,4 +1,5 @@
-export type ModuleState = "uninstalled" | "installable" | "installed" | "unavailable";
+export type ModuleState =
+  "uninstalled" | "installable" | "installed" | "unavailable";
 
 export interface ModuleRow {
   readonly name: string;
@@ -24,7 +25,10 @@ export class ModuleCatalog {
 
   register(row: ModuleRow): void {
     if (this.#modules.has(row.name)) {
-      throw new ModuleCatalogError("MODULE_EXISTS", `Module ${row.name} already registered`);
+      throw new ModuleCatalogError(
+        "MODULE_EXISTS",
+        `Module ${row.name} already registered`,
+      );
     }
     this.#modules.set(row.name, row);
   }
@@ -36,7 +40,10 @@ export class ModuleCatalog {
   require(name: string): ModuleRow {
     const row = this.#modules.get(name);
     if (!row) {
-      throw new ModuleCatalogError("MODULE_NOT_FOUND", `Module ${name} not registered`);
+      throw new ModuleCatalogError(
+        "MODULE_NOT_FOUND",
+        `Module ${name} not registered`,
+      );
     }
     return row;
   }
@@ -69,7 +76,7 @@ export class ModuleCatalog {
         .join(", ");
       throw new ModuleCatalogError(
         "INSTALL_BLOCKED",
-        `Module ${name} (state=${row.state}) cannot install; deps: ${depStates}`
+        `Module ${name} (state=${row.state}) cannot install; deps: ${depStates}`,
       );
     }
   }

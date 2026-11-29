@@ -24,7 +24,10 @@ export class UsersCompanyRegistry {
 
   registerCompany(id: string | number): void {
     if (this.#companies.has(id)) {
-      throw new UsersCompanyError("COMPANY_EXISTS", `Company ${id} already registered`);
+      throw new UsersCompanyError(
+        "COMPANY_EXISTS",
+        `Company ${id} already registered`,
+      );
     }
     this.#companies.add(id);
   }
@@ -36,25 +39,31 @@ export class UsersCompanyRegistry {
   createUser(
     login: string,
     allowedCompanies: readonly (string | number)[],
-    defaultCompany?: string | number
+    defaultCompany?: string | number,
   ): UserRow {
     if (this.#users.has(login)) {
-      throw new UsersCompanyError("USER_EXISTS", `User ${login} already exists`);
+      throw new UsersCompanyError(
+        "USER_EXISTS",
+        `User ${login} already exists`,
+      );
     }
 
     for (const companyId of allowedCompanies) {
       if (!this.#companies.has(companyId)) {
         throw new UsersCompanyError(
           "UNKNOWN_COMPANY",
-          `User ${login} references unknown company ${companyId}`
+          `User ${login} references unknown company ${companyId}`,
         );
       }
     }
 
-    if (defaultCompany !== undefined && !allowedCompanies.includes(defaultCompany)) {
+    if (
+      defaultCompany !== undefined &&
+      !allowedCompanies.includes(defaultCompany)
+    ) {
       throw new UsersCompanyError(
         "DEFAULT_COMPANY_NOT_ALLOWED",
-        `Default company ${defaultCompany} not in allowed companies for ${login}`
+        `Default company ${defaultCompany} not in allowed companies for ${login}`,
       );
     }
 
@@ -83,7 +92,7 @@ export class UsersCompanyRegistry {
     if (!user.allowedCompanies.includes(companyId)) {
       throw new UsersCompanyError(
         "COMPANY_NOT_ALLOWED",
-        `User ${login} not allowed company ${companyId}`
+        `User ${login} not allowed company ${companyId}`,
       );
     }
   }
@@ -92,7 +101,10 @@ export class UsersCompanyRegistry {
     for (const user of this.#users.values()) {
       if (user.role === "bootstrap") return user;
     }
-    throw new UsersCompanyError("NO_BOOTSTRAP_USER", "No bootstrap user exists");
+    throw new UsersCompanyError(
+      "NO_BOOTSTRAP_USER",
+      "No bootstrap user exists",
+    );
   }
 
   listUsers(): UserRow[] {

@@ -1,4 +1,4 @@
-import { ModelDescriptor } from "../orm/src/model-dsl.ts";
+import type { ModelDescriptor } from "@mw/orm";
 
 export class ModelFieldRegistryError extends Error {
   readonly code: string;
@@ -15,7 +15,9 @@ export interface ModelFieldRegistry {
   readonly fieldIndex: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
-export function buildModelFieldRegistry(descriptors: readonly ModelDescriptor[]): ModelFieldRegistry {
+export function buildModelFieldRegistry(
+  descriptors: readonly ModelDescriptor[],
+): ModelFieldRegistry {
   const models = new Map<string, ModelDescriptor>();
   const fieldIndex = new Map<string, ReadonlySet<string>>();
 
@@ -48,10 +50,16 @@ export function buildModelFieldRegistry(descriptors: readonly ModelDescriptor[])
   };
 }
 
-export function getModelFields(registry: ModelFieldRegistry, modelName: string): ReadonlySet<string> | undefined {
+export function getModelFields(
+  registry: ModelFieldRegistry,
+  modelName: string,
+): ReadonlySet<string> | undefined {
   return registry.fieldIndex.get(modelName);
 }
 
-export function hasModel(registry: ModelFieldRegistry, modelName: string): boolean {
+export function hasModel(
+  registry: ModelFieldRegistry,
+  modelName: string,
+): boolean {
   return registry.models.has(modelName);
 }

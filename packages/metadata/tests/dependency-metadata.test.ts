@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { DependencyMetadata, DependencyMetadataError } from "../src/dependency-metadata.ts";
+import {
+  DependencyMetadata,
+  DependencyMetadataError,
+} from "../src/dependency-metadata.ts";
 
 describe("dependency-metadata (W060)", () => {
   test("dependency rows list hard dependencies", () => {
@@ -36,26 +39,32 @@ describe("dependency-metadata (W060)", () => {
 
   test("self dependency rejected", () => {
     const meta = new DependencyMetadata();
-    expect(() => meta.addDependency({ module: "a", dependsOn: "a" })).toThrow("SELF_DEPENDENCY");
+    expect(() => meta.addDependency({ module: "a", dependsOn: "a" })).toThrow(
+      "SELF_DEPENDENCY",
+    );
   });
 
   test("self exclusion rejected", () => {
     const meta = new DependencyMetadata();
-    expect(() => meta.addExclusion({ module: "a", incompatibleWith: "a" })).toThrow("SELF_EXCLUSION");
+    expect(() =>
+      meta.addExclusion({ module: "a", incompatibleWith: "a" }),
+    ).toThrow("SELF_EXCLUSION");
   });
 
   test("duplicate dependency rejected", () => {
     const meta = new DependencyMetadata();
     meta.addDependency({ module: "a", dependsOn: "b" });
-    expect(() => meta.addDependency({ module: "a", dependsOn: "b" })).toThrow("DUPLICATE_DEPENDENCY");
+    expect(() => meta.addDependency({ module: "a", dependsOn: "b" })).toThrow(
+      "DUPLICATE_DEPENDENCY",
+    );
   });
 
   test("duplicate exclusion rejected", () => {
     const meta = new DependencyMetadata();
     meta.addExclusion({ module: "a", incompatibleWith: "b" });
-    expect(() => meta.addExclusion({ module: "a", incompatibleWith: "b" })).toThrow(
-      "DUPLICATE_EXCLUSION"
-    );
+    expect(() =>
+      meta.addExclusion({ module: "a", incompatibleWith: "b" }),
+    ).toThrow("DUPLICATE_EXCLUSION");
   });
 
   test("dependentsOf lists reverse dependencies", () => {
@@ -83,8 +92,8 @@ describe("dependency-metadata (W060)", () => {
     const meta = new DependencyMetadata();
     try {
       meta.addDependency({ module: "a", dependsOn: "a" });
-    } catch (e) {
-      expect(e).toBeInstanceOf(DependencyMetadataError);
+    } catch (error) {
+      expect(error).toBeInstanceOf(DependencyMetadataError);
     }
   });
 });

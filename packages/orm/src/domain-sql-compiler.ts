@@ -1,4 +1,5 @@
-import { DomainNode, normalizeDomain, isLeaf, DomainError } from "./domain-ast.ts";
+import type { DomainNode } from "./domain-ast.ts";
+import { normalizeDomain, isLeaf } from "./domain-ast.ts";
 
 export interface CompiledQuery {
   readonly sql: string;
@@ -22,10 +23,10 @@ const OPERATOR_MAP: Record<string, string> = {
   "<": "<",
   ">=": ">=",
   "<=": "<=",
-  "in": "IN",
+  in: "IN",
   "not in": "NOT IN",
-  "like": "LIKE",
-  "ilike": "ILIKE",
+  like: "LIKE",
+  ilike: "ILIKE",
   "not like": "NOT LIKE",
   "not ilike": "NOT ILIKE",
   "=like": "=",
@@ -34,11 +35,13 @@ const OPERATOR_MAP: Record<string, string> = {
 
 export function compileDomain(
   domain: DomainNode,
-  options: { readonly tableAlias?: string; readonly allowedColumns?: readonly string[] } = {},
+  options: {
+    readonly tableAlias?: string;
+    readonly allowedColumns?: readonly string[];
+  } = {},
 ): CompiledQuery {
   const normalized = normalizeDomain(domain);
   const params: unknown[] = [];
-  let paramIndex = 0;
 
   function addParam(value: unknown): string {
     params.push(value);
@@ -47,9 +50,14 @@ export function compileDomain(
 
   function compileNode(node: DomainNode): string {
     if (isLeaf(node)) {
-      const column = options.tableAlias ? `${options.tableAlias}.${node.field}` : node.field;
+      const column = options.tableAlias
+        ? `${options.tableAlias}.${node.field}`
+        : node.field;
 
-      if (options.allowedColumns && !options.allowedColumns.includes(node.field)) {
+      if (
+        options.allowedColumns &&
+        !options.allowedColumns.includes(node.field)
+      ) {
         throw new DomainSqlCompilerError(
           "COLUMN_NOT_ALLOWED",
           `Column ${node.field} is not allowed in domain`,
@@ -58,19 +66,30 @@ export function compileDomain(
 
       const sqlOp = OPERATOR_MAP[node.operator];
       if (!sqlOp) {
-        throw new DomainSqlCompilerError("DOMAIN_OPERATOR_INVALID", `Unknown operator: ${node.operator}`);
+        throw new DomainSqlCompilerError(
+          "DOMAIN_OPERATOR_INVALID",
+          `Unknown operator: ${node.operator}`,
+        );
       }
 
       if (node.operator === "in" || node.operator === "not in") {
         const values = node.value as readonly unknown[];
         if (!Array.isArray(values) || values.length === 0) {
-          throw new DomainSqlCompilerError("DOMAIN_INVALID", "IN/NOT IN requires non-empty array");
+          throw new DomainSqlCompilerError(
+            "DOMAIN_INVALID",
+            "IN/NOT IN requires non-empty array",
+          );
         }
         const placeholders = values.map((v) => addParam(v)).join(", ");
         return `${column} ${sqlOp} (${placeholders})`;
       }
 
-      if (node.operator === "like" || node.operator === "ilike" || node.operator === "not like" || node.operator === "not ilike") {
+      if (
+        node.operator === "like" ||
+        node.operator === "ilike" ||
+        node.operator === "not like" ||
+        node.operator === "not ilike"
+      ) {
         return `${column} ${sqlOp} ${addParam(node.value)}`;
       }
 
@@ -94,7 +113,10 @@ export function compileDomain(
       }
     }
 
-    throw new DomainSqlCompilerError("DOMAIN_INVALID", "Invalid domain structure");
+    throw new DomainSqlCompilerError(
+      "DOMAIN_INVALID",
+      "Invalid domain structure",
+    );
   }
 
   const whereClause = compileNode(normalized);
@@ -123,22 +145,35 @@ export function compileSelect(
   let sql = `SELECT ${columns} FROM ${options.table}${alias} ${whereSql}`;
 
   if (options.orderBy) {
-    if (!/^[a-zA-Z_][a-zA-Z0-9_]*(\.[a-zA-Z_][a-zA-Z0-9_]*)?( (ASC|DESC))?$/.test(options.orderBy)) {
-      throw new DomainSqlCompilerError("INVALID_ORDER_BY", "Invalid ORDER BY clause");
+    if (
+      !/^[a-zA-Z_][a-zA-Z0-9_]*(\.[a-zA-Z_][a-zA-Z0-9_]*)?( (ASC|DESC))?$/.test(
+        options.orderBy,
+      )
+    ) {
+      throw new DomainSqlCompilerError(
+        "INVALID_ORDER_BY",
+        "Invalid ORDER BY clause",
+      );
     }
     sql += ` ORDER BY ${options.orderBy}`;
   }
 
   if (options.limit !== undefined) {
     if (!Number.isInteger(options.limit) || options.limit < 0) {
-      throw new DomainSqlCompilerError("INVALID_LIMIT", "LIMIT must be non-negative integer");
+      throw new DomainSqlCompilerError(
+        "INVALID_LIMIT",
+        "LIMIT must be non-negative integer",
+      );
     }
     sql += ` LIMIT ${options.limit}`;
   }
 
   if (options.offset !== undefined) {
     if (!Number.isInteger(options.offset) || options.offset < 0) {
-      throw new DomainSqlCompilerError("INVALID_OFFSET", "OFFSET must be non-negative integer");
+      throw new DomainSqlCompilerError(
+        "INVALID_OFFSET",
+        "OFFSET must be non-negative integer",
+      );
     }
     sql += ` OFFSET ${options.offset}`;
   }
@@ -148,7 +183,11 @@ export function compileSelect(
 
 export function compileCount(
   domain: DomainNode,
-  options: { readonly table: string; readonly tableAlias?: string; readonly allowedColumns?: readonly string[] },
+  options: {
+    readonly table: string;
+    readonly tableAlias?: string;
+    readonly allowedColumns?: readonly string[];
+  },
 ): CompiledQuery {
   const { sql: whereSql, params } = compileDomain(domain, {
     tableAlias: options.tableAlias,

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { createEnv, type Env } from "../src/env.ts";
+import { createEnv } from "../src/env.ts";
 
 describe("environment type", () => {
   test("exposes db user tenant companies lang tz registry_generation request_id", () => {

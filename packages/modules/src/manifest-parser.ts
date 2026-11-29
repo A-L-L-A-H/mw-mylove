@@ -1,5 +1,8 @@
 export class ManifestParseError extends Error {
-  constructor(readonly code: string, message: string) {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
     super(message);
     this.name = "ManifestParseError";
   }
@@ -27,40 +30,70 @@ export interface ParsedManifest {
 
 const SEMVER_PATTERN = /^\d+\.\d+\.\d+/;
 
-export function parseManifest(rawJson: string, sourcePath: string): ParsedManifest {
+export function parseManifest(
+  rawJson: string,
+  sourcePath: string,
+): ParsedManifest {
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawJson);
   } catch {
-    throw new ManifestParseError("MANIFEST_JSON_INVALID", `MANIFEST_JSON_INVALID: not valid JSON: ${sourcePath}`);
+    throw new ManifestParseError(
+      "MANIFEST_JSON_INVALID",
+      `MANIFEST_JSON_INVALID: not valid JSON: ${sourcePath}`,
+    );
   }
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
-    throw new ManifestParseError("MANIFEST_OBJECT_INVALID", `MANIFEST_OBJECT_INVALID: manifest must be an object: ${sourcePath}`);
+    throw new ManifestParseError(
+      "MANIFEST_OBJECT_INVALID",
+      `MANIFEST_OBJECT_INVALID: manifest must be an object: ${sourcePath}`,
+    );
   }
   const record = parsed as Record<string, unknown>;
   for (const field of Object.keys(record)) {
     if (!ALLOWED_FIELDS.includes(field as ManifestFieldName)) {
-      throw new ManifestParseError("MANIFEST_FIELD_UNKNOWN", `MANIFEST_FIELD_UNKNOWN: unknown manifest field: ${field}`);
+      throw new ManifestParseError(
+        "MANIFEST_FIELD_UNKNOWN",
+        `MANIFEST_FIELD_UNKNOWN: unknown manifest field: ${field}`,
+      );
     }
   }
   for (const required of ["name", "version"] as const) {
     if (typeof record[required] !== "string" || !record[required]) {
-      throw new ManifestParseError("MANIFEST_FIELD_REQUIRED", `MANIFEST_FIELD_REQUIRED: missing required field: ${required}`);
+      throw new ManifestParseError(
+        "MANIFEST_FIELD_REQUIRED",
+        `MANIFEST_FIELD_REQUIRED: missing required field: ${required}`,
+      );
     }
   }
   if (!SEMVER_PATTERN.test(record.version as string)) {
-    throw new ManifestParseError("MANIFEST_VERSION_FORMAT", `MANIFEST_VERSION_FORMAT: version must start with semver: ${record.version}`);
+    throw new ManifestParseError(
+      "MANIFEST_VERSION_FORMAT",
+      `MANIFEST_VERSION_FORMAT: version must start with semver: ${record.version}`,
+    );
   }
   const depends = record.depends ?? [];
   if (!Array.isArray(depends) || depends.some((d) => typeof d !== "string")) {
-    throw new ManifestParseError("MANIFEST_DEPENDS_INVALID", `MANIFEST_DEPENDS_INVALID: depends must be string array: ${sourcePath}`);
+    throw new ManifestParseError(
+      "MANIFEST_DEPENDS_INVALID",
+      `MANIFEST_DEPENDS_INVALID: depends must be string array: ${sourcePath}`,
+    );
   }
   const externalDependencies = record.externalDependencies ?? [];
-  if (!Array.isArray(externalDependencies) || externalDependencies.some((d) => typeof d !== "string")) {
-    throw new ManifestParseError("MANIFEST_EXTERNAL_DEPS_INVALID", `MANIFEST_EXTERNAL_DEPS_INVALID: externalDependencies must be string array: ${sourcePath}`);
+  if (
+    !Array.isArray(externalDependencies) ||
+    externalDependencies.some((d) => typeof d !== "string")
+  ) {
+    throw new ManifestParseError(
+      "MANIFEST_EXTERNAL_DEPS_INVALID",
+      `MANIFEST_EXTERNAL_DEPS_INVALID: externalDependencies must be string array: ${sourcePath}`,
+    );
   }
   if ((depends as string[]).includes(record.name as string)) {
-    throw new ManifestParseError("MANIFEST_SELF_DEPENDENCY", `MANIFEST_SELF_DEPENDENCY: module cannot depend on itself: ${record.name}`);
+    throw new ManifestParseError(
+      "MANIFEST_SELF_DEPENDENCY",
+      `MANIFEST_SELF_DEPENDENCY: module cannot depend on itself: ${record.name}`,
+    );
   }
   return {
     name: record.name as string,
@@ -85,7 +118,10 @@ export function checkCompatibility(
   const platformMajor = platformVersion.split(".").slice(0, 1).join("");
   const moduleMajor = moduleVersion.split(".").slice(0, 1).join("");
   if (moduleMajor !== platformMajor) {
-    return { compatible: false, reason: `major mismatch: module ${moduleVersion} vs platform ${platformVersion}` };
+    return {
+      compatible: false,
+      reason: `major mismatch: module ${moduleVersion} vs platform ${platformVersion}`,
+    };
   }
   return { compatible: true };
 }

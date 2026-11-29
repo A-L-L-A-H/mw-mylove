@@ -1,5 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { buildModelFieldRegistry, getModelFields, hasModel, ModelFieldRegistryError } from "../src/model-field-registry.ts";
+import {
+  buildModelFieldRegistry,
+  getModelFields,
+  hasModel,
+  ModelFieldRegistryError,
+} from "../src/model-field-registry.ts";
 import { defineModel, fields } from "../../orm/src/model-dsl.ts";
 
 describe("model-field-registry (W035)", () => {
@@ -36,8 +41,12 @@ describe("model-field-registry (W035)", () => {
       fields: { name: "Char" },
     });
 
-    expect(() => buildModelFieldRegistry([course1, course2])).toThrow(ModelFieldRegistryError);
-    expect(() => buildModelFieldRegistry([course1, course2])).toThrow(/Duplicate model name/);
+    expect(() => buildModelFieldRegistry([course1, course2])).toThrow(
+      ModelFieldRegistryError,
+    );
+    expect(() => buildModelFieldRegistry([course1, course2])).toThrow(
+      /Duplicate model name/,
+    );
   });
 
   test("getModelFields returns undefined for missing model", () => {

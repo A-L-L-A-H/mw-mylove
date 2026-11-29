@@ -6,12 +6,14 @@ import {
   createConstraintViolation,
   isConstraintViolation,
   parseConstraintError,
-  type ConstraintViolation,
 } from "../src/constraints.ts";
 
 describe("constraints (W046)", () => {
   test("unique constraint maps to SQL constraint name", () => {
-    const name = buildUniqueConstraintName("res_partner", ["email", "company_id"]);
+    const name = buildUniqueConstraintName("res_partner", [
+      "email",
+      "company_id",
+    ]);
 
     expect(name).toBe("uniq_res_partner_email_company_id");
   });
@@ -32,7 +34,7 @@ describe("constraints (W046)", () => {
     const name = buildForeignKeyConstraintName(
       "sale_order",
       ["partner_id"],
-      "res_partner"
+      "res_partner",
     );
 
     expect(name).toBe("fk_sale_order_partner_id_res_partner");
@@ -42,7 +44,7 @@ describe("constraints (W046)", () => {
     const name = buildForeignKeyConstraintName(
       "stock_move",
       ["product_id", "location_id"],
-      "stock_location"
+      "stock_location",
     );
 
     expect(name).toBe("fk_stock_move_product_id_location_id_stock_location");
@@ -53,7 +55,7 @@ describe("constraints (W046)", () => {
       "uniq_res_partner_email",
       "res_partner",
       ["email"],
-      "Key (email)=(test@example.com) already exists"
+      "Key (email)=(test@example.com) already exists",
     );
 
     expect(violation).toBeInstanceOf(Error);
@@ -63,16 +65,12 @@ describe("constraints (W046)", () => {
     expect(violation.table).toBe("res_partner");
     expect(violation.columns).toEqual(["email"]);
     expect(violation.detail).toBe(
-      "Key (email)=(test@example.com) already exists"
+      "Key (email)=(test@example.com) already exists",
     );
   });
 
   test("isConstraintViolation identifies typed errors", () => {
-    const violation = createConstraintViolation(
-      "uniq_test",
-      "test",
-      ["col"]
-    );
+    const violation = createConstraintViolation("uniq_test", "test", ["col"]);
     const regularError = new Error("regular error");
 
     expect(isConstraintViolation(violation)).toBe(true);
@@ -84,7 +82,8 @@ describe("constraints (W046)", () => {
 
   test("parseConstraintError extracts constraint info from DB error", () => {
     const dbError = {
-      message: 'duplicate key value violates unique constraint "uniq_res_partner_email"',
+      message:
+        'duplicate key value violates unique constraint "uniq_res_partner_email"',
       constraint: "uniq_res_partner_email",
       table: "res_partner",
       detail: "Key (email)=(test@example.com) already exists",
@@ -95,7 +94,9 @@ describe("constraints (W046)", () => {
     expect(violation).not.toBeNull();
     expect(violation!.constraintName).toBe("uniq_res_partner_email");
     expect(violation!.table).toBe("res_partner");
-    expect(violation!.detail).toBe("Key (email)=(test@example.com) already exists");
+    expect(violation!.detail).toBe(
+      "Key (email)=(test@example.com) already exists",
+    );
   });
 
   test("parseConstraintError returns null for error without constraint", () => {

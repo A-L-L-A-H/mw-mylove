@@ -17,17 +17,17 @@ interface TestRecord {
 }
 
 describe("prefetch (W051)", () => {
-  const mockRecords: TestRecord[] = [
-    { id: 1, name: "Record 1" },
-    { id: 2, name: "Record 2" },
-    { id: 3, name: "Record 3" },
-  ];
-
   test("scalar field read across 100 rows uses one query", () => {
-    const records = Array.from({ length: 100 }, (_, i) => ({ id: i + 1, name: `Record ${i + 1}` }));
+    const records = Array.from({ length: 100 }, (_, i) => ({
+      id: i + 1,
+      name: `Record ${i + 1}`,
+    }));
 
     let queryCount = 0;
-    const fetchFn = (ids: readonly (string | number)[], fields: readonly string[]) => {
+    const fetchFn = (
+      ids: readonly (string | number)[],
+      fields: readonly string[],
+    ) => {
       queryCount++;
       const values = new Map<string, Map<string | number, unknown>>();
       for (const field of fields) {
@@ -78,7 +78,10 @@ describe("prefetch (W051)", () => {
     const records = [{ id: 1 }, { name: "no id" }, { id: 2 }];
 
     let queryCount = 0;
-    const fetchFn = (ids: readonly (string | number)[], fields: readonly string[]) => {
+    const fetchFn = (
+      ids: readonly (string | number)[],
+      fields: readonly string[],
+    ) => {
       queryCount++;
       const values = new Map<string, Map<string | number, unknown>>();
       for (const field of fields) {
@@ -118,7 +121,9 @@ describe("prefetch (W051)", () => {
   });
 
   test("applyPrefetchResults does not overwrite existing values", () => {
-    const records: TestRecord[] = [{ id: 1, name: "Original", email: "existing@test.com" }];
+    const records: TestRecord[] = [
+      { id: 1, name: "Original", email: "existing@test.com" },
+    ];
 
     const values = new Map<string, Map<string | number, unknown>>();
     const emailMap = new Map<string | number, unknown>([[1, "new@test.com"]]);
@@ -149,7 +154,10 @@ describe("prefetch (W051)", () => {
     ];
 
     let queryCount = 0;
-    const fetchFn = (ids: readonly (string | number)[], fields: readonly string[]) => {
+    const fetchFn = (
+      ids: readonly (string | number)[],
+      fields: readonly string[],
+    ) => {
       queryCount++;
       const values = new Map<string, Map<string | number, unknown>>();
       for (const field of fields) {
@@ -162,7 +170,12 @@ describe("prefetch (W051)", () => {
       return values;
     };
 
-    const result = prefetchRelatedFields(records, "partner_id", ["email", "phone"], fetchFn);
+    const result = prefetchRelatedFields(
+      records,
+      "partner_id",
+      ["email", "phone"],
+      fetchFn,
+    );
 
     expect(queryCount).toBe(1);
     expect(result.queryCount).toBe(1);
@@ -171,9 +184,7 @@ describe("prefetch (W051)", () => {
   });
 
   test("prefetchRelatedFields handles single related record", () => {
-    const records: TestRecord[] = [
-      { id: 1, partner_id: { id: 10 } },
-    ];
+    const records: TestRecord[] = [{ id: 1, partner_id: { id: 10 } }];
 
     let queryCount = 0;
     const fetchFn = () => {
@@ -181,7 +192,12 @@ describe("prefetch (W051)", () => {
       return new Map();
     };
 
-    const result = prefetchRelatedFields(records, "partner_id", ["email"], fetchFn);
+    const result = prefetchRelatedFields(
+      records,
+      "partner_id",
+      ["email"],
+      fetchFn,
+    );
 
     expect(queryCount).toBe(1);
     expect(result.recordCount).toBe(1);
@@ -199,16 +215,19 @@ describe("prefetch (W051)", () => {
       return new Map();
     };
 
-    const result = prefetchRelatedFields(records, "partner_id", ["email"], fetchFn);
+    const result = prefetchRelatedFields(
+      records,
+      "partner_id",
+      ["email"],
+      fetchFn,
+    );
 
     expect(queryCount).toBe(0);
     expect(result.recordCount).toBe(0);
   });
 
   test("prefetchRelatedFields returns 0 for empty fields", () => {
-    const records: TestRecord[] = [
-      { id: 1, partner_id: { id: 10 } },
-    ];
+    const records: TestRecord[] = [{ id: 1, partner_id: { id: 10 } }];
 
     let queryCount = 0;
     const fetchFn = () => {
@@ -245,11 +264,20 @@ describe("prefetch (W051)", () => {
     ]);
     values.set("email", emailMap);
 
-    const result = applyRelatedPrefetchResults(records, "partner_id", ["email"], values);
+    const result = applyRelatedPrefetchResults(
+      records,
+      "partner_id",
+      ["email"],
+      values,
+    );
 
     expect((result[0].partner_id as TestRecord).email).toBe("p10@test.com");
-    expect((result[1].partner_id as TestRecord[])[0].email).toBe("p20@test.com");
-    expect((result[1].partner_id as TestRecord[])[1].email).toBe("p30@test.com");
+    expect((result[1].partner_id as TestRecord[])[0].email).toBe(
+      "p20@test.com",
+    );
+    expect((result[1].partner_id as TestRecord[])[1].email).toBe(
+      "p30@test.com",
+    );
   });
 
   test("applyRelatedPrefetchResults handles missing related field", () => {
@@ -258,7 +286,12 @@ describe("prefetch (W051)", () => {
     const values = new Map<string, Map<string | number, unknown>>();
     values.set("email", new Map([[10, "test@test.com"]]));
 
-    const result = applyRelatedPrefetchResults(records, "partner_id", ["email"], values);
+    const result = applyRelatedPrefetchResults(
+      records,
+      "partner_id",
+      ["email"],
+      values,
+    );
 
     expect(result[0]).toEqual({ id: 1, name: "No Partner" });
   });
@@ -303,7 +336,11 @@ describe("prefetch (W051)", () => {
     } as any;
 
     const config: PrefetchConfig = { fields: ["email"] };
-    const result = createRelatedPrefetchPlan(mockRecordset, "partner_id", config);
+    const result = createRelatedPrefetchPlan(
+      mockRecordset,
+      "partner_id",
+      config,
+    );
 
     expect(result.queryCount).toBe(1);
     expect(result.recordCount).toBe(3);

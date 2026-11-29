@@ -26,16 +26,16 @@ export class DependencyMetadata {
     if (row.module === row.dependsOn) {
       throw new DependencyMetadataError(
         "SELF_DEPENDENCY",
-        `Module ${row.module} cannot depend on itself`
+        `Module ${row.module} cannot depend on itself`,
       );
     }
     const duplicate = this.#dependencies.some(
-      (d) => d.module === row.module && d.dependsOn === row.dependsOn
+      (d) => d.module === row.module && d.dependsOn === row.dependsOn,
     );
     if (duplicate) {
       throw new DependencyMetadataError(
         "DUPLICATE_DEPENDENCY",
-        `Dependency ${row.module} -> ${row.dependsOn} already declared`
+        `Dependency ${row.module} -> ${row.dependsOn} already declared`,
       );
     }
     this.#dependencies.push(row);
@@ -45,16 +45,17 @@ export class DependencyMetadata {
     if (row.module === row.incompatibleWith) {
       throw new DependencyMetadataError(
         "SELF_EXCLUSION",
-        `Module ${row.module} cannot exclude itself`
+        `Module ${row.module} cannot exclude itself`,
       );
     }
     const duplicate = this.#exclusions.some(
-      (e) => e.module === row.module && e.incompatibleWith === row.incompatibleWith
+      (e) =>
+        e.module === row.module && e.incompatibleWith === row.incompatibleWith,
     );
     if (duplicate) {
       throw new DependencyMetadataError(
         "DUPLICATE_EXCLUSION",
-        `Exclusion ${row.module} -> ${row.incompatibleWith} already declared`
+        `Exclusion ${row.module} -> ${row.incompatibleWith} already declared`,
       );
     }
     this.#exclusions.push(row);
@@ -82,7 +83,7 @@ export class DependencyMetadata {
     const excluded = this.#exclusions.some(
       (e) =>
         (e.module === module && e.incompatibleWith === other) ||
-        (e.module === other && e.incompatibleWith === module)
+        (e.module === other && e.incompatibleWith === module),
     );
     return !excluded;
   }

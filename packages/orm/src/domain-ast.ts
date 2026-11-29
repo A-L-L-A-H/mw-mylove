@@ -11,7 +11,6 @@ export type DomainOperator =
   | "ilike"
   | "not like"
   | "not ilike"
-  | "="
   | "=like"
   | "=ilike";
 
@@ -21,7 +20,10 @@ export interface DomainLeaf {
   readonly value: unknown;
 }
 
-export type DomainNode = DomainLeaf | [DomainOperator, DomainNode, DomainNode] | [DomainOperator, DomainNode];
+export type DomainNode =
+  | DomainLeaf
+  | [DomainOperator, DomainNode, DomainNode]
+  | [DomainOperator, DomainNode];
 
 export class DomainError extends Error {
   readonly code: string;
@@ -65,7 +67,9 @@ export function isUnaryOperator(op: string): op is DomainOperator {
   return UNARY_OPS.includes(op as DomainOperator);
 }
 
-export function isLeaf(node: DomainNode): node is DomainLeaf {
+export function isLeaf(
+  node: DomainNode | null | undefined,
+): node is DomainLeaf {
   return (
     typeof node === "object" &&
     node !== null &&
@@ -79,7 +83,10 @@ export function isLeaf(node: DomainNode): node is DomainLeaf {
 export function validateDomain(domain: DomainNode): void {
   if (isLeaf(domain)) {
     if (!isValidOperator(domain.operator)) {
-      throw new DomainError("DOMAIN_OPERATOR_INVALID", `Invalid operator: ${domain.operator}`);
+      throw new DomainError(
+        "DOMAIN_OPERATOR_INVALID",
+        `Invalid operator: ${domain.operator}`,
+      );
     }
     return;
   }
@@ -88,23 +95,35 @@ export function validateDomain(domain: DomainNode): void {
     const [op, ...args] = domain;
     if (isBinaryOperator(op)) {
       if (args.length !== 2) {
-        throw new DomainError("DOMAIN_INVALID", `Binary operator ${op} requires 2 arguments`);
+        throw new DomainError(
+          "DOMAIN_INVALID",
+          `Binary operator ${op} requires 2 arguments`,
+        );
       }
       validateDomain(args[0]);
       validateDomain(args[1]);
     } else if (isUnaryOperator(op)) {
       if (args.length !== 1) {
-        throw new DomainError("DOMAIN_INVALID", `Unary operator ${op} requires 1 argument`);
+        throw new DomainError(
+          "DOMAIN_INVALID",
+          `Unary operator ${op} requires 1 argument`,
+        );
       }
       validateDomain(args[0]);
     } else if (domain.length === 3) {
       // Leaf-like array [field, operator, value]
       if (!isValidOperator(op)) {
-        throw new DomainError("DOMAIN_OPERATOR_INVALID", `Invalid operator: ${op}`);
+        throw new DomainError(
+          "DOMAIN_OPERATOR_INVALID",
+          `Invalid operator: ${op}`,
+        );
       }
       return;
     } else {
-      throw new DomainError("DOMAIN_OPERATOR_INVALID", `Invalid operator: ${op}`);
+      throw new DomainError(
+        "DOMAIN_OPERATOR_INVALID",
+        `Invalid operator: ${op}`,
+      );
     }
     return;
   }
@@ -128,14 +147,21 @@ export function normalizeDomain(domain: DomainNode): DomainNode {
     }
     // It's a leaf-like array [field, operator, value] - alternative format
     if (domain.length === 3 && isValidOperator(args[0] as string)) {
-      return { field: String(op), operator: args[0] as DomainOperator, value: args[1] };
+      return {
+        field: String(op),
+        operator: args[0] as DomainOperator,
+        value: args[1],
+      };
     }
   }
 
   throw new DomainError("DOMAIN_INVALID", "Invalid domain structure");
 }
 
-export function evaluateDomain(domain: DomainNode, record: Record<string, unknown>): boolean {
+export function evaluateDomain(
+  domain: DomainNode,
+  record: Record<string, unknown>,
+): boolean {
   const normalized = normalizeDomain(domain);
   validateDomain(normalized);
 
@@ -158,37 +184,73 @@ export function evaluateDomain(domain: DomainNode, record: Record<string, unknow
   throw new DomainError("DOMAIN_INVALID", `Unknown operator: ${op}`);
 }
 
-function evaluateLeaf(fieldValue: unknown, operator: DomainOperator, value: unknown): boolean {
+function evaluateLeaf(
+  fieldValue: unknown,
+  operator: DomainOperator,
+  value: unknown,
+): boolean {
   switch (operator) {
-    case "=":
+    case "=": {
       return fieldValue === value;
-    case "!=":
+    }
+    case "!=": {
       return fieldValue !== value;
-    case ">":
+    }
+    case ">": {
       return (fieldValue as number) > (value as number);
-    case "<":
+    }
+    case "<": {
       return (fieldValue as number) < (value as number);
-    case ">=":
+    }
+    case ">=": {
       return (fieldValue as number) >= (value as number);
-    case "<=":
+    }
+    case "<=": {
       return (fieldValue as number) <= (value as number);
-    case "in":
+    }
+    case "in": {
       return (value as unknown[]).includes(fieldValue);
-    case "not in":
+    }
+    case "not in": {
       return !(value as unknown[]).includes(fieldValue);
-    case "like":
-      return String(fieldValue).toLowerCase().includes(String(value).toLowerCase().replace(/%/g, ""));
-    case "ilike":
-      return String(fieldValue).toLowerCase().includes(String(value).toLowerCase().replace(/%/g, ""));
-    case "not like":
-      return !String(fieldValue).toLowerCase().includes(String(value).toLowerCase().replace(/%/g, ""));
-    case "not ilike":
-      return !String(fieldValue).toLowerCase().includes(String(value).toLowerCase().replace(/%/g, ""));
-    case "=like":
-      return String(fieldValue).toLowerCase() === String(value).toLowerCase().replace(/%/g, "");
-    case "=ilike":
-      return String(fieldValue).toLowerCase() === String(value).toLowerCase().replace(/%/g, "");
-    default:
-      throw new DomainError("DOMAIN_OPERATOR_INVALID", `Unsupported operator: ${operator}`);
+    }
+    case "like": {
+      return String(fieldValue)
+        .toLowerCase()
+        .includes(String(value).toLowerCase().replaceAll("%", ""));
+    }
+    case "ilike": {
+      return String(fieldValue)
+        .toLowerCase()
+        .includes(String(value).toLowerCase().replaceAll("%", ""));
+    }
+    case "not like": {
+      return !String(fieldValue)
+        .toLowerCase()
+        .includes(String(value).toLowerCase().replaceAll("%", ""));
+    }
+    case "not ilike": {
+      return !String(fieldValue)
+        .toLowerCase()
+        .includes(String(value).toLowerCase().replaceAll("%", ""));
+    }
+    case "=like": {
+      return (
+        String(fieldValue).toLowerCase() ===
+        String(value).toLowerCase().replaceAll("%", "")
+      );
+    }
+    case "=ilike": {
+      return (
+        String(fieldValue).toLowerCase() ===
+        String(value).toLowerCase().replaceAll("%", "")
+      );
+    }
+    default: {
+      throw new DomainError(
+        "DOMAIN_OPERATOR_INVALID",
+        `Unsupported operator: ${operator}`,
+      );
+    }
   }
 }

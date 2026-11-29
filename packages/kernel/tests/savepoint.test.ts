@@ -20,14 +20,21 @@ describe("savepoint wrapper", () => {
     await expect(
       withSavepoint(conn, async () => {
         await conn.exec("INSERT INTO res_partner (name) VALUES ('Temp')");
-        expect(rows).toEqual(["existing", "INSERT INTO res_partner (name) VALUES ('Temp')"]);
+        expect(rows).toEqual([
+          "existing",
+          "INSERT INTO res_partner (name) VALUES ('Temp')",
+        ]);
         throw new Error("constraint violated");
       }),
     ).rejects.toThrow("constraint violated");
 
     expect(rows).toEqual(["existing"]);
-    expect(executed.some((sql) => sql.startsWith("ROLLBACK TO SAVEPOINT"))).toBe(true);
-    expect(executed.some((sql) => sql.startsWith("RELEASE SAVEPOINT"))).toBe(false);
+    expect(
+      executed.some((sql) => sql.startsWith("ROLLBACK TO SAVEPOINT")),
+    ).toBe(true);
+    expect(executed.some((sql) => sql.startsWith("RELEASE SAVEPOINT"))).toBe(
+      false,
+    );
   });
 
   test("nested savepoints release in LIFO order", async () => {

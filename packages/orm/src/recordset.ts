@@ -1,7 +1,6 @@
-import { InMemoryStorage, createRecord, readRecord, writeRecord, unlinkRecord } from "./crud-single.ts";
-import { ModelDescriptor } from "./model-dsl.ts";
-import { compileSelect, compileCount, CompiledQuery } from "./domain-sql-compiler.ts";
-import { DomainNode } from "./domain-ast.ts";
+import type { InMemoryStorage } from "./crud-single.ts";
+import { compileSelect } from "./domain-sql-compiler.ts";
+import type { ModelDescriptor } from "./model-dsl.ts";
 
 export interface Environment {
   readonly user: number | string;
@@ -11,7 +10,9 @@ export interface Environment {
   readonly auditReason?: string;
 }
 
-export interface Recordset<T extends Record<string, unknown> = Record<string, unknown>> {
+export interface Recordset<
+  _T extends Record<string, unknown> = Record<string, unknown>,
+> {
   readonly ids: readonly (number | string)[];
   readonly model: string;
   readonly descriptor: ModelDescriptor;
@@ -76,7 +77,10 @@ export function sudo<T extends Record<string, unknown>>(
   auditReason: string,
 ): Recordset<T> {
   if (!auditReason || auditReason.trim().length === 0) {
-    throw new RecordsetError("AUDIT_REASON_REQUIRED", "sudo requires audit reason");
+    throw new RecordsetError(
+      "AUDIT_REASON_REQUIRED",
+      "sudo requires audit reason",
+    );
   }
   return withEnv(recordset, { sudo: true, auditReason });
 }
@@ -85,14 +89,20 @@ export function filtered<T extends Record<string, unknown>>(
   recordset: Recordset<T>,
   domain: DomainNode,
 ): Recordset<T> {
-  const { sql, params } = compileSelect(domain, {
+  compileSelect(domain, {
     table: recordset.model,
     allowedColumns: Object.keys(recordset.descriptor.fields),
   });
 
   const allRecords = recordset.storage.records.get(recordset.model);
   if (!allRecords) {
-    return createRecordset(recordset.storage, recordset.descriptor, recordset.model, recordset.env, []);
+    return createRecordset(
+      recordset.storage,
+      recordset.descriptor,
+      recordset.model,
+      recordset.env,
+      [],
+    );
   }
 
   const matchingIds: (number | string)[] = [];
@@ -153,10 +163,16 @@ export function limited<T extends Record<string, unknown>>(
   offset = 0,
 ): Recordset<T> {
   if (!Number.isInteger(limit) || limit < 0) {
-    throw new RecordsetError("INVALID_LIMIT", "Limit must be non-negative integer");
+    throw new RecordsetError(
+      "INVALID_LIMIT",
+      "Limit must be non-negative integer",
+    );
   }
   if (!Number.isInteger(offset) || offset < 0) {
-    throw new RecordsetError("INVALID_OFFSET", "Offset must be non-negative integer");
+    throw new RecordsetError(
+      "INVALID_OFFSET",
+      "Offset must be non-negative integer",
+    );
   }
   return createRecordset(
     recordset.storage,
@@ -170,14 +186,18 @@ export function limited<T extends Record<string, unknown>>(
   );
 }
 
-export function first<T extends Record<string, unknown>>(recordset: Recordset<T>): T | undefined {
+export function first<T extends Record<string, unknown>>(
+  recordset: Recordset<T>,
+): T | undefined {
   if (recordset.ids.length === 0) return undefined;
   const allRecords = recordset.storage.records.get(recordset.model);
   if (!allRecords) return undefined;
   return allRecords.get(recordset.ids[0]) as T | undefined;
 }
 
-export function ensureOne<T extends Record<string, unknown>>(recordset: Recordset<T>): T {
+export function ensureOne<T extends Record<string, unknown>>(
+  recordset: Recordset<T>,
+): T {
   if (recordset.ids.length !== 1) {
     throw new RecordsetError(
       "SINGLETON_REQUIRED",
@@ -212,15 +232,22 @@ export function mapped<T extends Record<string, unknown>, R>(
     .map(fn);
 }
 
-export function exists<T extends Record<string, unknown>>(recordset: Recordset<T>): boolean {
+export function exists<T extends Record<string, unknown>>(
+  recordset: Recordset<T>,
+): boolean {
   return recordset.ids.length > 0;
 }
 
-export function count<T extends Record<string, unknown>>(recordset: Recordset<T>): number {
+export function count<T extends Record<string, unknown>>(
+  recordset: Recordset<T>,
+): number {
   return recordset.ids.length;
 }
 
-function evaluateDomainOnRecord(domain: DomainNode, record: Record<string, unknown>): boolean {
+function evaluateDomainOnRecord(
+  domain: Record<string, unknown> | readonly unknown[] | null | undefined,
+  record: Record<string, unknown>,
+): boolean {
   if (typeof domain === "object" && domain !== null && !Array.isArray(domain)) {
     const leaf = domain as { field: string; operator: string; value: unknown };
     const fieldValue = record[leaf.field];
@@ -243,33 +270,58 @@ function evaluateDomainOnRecord(domain: DomainNode, record: Record<string, unkno
   return false;
 }
 
-function evaluateLeaf(fieldValue: unknown, operator: string, value: unknown): boolean {
+function evaluateLeaf(
+  fieldValue: unknown,
+  operator: string,
+  value: unknown,
+): boolean {
   switch (operator) {
-    case "=":
+    case "=": {
       return fieldValue === value;
-    case "!=":
+    }
+    case "!=": {
       return fieldValue !== value;
-    case ">":
+    }
+    case ">": {
       return (fieldValue as number) > (value as number);
-    case "<":
+    }
+    case "<": {
       return (fieldValue as number) < (value as number);
-    case ">=":
+    }
+    case ">=": {
       return (fieldValue as number) >= (value as number);
-    case "<=":
+    }
+    case "<=": {
       return (fieldValue as number) <= (value as number);
-    case "in":
+    }
+    case "in": {
       return (value as unknown[]).includes(fieldValue);
-    case "not in":
+    }
+    case "not in": {
       return !(value as unknown[]).includes(fieldValue);
-    case "like":
-      return String(fieldValue).toLowerCase().includes(String(value).toLowerCase().replace(/%/g, ""));
-    case "ilike":
-      return String(fieldValue).toLowerCase().includes(String(value).toLowerCase().replace(/%/g, ""));
-    case "not like":
-      return !String(fieldValue).toLowerCase().includes(String(value).toLowerCase().replace(/%/g, ""));
-    case "not ilike":
-      return !String(fieldValue).toLowerCase().includes(String(value).toLowerCase().replace(/%/g, ""));
-    default:
+    }
+    case "like": {
+      return String(fieldValue)
+        .toLowerCase()
+        .includes(String(value).toLowerCase().replaceAll("%", ""));
+    }
+    case "ilike": {
+      return String(fieldValue)
+        .toLowerCase()
+        .includes(String(value).toLowerCase().replaceAll("%", ""));
+    }
+    case "not like": {
+      return !String(fieldValue)
+        .toLowerCase()
+        .includes(String(value).toLowerCase().replaceAll("%", ""));
+    }
+    case "not ilike": {
+      return !String(fieldValue)
+        .toLowerCase()
+        .includes(String(value).toLowerCase().replaceAll("%", ""));
+    }
+    default: {
       return false;
+    }
   }
 }

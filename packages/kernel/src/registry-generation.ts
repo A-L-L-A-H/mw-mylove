@@ -25,6 +25,8 @@ export function buildRegistryIdentity(
     input.addon_code_digest,
     String(input.metadata_generation),
   ];
-  const digest = createHash("sha256").update(components.join("\u0000")).digest("hex");
+  const digest = createHash("sha256")
+    .update(components.join("\u0000"))
+    .digest("hex");
   return { ...input, components, digest };
 }

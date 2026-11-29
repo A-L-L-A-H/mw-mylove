@@ -36,13 +36,13 @@ export class FieldMetadataStore {
     if (this.#fields.has(key)) {
       throw new FieldMetadataError(
         "FIELD_EXISTS",
-        `Field ${key} already defined`
+        `Field ${key} already defined`,
       );
     }
     if (field.type === "selection" && !field.selection) {
       throw new FieldMetadataError(
         "SELECTION_REQUIRED",
-        `Selection field ${key} requires selection metadata`
+        `Selection field ${key} requires selection metadata`,
       );
     }
     this.#fields.set(key, field);
@@ -56,18 +56,21 @@ export class FieldMetadataStore {
     return [...this.#fields.values()].filter((f) => f.modelName === modelName);
   }
 
-  selectionOf(modelName: string, fieldName: string): readonly SelectionOption[] {
+  selectionOf(
+    modelName: string,
+    fieldName: string,
+  ): readonly SelectionOption[] {
     const field = this.get(modelName, fieldName);
     if (!field) {
       throw new FieldMetadataError(
         "FIELD_NOT_FOUND",
-        `Field ${modelName}.${fieldName} not defined`
+        `Field ${modelName}.${fieldName} not defined`,
       );
     }
     if (!field.selection) {
       throw new FieldMetadataError(
         "NOT_SELECTION_FIELD",
-        `Field ${modelName}.${fieldName} is not a selection field`
+        `Field ${modelName}.${fieldName} is not a selection field`,
       );
     }
     return field.selection;

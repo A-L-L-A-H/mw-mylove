@@ -30,10 +30,16 @@ export class SequenceEngine {
 
   define(def: SequenceDef): void {
     if (this.#definitions.has(def.name)) {
-      throw new SequenceError("SEQUENCE_EXISTS", `Sequence ${def.name} already defined`);
+      throw new SequenceError(
+        "SEQUENCE_EXISTS",
+        `Sequence ${def.name} already defined`,
+      );
     }
     if (def.padding < 1) {
-      throw new SequenceError("PADDING_INVALID", `Sequence ${def.name} padding must be >= 1`);
+      throw new SequenceError(
+        "PADDING_INVALID",
+        `Sequence ${def.name} padding must be >= 1`,
+      );
     }
     this.#definitions.set(def.name, def);
   }
@@ -41,26 +47,30 @@ export class SequenceEngine {
   next(name: string, date?: string): string {
     const def = this.#definitions.get(name);
     if (!def) {
-      throw new SequenceError("SEQUENCE_NOT_FOUND", `Sequence ${name} not defined`);
+      throw new SequenceError(
+        "SEQUENCE_NOT_FOUND",
+        `Sequence ${name} not defined`,
+      );
     }
 
     if (def.ranges && def.ranges.length > 0) {
       if (!date) {
         throw new SequenceError(
           "DATE_REQUIRED",
-          `Sequence ${name} has date ranges; a date is required`
+          `Sequence ${name} has date ranges; a date is required`,
         );
       }
       const inRange = def.ranges.some((r) => isInRange(r, date));
       if (!inRange) {
         throw new SequenceError(
           "DATE_OUT_OF_RANGE",
-          `Date ${date} outside defined ranges for ${name}`
+          `Date ${date} outside defined ranges for ${name}`,
         );
       }
     }
 
-    const counterKey = def.ranges && date ? `${name}@${date.slice(0, 4)}` : name;
+    const counterKey =
+      def.ranges && date ? `${name}@${date.slice(0, 4)}` : name;
     const current = (this.#counters.get(counterKey) ?? 0) + 1;
     this.#counters.set(counterKey, current);
 
@@ -80,7 +90,10 @@ export class SequenceEngine {
     }
     const def = this.#definitions.get(name);
     if (!def) {
-      throw new SequenceError("SEQUENCE_NOT_FOUND", `Sequence ${name} not defined`);
+      throw new SequenceError(
+        "SEQUENCE_NOT_FOUND",
+        `Sequence ${name} not defined`,
+      );
     }
     const current = (this.#counters.get(name) ?? 0) + size;
     this.#counters.set(name, current);

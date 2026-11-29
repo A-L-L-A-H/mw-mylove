@@ -19,25 +19,55 @@ describe("ir-model-data (W057)", () => {
 
   test("resIdOf returns mapped res_id", () => {
     const registry = new ExternalIdRegistry();
-    registry.register({ module: "sale", name: "seq_order", model: "ir.sequence", resId: 7 });
+    registry.register({
+      module: "sale",
+      name: "seq_order",
+      model: "ir.sequence",
+      resId: 7,
+    });
     expect(registry.resIdOf("sale", "seq_order")).toBe(7);
   });
 
   test("duplicate module name pair rejected", () => {
     const registry = new ExternalIdRegistry();
-    registry.register({ module: "base", name: "dup", model: "res.partner", resId: 1 });
+    registry.register({
+      module: "base",
+      name: "dup",
+      model: "res.partner",
+      resId: 1,
+    });
     expect(() =>
-      registry.register({ module: "base", name: "dup", model: "res.partner", resId: 2 })
+      registry.register({
+        module: "base",
+        name: "dup",
+        model: "res.partner",
+        resId: 2,
+      }),
     ).toThrow(ExternalIdError);
     expect(() =>
-      registry.register({ module: "base", name: "dup", model: "res.partner", resId: 2 })
+      registry.register({
+        module: "base",
+        name: "dup",
+        model: "res.partner",
+        resId: 2,
+      }),
     ).toThrow("DUPLICATE_EXTERNAL_ID");
   });
 
   test("same name different module allowed", () => {
     const registry = new ExternalIdRegistry();
-    registry.register({ module: "base", name: "main", model: "res.partner", resId: 1 });
-    registry.register({ module: "sale", name: "main", model: "res.partner", resId: 2 });
+    registry.register({
+      module: "base",
+      name: "main",
+      model: "res.partner",
+      resId: 1,
+    });
+    registry.register({
+      module: "sale",
+      name: "main",
+      model: "res.partner",
+      resId: 2,
+    });
 
     expect(registry.resIdOf("base", "main")).toBe(1);
     expect(registry.resIdOf("sale", "main")).toBe(2);
@@ -45,7 +75,9 @@ describe("ir-model-data (W057)", () => {
 
   test("resIdOf unknown id throws EXTERNAL_ID_NOT_FOUND", () => {
     const registry = new ExternalIdRegistry();
-    expect(() => registry.resIdOf("base", "nope")).toThrow("EXTERNAL_ID_NOT_FOUND");
+    expect(() => registry.resIdOf("base", "nope")).toThrow(
+      "EXTERNAL_ID_NOT_FOUND",
+    );
   });
 
   test("resolve returns undefined for unknown id", () => {
@@ -55,9 +87,24 @@ describe("ir-model-data (W057)", () => {
 
   test("listForModel filters by model", () => {
     const registry = new ExternalIdRegistry();
-    registry.register({ module: "base", name: "a", model: "res.partner", resId: 1 });
-    registry.register({ module: "base", name: "b", model: "res.country", resId: 2 });
-    registry.register({ module: "sale", name: "c", model: "res.partner", resId: 3 });
+    registry.register({
+      module: "base",
+      name: "a",
+      model: "res.partner",
+      resId: 1,
+    });
+    registry.register({
+      module: "base",
+      name: "b",
+      model: "res.country",
+      resId: 2,
+    });
+    registry.register({
+      module: "sale",
+      name: "c",
+      model: "res.partner",
+      resId: 3,
+    });
 
     const list = registry.listForModel("res.partner");
     expect(list).toHaveLength(2);
@@ -66,8 +113,18 @@ describe("ir-model-data (W057)", () => {
 
   test("listForModule filters by module", () => {
     const registry = new ExternalIdRegistry();
-    registry.register({ module: "base", name: "a", model: "res.partner", resId: 1 });
-    registry.register({ module: "sale", name: "b", model: "res.country", resId: 2 });
+    registry.register({
+      module: "base",
+      name: "a",
+      model: "res.partner",
+      resId: 1,
+    });
+    registry.register({
+      module: "sale",
+      name: "b",
+      model: "res.country",
+      resId: 2,
+    });
 
     const list = registry.listForModule("sale");
     expect(list).toHaveLength(1);

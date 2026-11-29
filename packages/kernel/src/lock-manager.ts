@@ -11,16 +11,25 @@ export function createLockManager(): LockManager {
   return {
     acquire(database: string) {
       if (!database) {
-        throw new ApplicationError("VALIDATION_ERROR", "VALIDATION_ERROR: database is required");
+        throw new ApplicationError(
+          "VALIDATION_ERROR",
+          "VALIDATION_ERROR: database is required",
+        );
       }
       if (held.has(database)) {
-        throw new ApplicationError("LOCK_CONFLICT", `LOCK_CONFLICT: database ${database} already locked`);
+        throw new ApplicationError(
+          "LOCK_CONFLICT",
+          `LOCK_CONFLICT: database ${database} already locked`,
+        );
       }
       held.add(database);
     },
     release(database: string) {
       if (!database) {
-        throw new ApplicationError("VALIDATION_ERROR", "VALIDATION_ERROR: database is required");
+        throw new ApplicationError(
+          "VALIDATION_ERROR",
+          "VALIDATION_ERROR: database is required",
+        );
       }
       held.delete(database);
     },

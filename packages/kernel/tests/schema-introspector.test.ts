@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { introspectSchema, type IntrospectionRow } from "../src/schema-introspector.ts";
+import {
+  introspectSchema,
+  type IntrospectionRow,
+} from "../src/schema-introspector.ts";
 
 function makeConn(rows: readonly IntrospectionRow[]) {
   return {

@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from "bun:test";
-import { DbConfig } from "../../kernel/src/connector.ts";
+import type { DbConfig } from "../../kernel/src/connector.ts";
 import { ApplicationError } from "../../kernel/src/error-taxonomy.ts";
+import type { CliContext } from "../src/db-commands.ts";
 import {
   createCliContext,
   destroyCliContext,
@@ -8,7 +9,6 @@ import {
   dbCheck,
   dbBackup,
   dbRestoreCheck,
-  CliContext,
 } from "../src/db-commands.ts";
 
 const TEST_CONFIG: DbConfig = {
@@ -71,7 +71,9 @@ describe("db-commands", () => {
     });
 
     it("throws NOT_FOUND on empty database", async () => {
-      await expect(dbBackup(ctx, "backup-001")).rejects.toThrow(ApplicationError);
+      await expect(dbBackup(ctx, "backup-001")).rejects.toThrow(
+        ApplicationError,
+      );
       await expect(dbBackup(ctx, "backup-001")).rejects.toThrow("NOT_FOUND");
     });
   });

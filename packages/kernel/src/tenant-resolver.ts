@@ -14,11 +14,17 @@ export function resolveTenantDatabase(
   tenantKey: string,
 ): string {
   if (!tenantKey) {
-    throw new ApplicationError("TENANT_NOT_FOUND", "TENANT_NOT_FOUND: empty tenant key");
+    throw new ApplicationError(
+      "TENANT_NOT_FOUND",
+      "TENANT_NOT_FOUND: empty tenant key",
+    );
   }
   const record = registry.resolve(tenantKey);
   if (!record) {
-    throw new ApplicationError("TENANT_NOT_FOUND", `TENANT_NOT_FOUND: unknown tenant ${tenantKey}`);
+    throw new ApplicationError(
+      "TENANT_NOT_FOUND",
+      `TENANT_NOT_FOUND: unknown tenant ${tenantKey}`,
+    );
   }
   return record.database;
 }

@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { resolveTenantDatabase, type TenantRegistry } from "../src/tenant-resolver.ts";
+import {
+  resolveTenantDatabase,
+  type TenantRegistry,
+} from "../src/tenant-resolver.ts";
 
 const registry: TenantRegistry = {
   resolve(key: string) {
@@ -18,7 +21,11 @@ describe("tenant resolver", () => {
   });
 
   test("unknown tenant throws TENANT_NOT_FOUND", () => {
-    expect(() => resolveTenantDatabase(registry, "nope")).toThrow("TENANT_NOT_FOUND");
-    expect(() => resolveTenantDatabase(registry, "")).toThrow("TENANT_NOT_FOUND");
+    expect(() => resolveTenantDatabase(registry, "nope")).toThrow(
+      "TENANT_NOT_FOUND",
+    );
+    expect(() => resolveTenantDatabase(registry, "")).toThrow(
+      "TENANT_NOT_FOUND",
+    );
   });
 });

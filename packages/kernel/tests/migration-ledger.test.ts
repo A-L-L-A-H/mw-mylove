@@ -5,7 +5,10 @@ import {
   replayMigrations,
 } from "../src/migration-ledger.ts";
 
-const MIGRATION_A = { name: "0001_create_partner", sql: "CREATE TABLE res_partner (id int)" };
+const MIGRATION_A = {
+  name: "0001_create_partner",
+  sql: "CREATE TABLE res_partner (id int)",
+};
 
 describe("migration ledger", () => {
   test("records applied migration checksum", () => {
@@ -43,7 +46,10 @@ describe("migration ledger", () => {
     };
 
     await replayMigrations(ledger, [MIGRATION_A], run);
-    const changed = { name: MIGRATION_A.name, sql: `${MIGRATION_A.sql}, name text` };
+    const changed = {
+      name: MIGRATION_A.name,
+      sql: `${MIGRATION_A.sql}, name text`,
+    };
     const executed = await replayMigrations(ledger, [changed], run);
 
     expect(executed).toEqual([MIGRATION_A.name]);

@@ -4,7 +4,9 @@ export class ConcurrencyError extends Error {
   readonly actualVersion: number;
 
   constructor(expectedVersion: number, actualVersion: number) {
-    super(`CONCURRENCY_CONFLICT: expected version ${expectedVersion}, actual version ${actualVersion}`);
+    super(
+      `CONCURRENCY_CONFLICT: expected version ${expectedVersion}, actual version ${actualVersion}`,
+    );
     this.name = "ConcurrencyError";
     this.code = "CONCURRENCY_CONFLICT";
     this.expectedVersion = expectedVersion;
@@ -17,8 +19,8 @@ export function nextVersion(current: number): number {
 }
 
 export function assertVersionMatch(
-  expectedVersion: number | undefined,
-  actualVersion: number | undefined
+  expectedVersion: number | null | undefined,
+  actualVersion: number | null | undefined,
 ): number {
   if (expectedVersion === undefined || expectedVersion === null) {
     return nextVersion(actualVersion ?? 0);
@@ -38,7 +40,7 @@ export function assertVersionMatch(
 export function applyOptimisticVersion<T extends Record<string, unknown>>(
   record: T,
   versionField: string = "__version",
-  expectedVersion?: number
+  expectedVersion?: number,
 ): T {
   const actualVersion = record[versionField] as number | undefined;
   const newVersion = assertVersionMatch(expectedVersion, actualVersion);

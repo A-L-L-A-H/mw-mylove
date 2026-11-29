@@ -1,5 +1,8 @@
 export class ReportFormatError extends Error {
-  constructor(readonly code: string, message: string) {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
     super(message);
     this.name = "ReportFormatError";
   }
@@ -27,13 +30,22 @@ export class PaperFormatRegistry {
       input.marginRightMm,
     ];
     if (dims.some((d) => d <= 0)) {
-      throw new ReportFormatError("PAGE_SIZE_INVALID", `PAGE_SIZE_INVALID: page dimensions must be positive for ${input.name}`);
+      throw new ReportFormatError(
+        "PAGE_SIZE_INVALID",
+        `PAGE_SIZE_INVALID: page dimensions must be positive for ${input.name}`,
+      );
     }
     if (margins.some((m) => m < 0)) {
-      throw new ReportFormatError("MARGIN_INVALID", `MARGIN_INVALID: margins must be non-negative for ${input.name}`);
+      throw new ReportFormatError(
+        "MARGIN_INVALID",
+        `MARGIN_INVALID: margins must be non-negative for ${input.name}`,
+      );
     }
     if (this.formats.has(input.name)) {
-      throw new ReportFormatError("FORMAT_EXISTS", `FORMAT_EXISTS: paper format already registered: ${input.name}`);
+      throw new ReportFormatError(
+        "FORMAT_EXISTS",
+        `FORMAT_EXISTS: paper format already registered: ${input.name}`,
+      );
     }
     this.formats.set(input.name, input);
     return input;
@@ -42,7 +54,10 @@ export class PaperFormatRegistry {
   get(name: string): PaperFormat {
     const format = this.formats.get(name);
     if (!format) {
-      throw new ReportFormatError("FORMAT_NOT_FOUND", `FORMAT_NOT_FOUND: paper format not found: ${name}`);
+      throw new ReportFormatError(
+        "FORMAT_NOT_FOUND",
+        `FORMAT_NOT_FOUND: paper format not found: ${name}`,
+      );
     }
     return format;
   }
@@ -62,14 +77,23 @@ export class ReportActionRegistry {
 
   register(input: ReportAction): ReportAction {
     if (!input.bindingModel) {
-      throw new ReportFormatError("BINDING_MODEL_REQUIRED", `BINDING_MODEL_REQUIRED: report action ${input.name} needs a binding model`);
+      throw new ReportFormatError(
+        "BINDING_MODEL_REQUIRED",
+        `BINDING_MODEL_REQUIRED: report action ${input.name} needs a binding model`,
+      );
     }
     if (!input.template) {
-      throw new ReportFormatError("TEMPLATE_REQUIRED", `TEMPLATE_REQUIRED: report action ${input.name} needs a template`);
+      throw new ReportFormatError(
+        "TEMPLATE_REQUIRED",
+        `TEMPLATE_REQUIRED: report action ${input.name} needs a template`,
+      );
     }
     this.formats.get(input.paperFormat);
     if (this.actions.has(input.name)) {
-      throw new ReportFormatError("ACTION_EXISTS", `ACTION_EXISTS: report action already registered: ${input.name}`);
+      throw new ReportFormatError(
+        "ACTION_EXISTS",
+        `ACTION_EXISTS: report action already registered: ${input.name}`,
+      );
     }
     this.actions.set(input.name, input);
     return input;
@@ -78,12 +102,17 @@ export class ReportActionRegistry {
   get(name: string): ReportAction {
     const action = this.actions.get(name);
     if (!action) {
-      throw new ReportFormatError("ACTION_NOT_FOUND", `ACTION_NOT_FOUND: report action not found: ${name}`);
+      throw new ReportFormatError(
+        "ACTION_NOT_FOUND",
+        `ACTION_NOT_FOUND: report action not found: ${name}`,
+      );
     }
     return action;
   }
 
   forModel(bindingModel: string): ReportAction[] {
-    return [...this.actions.values()].filter((a) => a.bindingModel === bindingModel);
+    return [...this.actions.values()].filter(
+      (a) => a.bindingModel === bindingModel,
+    );
   }
 }

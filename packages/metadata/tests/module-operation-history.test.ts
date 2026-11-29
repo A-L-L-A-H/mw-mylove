@@ -8,7 +8,9 @@ describe("ModuleOperationHistory", () => {
     history.startPhase("load", 1000);
     history.endPhase(1050);
     const record = history.commit();
-    expect(record.phaseTimings).toEqual([{ phase: "load", startedAt: 1000, endedAt: 1050 }]);
+    expect(record.phaseTimings).toEqual([
+      { phase: "load", startedAt: 1000, endedAt: 1050 },
+    ]);
     expect(history.forModule("sale")).toEqual([record]);
   });
 
@@ -18,13 +20,18 @@ describe("ModuleOperationHistory", () => {
     history.warn("deprecated field partner_id");
     history.warn("orphan menu cleaned");
     const record = history.commit();
-    expect(record.warnings).toEqual(["deprecated field partner_id", "orphan menu cleaned"]);
+    expect(record.warnings).toEqual([
+      "deprecated field partner_id",
+      "orphan menu cleaned",
+    ]);
   });
 
   test("rejects nested operations", () => {
     const history = new ModuleOperationHistory();
     history.begin("sale", "install", 1000);
-    expect(() => history.begin("crm", "install", 1000)).toThrow("OPERATION_OPEN");
+    expect(() => history.begin("crm", "install", 1000)).toThrow(
+      "OPERATION_OPEN",
+    );
     history.commit();
   });
 

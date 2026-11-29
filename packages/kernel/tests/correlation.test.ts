@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { generateUlid, isValidUlid, resolveCorrelationId } from "../src/correlation.ts";
-import { createLogger, LogContext } from "../src/logger.ts";
+import { isValidUlid, resolveCorrelationId } from "../src/correlation.ts";
+import type { LogContext } from "../src/logger.ts";
+import { createLogger } from "../src/logger.ts";
 
 const CONTEXT: LogContext = {
   request_id: "unset",
@@ -33,7 +34,10 @@ describe("request correlation", () => {
 
   test("correlation id propagates into logger context", () => {
     const correlation = resolveCorrelationId({ requestId: "req-propagate" });
-    const logger = createLogger({ ...CONTEXT, request_id: correlation.request_id });
+    const logger = createLogger({
+      ...CONTEXT,
+      request_id: correlation.request_id,
+    });
     const parsed = JSON.parse(logger.info({ msg: "serving", path: "/api" }));
     expect(parsed.request_id).toBe("req-propagate");
     expect(parsed.path).toBe("/api");

@@ -15,12 +15,16 @@ import {
   requireCapability,
   sudoWithCapability,
   validateEnvironment,
-  EnvironmentError,
 } from "../src/env-api.ts";
 
 describe("env-api (W044)", () => {
   test("withUser returns new environment", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: {}, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: false,
+    });
     const newEnv = withUser(env, 2);
 
     expect(newEnv.user).toBe(2);
@@ -28,7 +32,12 @@ describe("env-api (W044)", () => {
   });
 
   test("sudo equivalent requires capability and audit reason", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: {}, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: false,
+    });
 
     // Valid audit reason
     const sudoEnv = sudoEnvironment(env, "admin action");
@@ -36,8 +45,12 @@ describe("env-api (W044)", () => {
     expect(sudoEnv.auditReason).toBe("admin action");
 
     // Empty audit reason throws
-    expect(() => sudoEnvironment(env, "")).toThrow("sudo requires audit reason");
-    expect(() => sudoEnvironment(env, "   ")).toThrow("sudo requires audit reason");
+    expect(() => sudoEnvironment(env, "")).toThrow(
+      "sudo requires audit reason",
+    );
+    expect(() => sudoEnvironment(env, "   ")).toThrow(
+      "sudo requires audit reason",
+    );
   });
 
   test("createEnvironment with defaults", () => {
@@ -68,7 +81,12 @@ describe("env-api (W044)", () => {
   });
 
   test("withCompany returns new environment", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: {}, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: false,
+    });
     const newEnv = withCompany(env, 5);
 
     expect(newEnv.company).toBe(5);
@@ -76,14 +94,24 @@ describe("env-api (W044)", () => {
   });
 
   test("withCompany accepts null", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: {}, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: false,
+    });
     const newEnv = withCompany(env, null);
 
     expect(newEnv.company).toBeNull();
   });
 
   test("withContext merges context", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: { lang: "en_US" }, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: { lang: "en_US" },
+      sudo: false,
+    });
     const newEnv = withContext(env, { tz: "UTC", lang: "fr_FR" });
 
     expect(newEnv.context.lang).toBe("fr_FR");
@@ -93,7 +121,13 @@ describe("env-api (W044)", () => {
   });
 
   test("unsetSudo removes sudo", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: {}, sudo: true, auditReason: "test" });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: true,
+      auditReason: "test",
+    });
     const newEnv = unsetSudo(env);
 
     expect(newEnv.sudo).toBe(false);
@@ -102,7 +136,12 @@ describe("env-api (W044)", () => {
   });
 
   test("cloneEnvironment deep clones context", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: { nested: { a: 1 } }, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: { nested: { a: 1 } },
+      sudo: false,
+    });
     const cloned = cloneEnvironment(env);
 
     expect(cloned.context).toEqual(env.context);
@@ -110,13 +149,23 @@ describe("env-api (W044)", () => {
   });
 
   test("getContext returns context value", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: { key: "value" }, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: { key: "value" },
+      sudo: false,
+    });
     expect(getContext(env, "key")).toBe("value");
     expect(getContext(env, "missing")).toBeUndefined();
   });
 
   test("setContext returns new environment with updated context", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: { key: "old" }, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: { key: "old" },
+      sudo: false,
+    });
     const newEnv = setContext(env, "key", "new");
 
     expect(newEnv.context.key).toBe("new");
@@ -124,34 +173,79 @@ describe("env-api (W044)", () => {
   });
 
   test("isSudo returns true for sudo environment", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: {}, sudo: true });
-    const normalEnv = createEnvironment({ user: 1, company: 1, context: {}, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: true,
+    });
+    const normalEnv = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: false,
+    });
 
     expect(isSudo(env)).toBe(true);
     expect(isSudo(normalEnv)).toBe(false);
   });
 
   test("getAuditReason returns audit reason", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: {}, sudo: true, auditReason: "reason" });
-    const noReasonEnv = createEnvironment({ user: 1, company: 1, context: {}, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: true,
+      auditReason: "reason",
+    });
+    const noReasonEnv = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: false,
+    });
 
     expect(getAuditReason(env)).toBe("reason");
     expect(getAuditReason(noReasonEnv)).toBeUndefined();
   });
 
   test("requireSudo throws when not sudo", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: {}, sudo: false });
-    const sudoEnv = createEnvironment({ user: 1, company: 1, context: {}, sudo: true });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: false,
+    });
+    const sudoEnv = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: true,
+    });
 
-    expect(() => requireSudo(env)).toThrow("Operation requires sudo privileges");
+    expect(() => requireSudo(env)).toThrow(
+      "Operation requires sudo privileges",
+    );
     expect(() => requireSudo(sudoEnv)).not.toThrow();
   });
 
   test("requireCapability throws when capability missing", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: { capabilities: ["read"] }, sudo: false });
-    const envAll = createEnvironment({ user: 1, company: 1, context: { capabilities: ["read", "write"] }, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: { capabilities: ["read"] },
+      sudo: false,
+    });
+    const envAll = createEnvironment({
+      user: 1,
+      company: 1,
+      context: { capabilities: ["read", "write"] },
+      sudo: false,
+    });
 
-    expect(() => requireCapability(env, "write")).toThrow("Capability write is required");
+    expect(() => requireCapability(env, "write")).toThrow(
+      "Capability write is required",
+    );
     expect(() => requireCapability(envAll, "read")).not.toThrow();
   });
 
@@ -168,22 +262,45 @@ describe("env-api (W044)", () => {
     expect(result.auditReason).toBe("admin action");
 
     // Missing capability throws
-    expect(() => sudoWithCapability(env, "super_admin", "action")).toThrow("Capability super_admin is required");
+    expect(() => sudoWithCapability(env, "super_admin", "action")).toThrow(
+      "Capability super_admin is required",
+    );
   });
 
   test("validateEnvironment throws for sudo without audit reason", () => {
-    const badEnv = { ...createEnvironment({ user: 1, company: 1, context: {}, sudo: true }), auditReason: undefined };
-    const goodEnv = createEnvironment({ user: 1, company: 1, context: {}, sudo: false });
-    const goodSudoEnv = createEnvironment({ user: 1, company: 1, context: {}, sudo: true, auditReason: "reason" });
+    const badEnv = {
+      ...createEnvironment({ user: 1, company: 1, context: {}, sudo: true }),
+      auditReason: undefined,
+    };
+    const goodEnv = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: false,
+    });
+    const goodSudoEnv = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: true,
+      auditReason: "reason",
+    });
 
-    expect(() => validateEnvironment(badEnv)).toThrow("audit reason must not be empty");
+    expect(() => validateEnvironment(badEnv)).toThrow(
+      "audit reason must not be empty",
+    );
     expect(() => validateEnvironment(goodEnv)).not.toThrow();
     expect(() => validateEnvironment(goodSudoEnv)).not.toThrow();
   });
 
   test("validateEnvironment throws for empty audit reason", () => {
-    const badEnv = { ...createEnvironment({ user: 1, company: 1, context: {}, sudo: true }), auditReason: "   " };
+    const badEnv = {
+      ...createEnvironment({ user: 1, company: 1, context: {}, sudo: true }),
+      auditReason: "   ",
+    };
 
-    expect(() => validateEnvironment(badEnv)).toThrow("audit reason must not be empty");
+    expect(() => validateEnvironment(badEnv)).toThrow(
+      "audit reason must not be empty",
+    );
   });
 });

@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { ViewRegistry, ViewRegistryError, type ViewRow } from "../src/ir-ui-view.ts";
+import {
+  ViewRegistry,
+  ViewRegistryError,
+  type ViewRow,
+} from "../src/ir-ui-view.ts";
 
 const view = (overrides: Partial<ViewRow> & { name: string }): ViewRow => ({
   type: "form",
@@ -13,12 +17,14 @@ const view = (overrides: Partial<ViewRow> & { name: string }): ViewRow => ({
 describe("ir-ui-view (W065)", () => {
   test("view row stores arch, priority, owner addon", () => {
     const registry = new ViewRegistry();
-    registry.register(view({
-      name: "partner_form",
-      arch: "<form><field name='name'/></form>",
-      priority: 10,
-      ownerAddon: "crm",
-    }));
+    registry.register(
+      view({
+        name: "partner_form",
+        arch: "<form><field name='name'/></form>",
+        priority: 10,
+        ownerAddon: "crm",
+      }),
+    );
 
     const row = registry.require("partner_form");
     expect(row.arch).toBe("<form><field name='name'/></form>");
@@ -29,20 +35,22 @@ describe("ir-ui-view (W065)", () => {
   test("extension view references parent view", () => {
     const registry = new ViewRegistry();
     registry.register(view({ name: "partner_form_base" }));
-    registry.register(view({ name: "partner_form_ext", inheritId: "partner_form_base" }));
+    registry.register(
+      view({ name: "partner_form_ext", inheritId: "partner_form_base" }),
+    );
 
     const ext = registry.require("partner_form_ext");
     expect(ext.inheritId).toBe("partner_form_base");
-    expect(registry.extensionsOf("partner_form_base").map((v) => v.name)).toEqual([
-      "partner_form_ext",
-    ]);
+    expect(
+      registry.extensionsOf("partner_form_base").map((v) => v.name),
+    ).toEqual(["partner_form_ext"]);
   });
 
   test("extension with unknown parent rejected", () => {
     const registry = new ViewRegistry();
-    expect(() => registry.register(view({ name: "orphan", inheritId: "ghost" }))).toThrow(
-      "PARENT_VIEW_NOT_FOUND"
-    );
+    expect(() =>
+      registry.register(view({ name: "orphan", inheritId: "ghost" })),
+    ).toThrow("PARENT_VIEW_NOT_FOUND");
   });
 
   test("duplicate view rejected", () => {
@@ -58,7 +66,11 @@ describe("ir-ui-view (W065)", () => {
     registry.register(view({ name: "high", inheritId: "root", priority: 20 }));
     registry.register(view({ name: "mid", inheritId: "root", priority: 10 }));
 
-    expect(registry.extensionsOf("root").map((v) => v.name)).toEqual(["low", "mid", "high"]);
+    expect(registry.extensionsOf("root").map((v) => v.name)).toEqual([
+      "low",
+      "mid",
+      "high",
+    ]);
   });
 
   test("bestFor returns lowest priority matching view", () => {
@@ -74,7 +86,11 @@ describe("ir-ui-view (W065)", () => {
     registry.register(view({ name: "mid", inheritId: "root" }));
     registry.register(view({ name: "leaf", inheritId: "mid" }));
 
-    expect(registry.chainOf("leaf").map((v) => v.name)).toEqual(["root", "mid", "leaf"]);
+    expect(registry.chainOf("leaf").map((v) => v.name)).toEqual([
+      "root",
+      "mid",
+      "leaf",
+    ]);
   });
 
   test("require unknown view throws", () => {
@@ -94,8 +110,8 @@ describe("ir-ui-view (W065)", () => {
     registry.register(view({ name: "x" }));
     try {
       registry.register(view({ name: "x" }));
-    } catch (e) {
-      expect(e).toBeInstanceOf(ViewRegistryError);
+    } catch (error) {
+      expect(error).toBeInstanceOf(ViewRegistryError);
     }
   });
 });

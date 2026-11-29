@@ -1,5 +1,8 @@
 export class DependencySolverError extends Error {
-  constructor(readonly code: string, message: string) {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
     super(message);
     this.name = "DependencySolverError";
   }
@@ -29,7 +32,10 @@ export class DependencySolver {
       visited.add(moduleName);
       const deps = this.graph[moduleName];
       if (deps === undefined) {
-        throw new DependencySolverError("MODULE_UNKNOWN", `MODULE_UNKNOWN: module not in graph: ${moduleName}`);
+        throw new DependencySolverError(
+          "MODULE_UNKNOWN",
+          `MODULE_UNKNOWN: module not in graph: ${moduleName}`,
+        );
       }
       for (const dependency of deps) {
         visit(dependency, [...path, moduleName]);
@@ -45,12 +51,18 @@ export class DependencySolver {
     try {
       this.resolveInstallOrder(root);
     } catch (error) {
-      if (error instanceof DependencySolverError && error.code === "DEPENDENCY_CYCLE") {
+      if (
+        error instanceof DependencySolverError &&
+        error.code === "DEPENDENCY_CYCLE"
+      ) {
         return error.message.split(": ")[1].split(" -> ");
       }
       throw error;
     }
-    throw new DependencySolverError("NO_CYCLE", `NO_CYCLE: no cycle reachable from ${root}`);
+    throw new DependencySolverError(
+      "NO_CYCLE",
+      `NO_CYCLE: no cycle reachable from ${root}`,
+    );
   }
 
   missingDependencies(root: string): string[] {

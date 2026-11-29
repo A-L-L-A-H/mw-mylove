@@ -1,5 +1,5 @@
-import { InMemoryStorage, createRecord, readRecord, unlinkRecord } from "./crud-single.ts";
-import { RelationCommand, RelationFieldDescriptor } from "./relation-fields.ts";
+import type { InMemoryStorage } from "./crud-single.ts";
+import { readRecord, unlinkRecord } from "./crud-single.ts";
 
 export class RelationCommandsError extends Error {
   readonly code: string;
@@ -113,7 +113,7 @@ export function executeClear(
   const relationRecords = storage.records.get(relationTable);
   if (!relationRecords) return { changed: false };
 
-  const sourceKey = sourceModel.split(".").pop() + "_id";
+  const sourceKey = `${sourceModel.split(".").pop()}_id`;
   let changed = false;
   for (const [id, record] of relationRecords) {
     if (record[sourceKey] === sourceId) {

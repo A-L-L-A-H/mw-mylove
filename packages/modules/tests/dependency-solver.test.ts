@@ -9,7 +9,12 @@ describe("DependencySolver", () => {
       account: ["base"],
       base: [],
     });
-    expect(solver.resolveInstallOrder("sale")).toEqual(["base", "sale_management", "account", "sale"]);
+    expect(solver.resolveInstallOrder("sale")).toEqual([
+      "base",
+      "sale_management",
+      "account",
+      "sale",
+    ]);
   });
 
   test("unknown module throws", () => {
@@ -37,7 +42,11 @@ describe("DependencySolver", () => {
   });
 
   test("missingDependencies reports undefined modules", () => {
-    const solver = new DependencySolver({ sale: ["account", "base"], account: ["ghost"], base: [] });
+    const solver = new DependencySolver({
+      sale: ["account", "base"],
+      account: ["ghost"],
+      base: [],
+    });
     expect(solver.missingDependencies("sale")).toEqual(["ghost"]);
   });
 

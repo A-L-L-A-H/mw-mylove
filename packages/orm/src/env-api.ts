@@ -24,7 +24,9 @@ export class EnvironmentError extends Error {
   }
 }
 
-export function createEnvironment(options: EnvironmentOptions = {}): Environment {
+export function createEnvironment(
+  options: EnvironmentOptions = {},
+): Environment {
   return {
     user: options.user ?? 1,
     company: options.company ?? null,
@@ -41,23 +43,35 @@ export function withUser(env: Environment, user: number | string): Environment {
   };
 }
 
-export function withCompany(env: Environment, company: number | string | null): Environment {
+export function withCompany(
+  env: Environment,
+  company: number | string | null,
+): Environment {
   return {
     ...env,
     company,
   };
 }
 
-export function withContext(env: Environment, context: Record<string, unknown>): Environment {
+export function withContext(
+  env: Environment,
+  context: Record<string, unknown>,
+): Environment {
   return {
     ...env,
     context: { ...env.context, ...context },
   };
 }
 
-export function sudoEnvironment(env: Environment, auditReason: string): Environment {
+export function sudoEnvironment(
+  env: Environment,
+  auditReason: string,
+): Environment {
   if (!auditReason || auditReason.trim().length === 0) {
-    throw new EnvironmentError("AUDIT_REASON_REQUIRED", "sudo requires audit reason");
+    throw new EnvironmentError(
+      "AUDIT_REASON_REQUIRED",
+      "sudo requires audit reason",
+    );
   }
   return {
     ...env,
@@ -67,9 +81,10 @@ export function sudoEnvironment(env: Environment, auditReason: string): Environm
 }
 
 export function unsetSudo(env: Environment): Environment {
-  const { auditReason, ...rest } = env;
   return {
-    ...rest,
+    user: env.user,
+    company: env.company,
+    context: env.context,
     sudo: false,
   };
 }
@@ -85,12 +100,16 @@ export function getContext(env: Environment, key: string): unknown {
   return env.context[key];
 }
 
-export function setContext(env: Environment, key: string, value: unknown): Environment {
+export function setContext(
+  env: Environment,
+  key: string,
+  value: unknown,
+): Environment {
   return withContext(env, { [key]: value });
 }
 
 export function isSudo(env: Environment): boolean {
-  return env.sudo === true;
+  return env.sudo;
 }
 
 export function getAuditReason(env: Environment): string | undefined {
@@ -99,26 +118,43 @@ export function getAuditReason(env: Environment): string | undefined {
 
 export function requireSudo(env: Environment): Environment {
   if (!env.sudo) {
-    throw new EnvironmentError("SUDO_REQUIRED", "Operation requires sudo privileges");
+    throw new EnvironmentError(
+      "SUDO_REQUIRED",
+      "Operation requires sudo privileges",
+    );
   }
   return env;
 }
 
-export function requireCapability(env: Environment, capability: string): Environment {
-  const capabilities = (getContext(env, "capabilities") as readonly string[]) ?? [];
+export function requireCapability(
+  env: Environment,
+  capability: string,
+): Environment {
+  const capabilities =
+    (getContext(env, "capabilities") as readonly string[] | undefined) ?? [];
   if (!capabilities.includes(capability)) {
-    throw new EnvironmentError("CAPABILITY_REQUIRED", `Capability ${capability} is required`);
+    throw new EnvironmentError(
+      "CAPABILITY_REQUIRED",
+      `Capability ${capability} is required`,
+    );
   }
   return env;
 }
 
-export function sudoWithCapability(env: Environment, capability: string, auditReason: string): Environment {
+export function sudoWithCapability(
+  env: Environment,
+  capability: string,
+  auditReason: string,
+): Environment {
   requireCapability(env, capability);
   return sudoEnvironment(env, auditReason);
 }
 
 export function validateEnvironment(env: Environment): void {
   if (env.sudo && (!env.auditReason || env.auditReason.trim().length === 0)) {
-    throw new EnvironmentError("AUDIT_REASON_REQUIRED", "audit reason must not be empty");
+    throw new EnvironmentError(
+      "AUDIT_REASON_REQUIRED",
+      "audit reason must not be empty",
+    );
   }
 }

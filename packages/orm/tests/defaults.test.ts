@@ -1,8 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import {
-  createEnvironment,
-  withContext,
-} from "../src/env-api.ts";
+import { createEnvironment } from "../src/env-api.ts";
 import {
   resolveDefault,
   applyDefaults,
@@ -12,7 +9,12 @@ import {
 
 describe("defaults (W045)", () => {
   test("literal default applied on create", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: {}, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: false,
+    });
     const def: DefaultValue<string> = { literal: "default-value" };
 
     const result = resolveDefault(env, def);
@@ -41,7 +43,10 @@ describe("defaults (W045)", () => {
       context: { tz: "UTC" },
       sudo: false,
     });
-    const def: DefaultValue<string> = { contextKey: "lang", literal: "fallback" };
+    const def: DefaultValue<string> = {
+      contextKey: "lang",
+      literal: "fallback",
+    };
 
     const result = resolveDefault(env, def);
 
@@ -104,7 +109,12 @@ describe("defaults (W045)", () => {
   });
 
   test("applyDefaults preserves existing values", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: {}, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: false,
+    });
     const data = { name: "provided", count: 5 };
     const defaults = {
       name: { literal: "default" },
@@ -120,7 +130,12 @@ describe("defaults (W045)", () => {
   });
 
   test("resolveDefault returns undefined for no default", () => {
-    const env = createEnvironment({ user: 1, company: 1, context: {}, sudo: false });
+    const env = createEnvironment({
+      user: 1,
+      company: 1,
+      context: {},
+      sudo: false,
+    });
 
     const result = resolveDefault(env, undefined);
 

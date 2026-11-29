@@ -94,12 +94,16 @@ describe("ir-sequence (W067)", () => {
   test("duplicate sequence rejected", () => {
     const engine = new SequenceEngine();
     engine.define({ name: "s", padding: 1 });
-    expect(() => engine.define({ name: "s", padding: 1 })).toThrow("SEQUENCE_EXISTS");
+    expect(() => engine.define({ name: "s", padding: 1 })).toThrow(
+      "SEQUENCE_EXISTS",
+    );
   });
 
   test("invalid padding rejected", () => {
     const engine = new SequenceEngine();
-    expect(() => engine.define({ name: "s", padding: 0 })).toThrow("PADDING_INVALID");
+    expect(() => engine.define({ name: "s", padding: 0 })).toThrow(
+      "PADDING_INVALID",
+    );
   });
 
   test("allocateBlock invalid size rejected", () => {
@@ -112,8 +116,8 @@ describe("ir-sequence (W067)", () => {
     const engine = new SequenceEngine();
     try {
       engine.next("nope");
-    } catch (e) {
-      expect(e).toBeInstanceOf(SequenceError);
+    } catch (error) {
+      expect(error).toBeInstanceOf(SequenceError);
     }
   });
 });

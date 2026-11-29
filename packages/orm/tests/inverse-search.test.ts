@@ -16,11 +16,16 @@ describe("inverse-search (W049)", () => {
       createInverseHandler(
         "partner_name",
         ["partner_id", "name"],
-        (value, _source) => ({ partner_id: { name: value } })
+        (value, _source) => ({ partner_id: { name: value } }),
       ),
     ];
 
-    const result = applyInverseWrite(handlers, "partner_name", "New Partner", {});
+    const result = applyInverseWrite(
+      handlers,
+      "partner_name",
+      "New Partner",
+      {},
+    );
 
     expect(result).toEqual({ partner_id: { name: "New Partner" } });
   });
@@ -30,7 +35,7 @@ describe("inverse-search (W049)", () => {
       createInverseHandler(
         "partner_country",
         ["partner_id", "country_id", "name"],
-        (value, _source) => ({ partner_id: { country_id: { name: value } } })
+        (value, _source) => ({ partner_id: { country_id: { name: value } } }),
       ),
     ];
 
@@ -54,11 +59,16 @@ describe("inverse-search (W049)", () => {
       createSearchHandler(
         "partner_name",
         ["partner_id", "name"],
-        (value, operator) => ["partner_id.name", operator, value]
+        (value, operator) => ["partner_id.name", operator, value],
       ),
     ];
 
-    const result = applySearchHandler(handlers, "partner_name", "Test", "=like");
+    const result = applySearchHandler(
+      handlers,
+      "partner_name",
+      "Test",
+      "=like",
+    );
 
     expect(result).toEqual(["partner_id.name", "=like", "Test"]);
   });
@@ -68,25 +78,19 @@ describe("inverse-search (W049)", () => {
       createSearchHandler(
         "partner_email",
         ["partner_id", "email"],
-        (value, operator) => ["partner_id.email", operator, value]
+        (value, operator) => ["partner_id.email", operator, value],
       ),
     ];
 
-    expect(applySearchHandler(handlers, "partner_email", "test@example.com", "=")).toEqual([
-      "partner_id.email",
-      "=",
-      "test@example.com",
-    ]);
-    expect(applySearchHandler(handlers, "partner_email", "test%", "=like")).toEqual([
-      "partner_id.email",
-      "=like",
-      "test%",
-    ]);
-    expect(applySearchHandler(handlers, "partner_email", ["a", "b"], "in")).toEqual([
-      "partner_id.email",
-      "in",
-      ["a", "b"],
-    ]);
+    expect(
+      applySearchHandler(handlers, "partner_email", "test@example.com", "="),
+    ).toEqual(["partner_id.email", "=", "test@example.com"]);
+    expect(
+      applySearchHandler(handlers, "partner_email", "test%", "=like"),
+    ).toEqual(["partner_id.email", "=like", "test%"]);
+    expect(
+      applySearchHandler(handlers, "partner_email", ["a", "b"], "in"),
+    ).toEqual(["partner_id.email", "in", ["a", "b"]]);
   });
 
   test("search handler returns null for unknown field", () => {
@@ -141,7 +145,18 @@ describe("inverse-search (W049)", () => {
 
   test("buildDefaultSearch supports all valid operators", () => {
     const searchFn = buildDefaultSearch(["field"]);
-    const validOps = ["=", "!=", ">", ">=", "<", "<=", "=like", "=ilike", "in", "not in"];
+    const validOps = [
+      "=",
+      "!=",
+      ">",
+      ">=",
+      "<",
+      "<=",
+      "=like",
+      "=ilike",
+      "in",
+      "not in",
+    ];
 
     for (const op of validOps) {
       const result = searchFn("value", op);
@@ -151,19 +166,33 @@ describe("inverse-search (W049)", () => {
 
   test("multiple handlers can be registered", () => {
     const inverseHandlers: readonly InverseHandler[] = [
-      createInverseHandler("name", ["partner_id", "name"], (v) => ({ partner_id: { name: v } })),
-      createInverseHandler("email", ["partner_id", "email"], (v) => ({ partner_id: { email: v } })),
+      createInverseHandler("name", ["partner_id", "name"], (v) => ({
+        partner_id: { name: v },
+      })),
+      createInverseHandler("email", ["partner_id", "email"], (v) => ({
+        partner_id: { email: v },
+      })),
     ];
 
     const searchHandlers: readonly SearchHandler[] = [
-      createSearchHandler("name", ["partner_id", "name"], (v, op) => ["partner_id.name", op, v]),
-      createSearchHandler("email", ["partner_id", "email"], (v, op) => ["partner_id.email", op, v]),
+      createSearchHandler("name", ["partner_id", "name"], (v, op) => [
+        "partner_id.name",
+        op,
+        v,
+      ]),
+      createSearchHandler("email", ["partner_id", "email"], (v, op) => [
+        "partner_id.email",
+        op,
+        v,
+      ]),
     ];
 
     expect(applyInverseWrite(inverseHandlers, "name", "John", {})).toEqual({
       partner_id: { name: "John" },
     });
-    expect(applyInverseWrite(inverseHandlers, "email", "john@test.com", {})).toEqual({
+    expect(
+      applyInverseWrite(inverseHandlers, "email", "john@test.com", {}),
+    ).toEqual({
       partner_id: { email: "john@test.com" },
     });
     expect(applySearchHandler(searchHandlers, "name", "John", "=")).toEqual([
@@ -171,11 +200,9 @@ describe("inverse-search (W049)", () => {
       "=",
       "John",
     ]);
-    expect(applySearchHandler(searchHandlers, "email", "john@test.com", "=")).toEqual([
-      "partner_id.email",
-      "=",
-      "john@test.com",
-    ]);
+    expect(
+      applySearchHandler(searchHandlers, "email", "john@test.com", "="),
+    ).toEqual(["partner_id.email", "=", "john@test.com"]);
   });
 
   test("handler functions receive source record for context", () => {
@@ -187,7 +214,7 @@ describe("inverse-search (W049)", () => {
         (_value, source) => {
           receivedSource = source;
           return { target: { field: "processed" } };
-        }
+        },
       ),
     ];
 
