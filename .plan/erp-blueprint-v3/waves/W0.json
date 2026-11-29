@@ -690,8 +690,8 @@
       "kind": "task",
       "title": "W0.6 Implement module operation ledger type",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
@@ -742,7 +742,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W012"
+        "taskos_code": "W012",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W012.proof.json"
       }
     },
     {
