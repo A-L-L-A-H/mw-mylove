@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W0/W002",
+  "code": "W002",
+  "parent_proof_hashes": [
+    "bff17a8bdceb473a02b5a67fc256ca1ea2e55af7de21358da960ce222700ff8d"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test tests/docs/adr-000.test.ts",
+      "exit_code": 0,
+      "duration_ms": 297,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "docs/adr/ADR-000-source-of-truth.md",
+    "tests/docs/adr-000.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W0.1 ADR-000 lists V2 and V1 as superseded",
+      "satisfied": true
+    },
+    {
+      "criterion": "W0.1 test asserts both tokens present",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T00:41:48.332Z",
+  "envelope_sha256": "d4690c182bf4bc801f4f630cc04576f52260bc62cac0c593bb81c1954eb4212f"
+}
