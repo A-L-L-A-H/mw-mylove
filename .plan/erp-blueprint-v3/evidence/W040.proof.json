@@ -3,13 +3,13 @@
   "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W040",
   "code": "W040",
   "parent_proof_hashes": [
-    "cef0c617813cd177135eaac4955f6ce3a8404ea12542fb7b9c979125ea71ca7b"
+    "f5936f0f438a2327aefa6094898c0fb014d53670a4f1781836dbd0cb8a24dafc"
   ],
   "commands": [
     {
       "cmd": "bun test packages/orm/tests/relation-commands.test.ts",
       "exit_code": 0,
-      "duration_ms": 619,
+      "duration_ms": 494,
       "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
@@ -29,7 +29,7 @@
   ],
   "commit_sha": null,
   "model_tier": "standard",
-  "agent_runtime": "cli",
-  "verified_at": "2026-11-29T04:12:45.963Z",
-  "envelope_sha256": "fd0e899dd764414f2f4701147caab9a2eeb696951c5f8b348b4eb47a78901c2d"
+  "agent_runtime": "antigravity",
+  "verified_at": "2026-11-29T08:39:00.397Z",
+  "envelope_sha256": "36fbe7b08071ec5795a22b689cc646d1357622ff7e8a366749f6a9812228eca2"
 }

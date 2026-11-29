@@ -3,22 +3,19 @@
   "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W052",
   "code": "W052",
   "parent_proof_hashes": [
-    "79fae54f8430aa0b3f0a5b365b7904ae10fe966ac7ad71d41a6eae694882bed8"
+    "581ce203407791d9aa9b1fc6f549c853f58f99f0dab7d58215bd31dc34d65534"
   ],
   "commands": [
     {
       "cmd": "bun test packages/orm/tests/company-guard.test.ts",
       "exit_code": 0,
-      "duration_ms": 248,
+      "duration_ms": 404,
       "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
     }
   ],
-  "diff_files": [
-    "packages/orm/src/company-guard.ts",
-    "packages/orm/tests/company-guard.test.ts"
-  ],
+  "diff_files": [],
   "owner_files_verified": true,
   "acceptance_criteria_state": [
     {
@@ -32,7 +29,7 @@
   ],
   "commit_sha": null,
   "model_tier": "standard",
-  "agent_runtime": "cli",
-  "verified_at": "2026-11-29T04:25:33.395Z",
-  "envelope_sha256": "3b127a5d773e060074d002391e93f1769880abe5f921e783c58bdacc65b916e0"
+  "agent_runtime": "antigravity",
+  "verified_at": "2026-11-29T08:39:12.308Z",
+  "envelope_sha256": "f07597fed36b909d82096a098213576a187aa0131e600da6d5c26a6d01927444"
 }

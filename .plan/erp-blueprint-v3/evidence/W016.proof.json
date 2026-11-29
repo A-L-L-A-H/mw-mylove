@@ -3,19 +3,31 @@
   "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W016",
   "code": "W016",
   "parent_proof_hashes": [
-    "e61715473be852be8ce36e2d995d4fbfd6914b0a152057e32468930dbe0efad1"
+    "af3f09fd9314613c949a7ea26fcba4595061e98743c780474c0b94a152311dd5"
   ],
   "commands": [
     {
       "cmd": "bun test packages/kernel/tests/principal.test.ts",
       "exit_code": 0,
-      "duration_ms": 516,
+      "duration_ms": 386,
       "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
     }
   ],
-  "diff_files": [],
+  "diff_files": [
+    ".plan/erp-blueprint-v3/.leases.local.json",
+    ".plan/erp-blueprint-v3/evidence/W008.proof.json",
+    ".plan/erp-blueprint-v3/evidence/W009.proof.json",
+    ".plan/erp-blueprint-v3/evidence/W010.proof.json",
+    ".plan/erp-blueprint-v3/evidence/W011.proof.json",
+    ".plan/erp-blueprint-v3/evidence/W012.proof.json",
+    ".plan/erp-blueprint-v3/evidence/W013.proof.json",
+    ".plan/erp-blueprint-v3/evidence/W014.proof.json",
+    ".plan/erp-blueprint-v3/evidence/W015.proof.json",
+    ".plan/erp-blueprint-v3/waves/W0.json",
+    ".plan/erp-blueprint-v3/waves/W1.json"
+  ],
   "owner_files_verified": true,
   "acceptance_criteria_state": [
     {
@@ -29,7 +41,7 @@
   ],
   "commit_sha": null,
   "model_tier": "standard",
-  "agent_runtime": "antigravity-coordinator",
-  "verified_at": "2026-11-29T04:07:36.683Z",
-  "envelope_sha256": "4b9b10b97155e90ddcf166087619aac2da1248902fb70807c860d57ddf0c42cc"
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T02:39:53.033Z",
+  "envelope_sha256": "3d6be8bf932aeb04cfb6f82a2f33ce4d1b8541f18663530ee278c7d4eabbef9d"
 }

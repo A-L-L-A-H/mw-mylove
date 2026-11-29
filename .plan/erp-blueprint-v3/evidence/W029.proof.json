@@ -3,19 +3,21 @@
   "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W029",
   "code": "W029",
   "parent_proof_hashes": [
-    "428cdbf7defd27e9255aac811a7153d5e6f0dc26f17274c860a9283a9a2e6bd6"
+    "4e57bfe7309ce139ae0aedba79a722deb1729c05a60358a01bc074ac1dd58167"
   ],
   "commands": [
     {
       "cmd": "bun test packages/kernel/tests/logger.test.ts",
       "exit_code": 0,
-      "duration_ms": 293,
+      "duration_ms": 827,
       "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
     }
   ],
-  "diff_files": [],
+  "diff_files": [
+    ".plan/erp-blueprint-v3/.leases.local.json"
+  ],
   "owner_files_verified": true,
   "acceptance_criteria_state": [
     {
@@ -29,7 +31,7 @@
   ],
   "commit_sha": null,
   "model_tier": "standard",
-  "agent_runtime": "antigravity-coordinator",
-  "verified_at": "2026-11-29T04:08:06.007Z",
-  "envelope_sha256": "5333ff790aacd2d3bcaefe79797d164c1069a861e80e1aebaa9f31516b7f4f81"
+  "agent_runtime": "antigravity-main",
+  "verified_at": "2026-11-29T07:20:53.538Z",
+  "envelope_sha256": "98f97a080b7ceb2683e22468201b0ba01e2ddb495c2b9b039f5f3cff34cd7ee6"
 }

@@ -3,22 +3,19 @@
   "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W050",
   "code": "W050",
   "parent_proof_hashes": [
-    "aca3d738f2d24def826eaa26746ab25870e07397ad2a4c1e6ac6ab223248a08c"
+    "948a9a9b38e434012c68cbd7e04cbe1d0918040108ac80b57be6f918898087c9"
   ],
   "commands": [
     {
       "cmd": "bun test packages/orm/tests/field-cache.test.ts",
       "exit_code": 0,
-      "duration_ms": 431,
+      "duration_ms": 376,
       "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
     }
   ],
-  "diff_files": [
-    "packages/orm/src/field-cache.ts",
-    "packages/orm/tests/field-cache.test.ts"
-  ],
+  "diff_files": [],
   "owner_files_verified": true,
   "acceptance_criteria_state": [
     {
@@ -32,7 +29,7 @@
   ],
   "commit_sha": null,
   "model_tier": "standard",
-  "agent_runtime": "cli",
-  "verified_at": "2026-11-29T04:22:02.687Z",
-  "envelope_sha256": "140f6694deaeea71429b2a4a40ba15ea3151d31788383fcb4060c53cb0436af0"
+  "agent_runtime": "antigravity",
+  "verified_at": "2026-11-29T08:39:10.371Z",
+  "envelope_sha256": "a40d88bb905a20070773953bbceff8b65d1f07a81308743007590f9f90e0c514"
 }

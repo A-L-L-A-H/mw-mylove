@@ -3,22 +3,19 @@
   "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W044",
   "code": "W044",
   "parent_proof_hashes": [
-    "805cf3186fe378713ebf844d56fa5d7bdb6d2030416063e411bd6b3e51b33634"
+    "be35d124f589e25a62e7c377f22c401ad81d431bea3dcdea94d9775862df9efc"
   ],
   "commands": [
     {
       "cmd": "bun test packages/orm/tests/env-api.test.ts",
       "exit_code": 0,
-      "duration_ms": 574,
+      "duration_ms": 382,
       "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
     }
   ],
-  "diff_files": [
-    "packages/orm/src/env-api.ts",
-    "packages/orm/tests/env-api.test.ts"
-  ],
+  "diff_files": [],
   "owner_files_verified": true,
   "acceptance_criteria_state": [
     {
@@ -32,7 +29,7 @@
   ],
   "commit_sha": null,
   "model_tier": "standard",
-  "agent_runtime": "cli",
-  "verified_at": "2026-11-29T04:15:39.964Z",
-  "envelope_sha256": "c0c5e594d6cc5cfd4847aa7396f5482f6d2f8f8f588241d6517db1cf98fbc6d0"
+  "agent_runtime": "antigravity",
+  "verified_at": "2026-11-29T08:39:04.708Z",
+  "envelope_sha256": "75a94adc57b5ec70dd9f5120410b65d53262f432feaea6d6c562a4284b50a049"
 }

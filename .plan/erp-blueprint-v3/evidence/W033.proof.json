@@ -3,13 +3,13 @@
   "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W033",
   "code": "W033",
   "parent_proof_hashes": [
-    "ed71f091df319e4f5475efadf1bad6c45be0e35df6979f2c8706c9b916f744a5"
+    "46699eb209856491380d7372d14ae8650c8d91a3c103ed2de5de99f2153e93c6"
   ],
   "commands": [
     {
       "cmd": "bun test packages/orm/tests/sql-type-map.test.ts",
       "exit_code": 0,
-      "duration_ms": 372,
+      "duration_ms": 426,
       "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
@@ -29,7 +29,7 @@
   ],
   "commit_sha": null,
   "model_tier": "standard",
-  "agent_runtime": "antigravity-coordinator",
-  "verified_at": "2026-11-29T04:08:14.423Z",
-  "envelope_sha256": "b409d6e1a33b899c8d9bd1d09887f274ba118b8dfa19f192bf4268f759d3bb01"
+  "agent_runtime": "antigravity",
+  "verified_at": "2026-11-29T08:38:54.214Z",
+  "envelope_sha256": "a6a75dc57aa8eb9d0cec78f281fe98f60bdc472884f96093e04c0700e5acd2d5"
 }
