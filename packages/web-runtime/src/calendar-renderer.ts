@@ -1,76 +1,64 @@
-export interface CalendarFieldDescriptor {
-  readonly name: string;
-  readonly label: string;
-  readonly type: "date" | "text" | "number" | "status";
+import type { ViewDescriptor } from "../../views/src/view-descriptor-parser.ts";
+
+export interface CalendarFieldMeta {
+  readonly type?: string;
+  readonly string?: string;
 }
 
-export interface CalendarEventDescriptor {
-  readonly titleField: string;
-  readonly dateField: string;
+export interface CalendarRenderInput {
+  readonly descriptor: ViewDescriptor;
+  readonly fieldsMeta: Readonly<Record<string, CalendarFieldMeta>>;
+  readonly records: readonly Readonly<Record<string, unknown>>[];
 }
 
-export interface CalendarRegistry {
-  readonly fieldDescriptors: readonly CalendarFieldDescriptor[];
+export interface CalendarEvent {
+  readonly start: string;
+  readonly stop?: string;
+  readonly record: Readonly<Record<string, unknown>>;
 }
 
-export interface CalendarRenderRequest {
-  readonly events: readonly CalendarEventDescriptor[];
-  readonly registry: CalendarRegistry;
-  readonly rows: readonly Record<string, string | number | boolean | null | undefined>[];
+export interface RenderedCalendarView {
+  readonly model: string;
+  readonly dateStartField: string;
+  readonly dateStopField?: string;
+  readonly events: readonly CalendarEvent[];
 }
 
-export interface RenderedCalendarEvent {
-  readonly id: string;
-  readonly title: string;
-  readonly date: string;
-}
-
-export interface RenderedCalendar {
-  readonly events: readonly RenderedCalendarEvent[];
-  readonly server: {
-    readonly applied: true;
-  };
-}
-
-function validateDateField(request: CalendarRenderRequest): string {
-  const dateFieldDescriptor = request.registry.fieldDescriptors.find(
-    (field) => field.type === "date",
-  );
-  if (!dateFieldDescriptor) {
-    throw new Error("CALENDAR_DATE_FIELD_MISSING");
+export function renderCalendarView(
+  input: CalendarRenderInput,
+): RenderedCalendarView {
+  const dateStartField = input.descriptor.root.attrs.date_start;
+  if (!dateStartField) {
+    throw new Error("CALENDAR_DATE_FIELD_REQUIRED: date_start attribute is required");
   }
-  return dateFieldDescriptor.name;
-}
 
-function formatCellValue(value: string | number | boolean | null | undefined): string {
-  if (value === null || value === undefined) {
-    return "";
+  const startMeta = input.fieldsMeta[dateStartField];
+  if (!startMeta || (startMeta.type !== "date" && startMeta.type !== "datetime")) {
+    throw new Error(
+      `CALENDAR_DATE_FIELD_INVALID: '${dateStartField}' is missing or not a date/datetime field`,
+    );
   }
-  return String(value);
-}
 
-export function renderCalendar(request: CalendarRenderRequest): RenderedCalendar {
-  const dateFieldName = validateDateField(request);
+  const dateStopField = input.descriptor.root.attrs.date_stop;
+  const events: CalendarEvent[] = [];
 
-  const events = request.events.map((event, idx) => {
-    const row = request.rows[idx];
-    if (!row) {
-      throw new Error("CALENDAR_ROW_MISSING");
+  for (const record of input.records) {
+    const startVal = record[dateStartField];
+    if (typeof startVal !== "string" || startVal.length === 0) {
+      continue;
     }
-    const title = formatCellValue(row[event.titleField]);
-    const date = formatCellValue(row[event.dateField]);
-    if (!date) {
-      throw new Error("CALENDAR_EVENT_DATE_EMPTY");
-    }
-    return {
-      id: `evt-${idx}`,
-      title,
-      date,
-    };
-  });
+    const stopVal = dateStopField ? record[dateStopField] : undefined;
+    events.push({
+      start: startVal,
+      stop: typeof stopVal === "string" ? stopVal : undefined,
+      record,
+    });
+  }
 
   return {
-    events: Object.freeze(events),
-    server: Object.freeze({ applied: true as const }),
+    model: input.descriptor.model,
+    dateStartField,
+    dateStopField,
+    events,
   };
 }

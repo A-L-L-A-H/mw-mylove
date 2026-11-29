@@ -1,56 +1,61 @@
 import { describe, expect, test } from "bun:test";
-import {
-  renderCalendar,
-  type CalendarEventDescriptor,
-  type CalendarFieldDescriptor,
-  type CalendarRegistry,
-} from "../src/calendar-renderer.ts";
+import type { ViewDescriptor } from "../../views/src/view-descriptor-parser.ts";
+import { renderCalendarView } from "../src/calendar-renderer.ts";
 
-const fieldDescriptors: readonly CalendarFieldDescriptor[] = Object.freeze([
-  { name: "title", label: "Title", type: "text" },
-  { name: "event_date", label: "Event Date", type: "date" },
-  { name: "amount", label: "Amount", type: "number" },
-]);
+const validDescriptor: ViewDescriptor = {
+  viewType: "calendar",
+  model: "calendar.event",
+  root: {
+    tag: "calendar",
+    attrs: { date_start: "start_at", date_stop: "stop_at" },
+    children: [{ tag: "field", attrs: { name: "name" }, children: [] }],
+  },
+};
 
-const registry: CalendarRegistry = Object.freeze({ fieldDescriptors });
+describe("W5.6 calendar renderer", () => {
+  test("calendar reads date field from metadata", () => {
+    const rendered = renderCalendarView({
+      descriptor: validDescriptor,
+      fieldsMeta: {
+        start_at: { type: "datetime", string: "Start" },
+        stop_at: { type: "datetime", string: "Stop" },
+      },
+      records: [
+        {
+          id: 1,
+          name: "Standup",
+          start_at: "2026-11-30T09:00:00Z",
+          stop_at: "2026-11-30T09:15:00Z",
+        },
+      ],
+    });
 
-const events: readonly CalendarEventDescriptor[] = Object.freeze([
-  { titleField: "title", dateField: "event_date" },
-  { titleField: "title", dateField: "event_date" },
-]);
-
-const rows: readonly Record<string, string | number | boolean | null | undefined>[] = Object.freeze([
-  { title: "Meeting A", event_date: "2026-01-15", amount: 100 },
-  { title: "Meeting B", event_date: "2026-02-20", amount: 200 },
-]);
-
-describe("calendar renderer (W107)", () => {
-  test("W5.6 calendar reads date field from metadata", () => {
-    const rendered = renderCalendar({ events, registry, rows });
-
-    expect(rendered.events).toHaveLength(2);
-    expect(rendered.events[0]).toEqual({ id: "evt-0", title: "Meeting A", date: "2026-01-15" });
-    expect(rendered.events[1]).toEqual({ id: "evt-1", title: "Meeting B", date: "2026-02-20" });
-    expect(rendered.server).toEqual({ applied: true });
+    expect(rendered.dateStartField).toBe("start_at");
+    expect(rendered.events.length).toBe(1);
+    expect(rendered.events[0]?.start).toBe("2026-11-30T09:00:00Z");
   });
 
-  test("W5.6 missing date field fails render contract", () => {
-    expect(() =>
-      renderCalendar({
-        events,
-        registry: { fieldDescriptors: [{ name: "title", label: "Title", type: "text" }] },
-        rows,
-      }),
-    ).toThrow(/CALENDAR_DATE_FIELD_MISSING/);
-  });
+  test("missing date field fails render contract", () => {
+    const noAttrDescriptor: ViewDescriptor = {
+      viewType: "calendar",
+      model: "calendar.event",
+      root: { tag: "calendar", attrs: {}, children: [] },
+    };
 
-  test("W5.6 empty event date fails render contract", () => {
     expect(() =>
-      renderCalendar({
-        events,
-        registry,
-        rows: [{ title: "No Date", event_date: null, amount: 0 }],
+      renderCalendarView({
+        descriptor: noAttrDescriptor,
+        fieldsMeta: {},
+        records: [],
       }),
-    ).toThrow(/CALENDAR_EVENT_DATE_EMPTY/);
+    ).toThrow("CALENDAR_DATE_FIELD_REQUIRED");
+
+    expect(() =>
+      renderCalendarView({
+        descriptor: validDescriptor,
+        fieldsMeta: { start_at: { type: "char" } },
+        records: [],
+      }),
+    ).toThrow("CALENDAR_DATE_FIELD_INVALID");
   });
 });
