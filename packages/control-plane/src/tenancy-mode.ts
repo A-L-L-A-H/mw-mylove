@@ -15,6 +15,8 @@ export class TenancyModeConflictError extends Error {
 
 export function resolveTenancyMode(modes: readonly TenancyMode[]): TenancyMode {
   const uniqueModes = new Set(modes);
-  if (uniqueModes.size !== 1) throw new TenancyModeConflictError();
-  return modes[0]!;
+  const [mode] = modes;
+  if (uniqueModes.size !== 1 || mode === undefined)
+    throw new TenancyModeConflictError();
+  return mode;
 }
