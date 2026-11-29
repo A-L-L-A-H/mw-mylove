@@ -1528,8 +1528,8 @@
       "kind": "task",
       "title": "W2.12 Implement optimistic version",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
@@ -1584,7 +1584,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W054"
+        "taskos_code": "W054",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W054.proof.json"
       }
     }
   ]
