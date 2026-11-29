@@ -16,8 +16,8 @@ describe("crud-single (W037)", () => {
     const courseModel = defineModel({
       name: "academy.course",
       fields: {
-        title: fields.Char({ required: true }),
-        seats: fields.Integer({ default: 10 }),
+        title: fields.char({ required: true }),
+        seats: fields.integer({ default: 10 }),
       },
     });
 
