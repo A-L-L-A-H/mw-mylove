@@ -1,0 +1,26 @@
+{
+  "name": "@mw/views",
+  "version": "1.0.0",
+  "description": "View descriptor parser and validator for MoonWitness ERP UI views",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@mw/tsconfig": "workspace:*",
+    "@types/bun": "latest",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
