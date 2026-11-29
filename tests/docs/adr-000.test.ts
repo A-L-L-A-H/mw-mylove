@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import path from "node:path";
 
-const adrPath = join(
+const adrPath = path.join(
   import.meta.dir,
   "../../docs/adr/ADR-000-source-of-truth.md",
 );
