@@ -24,13 +24,20 @@ export function validateDbConfig(config: DbConfig): void {
   if (!config.database) missing.push("database");
   if (!config.user) missing.push("user");
   if (!config.password) missing.push("password");
-  if (config.max !== undefined && (!Number.isInteger(config.max) || config.max <= 0)) {
+  if (
+    config.max !== undefined &&
+    (!Number.isInteger(config.max) || config.max <= 0)
+  ) {
     missing.push("max");
   }
   if (missing.length > 0) {
-    throw new ApplicationError("DB_CONFIG_INVALID", "DB_CONFIG_INVALID: invalid database config fields", {
-      fields: missing,
-    });
+    throw new ApplicationError(
+      "DB_CONFIG_INVALID",
+      "DB_CONFIG_INVALID: invalid database config fields",
+      {
+        fields: missing,
+      },
+    );
   }
 }
 
@@ -38,11 +45,11 @@ export function openPool(config: DbConfig): Pool {
   validateDbConfig(config);
   return {
     config: { ...config, max: config.max ?? DEFAULT_MAX },
-    async query(): Promise<unknown[]> {
-      return [];
+    query(): Promise<unknown[]> {
+      return Promise.resolve([]);
     },
-    async close(): Promise<void> {
-      return;
+    close(): Promise<void> {
+      return Promise.resolve();
     },
   };
 }

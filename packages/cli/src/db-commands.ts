@@ -1,6 +1,8 @@
-import { validateDbConfig, openPool, DbConfig, Pool } from "../../kernel/src/connector.ts";
-import { introspectSchema, IntrospectionConnection } from "../../kernel/src/schema-introspector.ts";
+import type { DbConfig, Pool } from "../../kernel/src/connector.ts";
+import { validateDbConfig, openPool } from "../../kernel/src/connector.ts";
 import { ApplicationError } from "../../kernel/src/error-taxonomy.ts";
+import type { IntrospectionConnection } from "../../kernel/src/schema-introspector.ts";
+import { introspectSchema } from "../../kernel/src/schema-introspector.ts";
 
 export interface TableRecord {
   readonly name: string;
@@ -30,9 +32,13 @@ export interface InitResult {
 
 export async function dbInit(ctx: CliContext): Promise<InitResult> {
   if (ctx.tables.size > 0) {
-    throw new ApplicationError("CONFLICT", "CONFLICT: database already initialized", {
-      tables: [...ctx.tables.keys()],
-    });
+    throw new ApplicationError(
+      "CONFLICT",
+      "CONFLICT: database already initialized",
+      {
+        tables: [...ctx.tables.keys()],
+      },
+    );
   }
 
   const migrationLedger: TableRecord = {
@@ -46,9 +52,7 @@ export async function dbInit(ctx: CliContext): Promise<InitResult> {
 
   const schemaVersion: TableRecord = {
     name: "_schema_version",
-    columns: [
-      { name: "version", type: "integer" },
-    ],
+    columns: [{ name: "version", type: "integer" }],
   };
 
   ctx.tables.set(migrationLedger.name, migrationLedger);
@@ -57,14 +61,24 @@ export async function dbInit(ctx: CliContext): Promise<InitResult> {
   return { success: true, tablesCreated: ctx.tables.size };
 }
 
-function createIntrospectionConnection(ctx: CliContext): IntrospectionConnection {
+function createIntrospectionConnection(
+  ctx: CliContext,
+): IntrospectionConnection {
   return {
     query: async (sql: string) => {
       if (sql.includes("information_schema.columns")) {
-        const rows: { table_name: string; column_name: string; data_type: string }[] = [];
+        const rows: {
+          table_name: string;
+          column_name: string;
+          data_type: string;
+        }[] = [];
         for (const [, table] of ctx.tables) {
           for (const col of table.columns) {
-            rows.push({ table_name: table.name, column_name: col.name, data_type: col.type });
+            rows.push({
+              table_name: table.name,
+              column_name: col.name,
+              data_type: col.type,
+            });
           }
         }
         return rows;
@@ -107,11 +121,18 @@ export interface BackupResult {
   readonly backupId: string;
 }
 
-export async function dbBackup(ctx: CliContext, backupId: string): Promise<BackupResult> {
+export async function dbBackup(
+  ctx: CliContext,
+  backupId: string,
+): Promise<BackupResult> {
   const conn = createIntrospectionConnection(ctx);
   const tables = await introspectSchema(conn);
   if (tables.length === 0) {
-    throw new ApplicationError("NOT_FOUND", "NOT_FOUND: no tables to backup", {});
+    throw new ApplicationError(
+      "NOT_FOUND",
+      "NOT_FOUND: no tables to backup",
+      {},
+    );
   }
 
   ctx.backups.add(backupId);
@@ -130,7 +151,10 @@ export interface RestoreCheckResult {
   readonly backupId: string;
 }
 
-export async function dbRestoreCheck(ctx: CliContext, backupId: string): Promise<RestoreCheckResult> {
+export async function dbRestoreCheck(
+  ctx: CliContext,
+  backupId: string,
+): Promise<RestoreCheckResult> {
   const conn = createIntrospectionConnection(ctx);
   const rows = await conn.query(
     "SELECT name FROM _migration_ledger WHERE name = $1",

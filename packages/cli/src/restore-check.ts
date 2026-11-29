@@ -30,7 +30,10 @@ function checksumOf(contents: string): string {
   return createHash("sha256").update(contents, "utf8").digest("hex");
 }
 
-export async function dbBackup(sourcePath: string, archivePath: string): Promise<BackupResult> {
+export async function dbBackup(
+  sourcePath: string,
+  archivePath: string,
+): Promise<BackupResult> {
   const contents = await readFile(sourcePath, "utf8");
   const checksum = checksumOf(contents);
   const archive: BackupArchive = {
@@ -54,17 +57,29 @@ export async function dbBackup(sourcePath: string, archivePath: string): Promise
   };
 }
 
-export async function dbRestoreCheck(archivePath: string): Promise<RestoreCheckResult> {
+export async function dbRestoreCheck(
+  archivePath: string,
+): Promise<RestoreCheckResult> {
   let archive: BackupArchive;
   try {
     const raw = await readFile(archivePath, "utf8");
     archive = JSON.parse(raw) as BackupArchive;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    return { success: false, valid: false, exitCode: 1, archivePath, error: message };
+    return {
+      success: false,
+      valid: false,
+      exitCode: 1,
+      archivePath,
+      error: message,
+    };
   }
 
-  if (archive.format !== "mw-db-backup" || archive.version !== 1 || typeof archive.contents !== "string") {
+  if (
+    archive.format !== "mw-db-backup" ||
+    archive.version !== 1 ||
+    typeof archive.contents !== "string"
+  ) {
     return {
       success: false,
       valid: false,
