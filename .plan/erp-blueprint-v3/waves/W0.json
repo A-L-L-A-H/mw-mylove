@@ -10,8 +10,8 @@
       "kind": "task",
       "title": "W0.1 Record blueprint as canonical source",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "fast",
         "risk_tier": "R1",
         "attempts": 0
@@ -60,7 +60,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W001"
+        "taskos_code": "W001",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W001.proof.json"
       }
     },
     {

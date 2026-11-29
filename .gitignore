@@ -10,7 +10,8 @@ out/
 *.tsbuildinfo
 .DS_Store
 .bun-cache/
-.plan/
+.plan/*
+!.plan/erp-blueprint-v3/
 apps/web/.next/
 apps/api/dist/
 .plan/.brain/
