@@ -1,80 +1,120 @@
 import { describe, expect, test } from "bun:test";
-import {
-  renderForm,
-  type FormActionDescriptor,
-  type FormButtonDescriptor,
-  type FormFieldDescriptor,
-  type FormGroupDescriptor,
-} from "../src/form-renderer.ts";
+import type { ViewDescriptor } from "../../views/src/view-descriptor-parser.ts";
+import { renderFormView } from "../src/form-renderer.ts";
 
-const fields: readonly FormFieldDescriptor[] = Object.freeze([
-  { name: "title", label: "Title", widget: "text", required: true, help: "Record title" },
-  { name: "amount", label: "Amount", widget: "number" },
-]);
+describe("W5.5 form renderer", () => {
+  test("form renders required fields and groups", () => {
+    const descriptor: ViewDescriptor = {
+      viewType: "form",
+      model: "res.partner",
+      root: {
+        tag: "form",
+        attrs: { string: "Partner" },
+        children: [
+          {
+            tag: "sheet",
+            attrs: {},
+            children: [
+              {
+                tag: "group",
+                attrs: { string: "Details" },
+                children: [
+                  { tag: "field", attrs: { name: "name", required: "1" }, children: [] },
+                  { tag: "field", attrs: { name: "email" }, children: [] },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    };
 
-const groups: readonly FormGroupDescriptor[] = Object.freeze([
-  { name: "general", label: "General", fields: ["title", "amount"] },
-]);
+    const rendered = renderFormView({
+      descriptor,
+      fieldsMeta: {
+        name: { string: "Name", type: "char" },
+        email: { string: "Email", type: "char", required: false },
+      },
+      record: { name: "Acme", email: "info@acme.test" },
+    });
 
-const actions: readonly FormActionDescriptor[] = Object.freeze([
-  { name: "save", label: "Save" },
-  { name: "discard", label: "Discard" },
-]);
-
-const buttons: readonly FormButtonDescriptor[] = Object.freeze([{ label: "Save", action: "save" }]);
-
-describe("form renderer (W104)", () => {
-  test("W5.5 form renders required fields and groups", () => {
-    const renderedForm = renderForm({ fields, groups, actions, buttons });
-
-    expect(renderedForm.fields).toEqual([
-      { name: "title", label: "Title", widget: "text", required: true, help: "Record title" },
-      { name: "amount", label: "Amount", widget: "number", required: false },
-    ]);
-    expect(renderedForm.groups).toEqual([{ name: "general", label: "General", fields: ["title", "amount"] }]);
-    expect(renderedForm.server).toEqual({ applied: true });
+    expect(rendered.model).toBe("res.partner");
+    expect(rendered.items.length).toBe(1);
+    const sheet = rendered.items[0]!;
+    expect(sheet.kind).toBe("group");
+    if (sheet.kind === "group") {
+      const group = sheet.items[0]!;
+      expect(group.kind).toBe("group");
+      if (group.kind === "group") {
+        expect(group.title).toBe("Details");
+        expect(group.items[0]).toEqual({
+          kind: "field",
+          name: "name",
+          label: "Name",
+          type: "char",
+          required: true,
+          value: "Acme",
+        });
+      }
+    }
   });
 
-  test("W5.5 button bound to named action only", () => {
-    const renderedForm = renderForm({ fields, groups, actions, buttons });
+  test("button bound to named action only", () => {
+    const validDescriptor: ViewDescriptor = {
+      viewType: "form",
+      model: "sale.order",
+      root: {
+        tag: "form",
+        attrs: {},
+        children: [
+          {
+            tag: "header",
+            attrs: {},
+            children: [
+              {
+                tag: "button",
+                attrs: { name: "action_confirm", string: "Confirm" },
+                children: [],
+              },
+            ],
+          },
+        ],
+      },
+    };
 
-    expect(renderedForm.buttons).toEqual([{ label: "Save", action: "save", bound: true }]);
-    expect(renderedForm.actions).toEqual([
-      { name: "save", label: "Save", bound: true },
-      { name: "discard", label: "Discard", bound: false },
-    ]);
-  });
+    const rendered = renderFormView({
+      descriptor: validDescriptor,
+      fieldsMeta: {},
+      record: {},
+    });
 
-  test("W5.5 unknown button action is rejected", () => {
+    const header = rendered.items[0];
+    expect(header?.kind).toBe("group");
+    if (header?.kind === "group") {
+      expect(header.items[0]).toEqual({
+        kind: "button",
+        name: "action_confirm",
+        label: "Confirm",
+        actionName: "action_confirm",
+      });
+    }
+
+    const invalidDescriptor: ViewDescriptor = {
+      viewType: "form",
+      model: "sale.order",
+      root: {
+        tag: "form",
+        attrs: {},
+        children: [{ tag: "button", attrs: { string: "No Action" }, children: [] }],
+      },
+    };
+
     expect(() =>
-      renderForm({
-        fields,
-        groups,
-        actions,
-        buttons: [{ label: "Delete", action: "delete" }],
+      renderFormView({
+        descriptor: invalidDescriptor,
+        fieldsMeta: {},
+        record: {},
       }),
-    ).toThrow(/FORM_RENDER_ACTION_UNKNOWN/);
-  });
-
-  test("W5.5 required field must belong to a group", () => {
-    expect(() =>
-      renderForm({
-        fields,
-        groups: [{ name: "general", label: "General", fields: ["amount"] }],
-        actions,
-        buttons,
-      }),
-    ).toThrow(/FORM_RENDER_REQUIRED_FIELD_UNMAPPED/);
-  });
-
-  test("W5.5 group cannot reference unknown field", () => {
-    expect(() =>
-      renderForm({
-        fields,
-        groups: [{ name: "general", label: "General", fields: ["missing"] }],
-        actions,
-        buttons,
-      }),
-    ).toThrow(/FORM_RENDER_GROUP_FIELD_UNKNOWN/);
+    ).toThrow("FORM_BUTTON_ACTION_REQUIRED");
   });
 });

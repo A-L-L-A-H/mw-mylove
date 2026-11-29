@@ -1,155 +1,105 @@
-export interface FormFieldDescriptor {
-  readonly name: string;
-  readonly label: string;
-  readonly widget?: string;
+import type { ViewDescriptor, ViewNode } from "../../views/src/view-descriptor-parser.ts";
+
+export interface FormFieldMeta {
+  readonly string?: string;
+  readonly type?: string;
   readonly required?: boolean;
-  readonly help?: string;
-}
-
-export interface FormGroupDescriptor {
-  readonly name: string;
-  readonly label: string;
-  readonly fields: readonly string[];
-}
-
-export interface FormActionDescriptor {
-  readonly name: string;
-  readonly label: string;
-}
-
-export interface FormButtonDescriptor {
-  readonly label: string;
-  readonly action: string;
-}
-
-export interface FormRenderRequest {
-  readonly fields: readonly FormFieldDescriptor[];
-  readonly groups: readonly FormGroupDescriptor[];
-  readonly actions: readonly FormActionDescriptor[];
-  readonly buttons: readonly FormButtonDescriptor[];
 }
 
 export interface RenderedFormField {
+  readonly kind: "field";
   readonly name: string;
   readonly label: string;
-  readonly widget: string;
+  readonly type: string;
   readonly required: boolean;
-  readonly help?: string;
-}
-
-export interface RenderedFormGroup {
-  readonly name: string;
-  readonly label: string;
-  readonly fields: readonly string[];
-}
-
-export interface RenderedFormAction {
-  readonly name: string;
-  readonly label: string;
-  readonly bound: boolean;
+  readonly value: unknown;
 }
 
 export interface RenderedFormButton {
+  readonly kind: "button";
+  readonly name: string;
   readonly label: string;
-  readonly action: string;
-  readonly bound: true;
+  readonly actionName: string;
 }
 
-export interface RenderedForm {
-  readonly fields: readonly RenderedFormField[];
-  readonly groups: readonly RenderedFormGroup[];
-  readonly actions: readonly RenderedFormAction[];
-  readonly buttons: readonly RenderedFormButton[];
-  readonly server: {
-    readonly applied: true;
-  };
+export interface RenderedFormGroup {
+  readonly kind: "group";
+  readonly title?: string;
+  readonly items: readonly (RenderedFormField | RenderedFormButton | RenderedFormGroup)[];
 }
 
-export function renderForm(request: FormRenderRequest): RenderedForm {
-  const fieldNames = new Set<string>();
-  for (const field of request.fields) {
-    if (field.name.length === 0 || fieldNames.has(field.name)) {
-      throw new Error("FORM_RENDER_FIELD_NAME_INVALID");
-    }
-    fieldNames.add(field.name);
+export type RenderedFormItem =
+  | RenderedFormField
+  | RenderedFormButton
+  | RenderedFormGroup;
+
+export interface RenderedFormView {
+  readonly model: string;
+  readonly items: readonly RenderedFormItem[];
+}
+
+export interface FormRenderInput {
+  readonly descriptor: ViewDescriptor;
+  readonly fieldsMeta: Readonly<Record<string, FormFieldMeta>>;
+  readonly record: Readonly<Record<string, unknown>>;
+}
+
+function renderNode(
+  node: ViewNode,
+  fieldsMeta: Readonly<Record<string, FormFieldMeta>>,
+  record: Readonly<Record<string, unknown>>,
+): RenderedFormItem | null {
+  if (node.tag === "field") {
+    const name = node.attrs.name;
+    if (!name) return null;
+    const meta = fieldsMeta[name];
+    return {
+      kind: "field",
+      name,
+      label: node.attrs.string ?? meta?.string ?? name,
+      type: meta?.type ?? "char",
+      required: node.attrs.required === "1" || node.attrs.required === "true" || meta?.required === true,
+      value: record[name] ?? null,
+    };
   }
 
-  const groupNames = new Set<string>();
-  const groupedFieldNames = new Set<string>();
-  for (const group of request.groups) {
-    if (group.name.length === 0 || groupNames.has(group.name)) {
-      throw new Error("FORM_RENDER_GROUP_NAME_INVALID");
+  if (node.tag === "button") {
+    const actionName = node.attrs.name;
+    if (!actionName) {
+      throw new Error("FORM_BUTTON_ACTION_REQUIRED: button must bind to a named action");
     }
-    groupNames.add(group.name);
-    for (const fieldName of group.fields) {
-      if (!fieldNames.has(fieldName)) {
-        throw new Error("FORM_RENDER_GROUP_FIELD_UNKNOWN");
-      }
-      groupedFieldNames.add(fieldName);
-    }
+    return {
+      kind: "button",
+      name: actionName,
+      label: node.attrs.string ?? actionName,
+      actionName,
+    };
   }
 
-  for (const field of request.fields) {
-    if (field.required === true && !groupedFieldNames.has(field.name)) {
-      throw new Error("FORM_RENDER_REQUIRED_FIELD_UNMAPPED");
+  if (node.tag === "group" || node.tag === "sheet" || node.tag === "header") {
+    const items: RenderedFormItem[] = [];
+    for (const child of node.children) {
+      const rendered = renderNode(child, fieldsMeta, record);
+      if (rendered) items.push(rendered);
     }
+    return {
+      kind: "group",
+      title: node.attrs.string,
+      items,
+    };
   }
 
-  const actionNames = new Set<string>();
-  for (const action of request.actions) {
-    if (action.name.length === 0 || actionNames.has(action.name)) {
-      throw new Error("FORM_RENDER_ACTION_NAME_INVALID");
-    }
-    actionNames.add(action.name);
-  }
+  return null;
+}
 
-  const boundActionNames = new Set<string>();
-  for (const button of request.buttons) {
-    if (!actionNames.has(button.action)) {
-      throw new Error("FORM_RENDER_ACTION_UNKNOWN");
-    }
-    boundActionNames.add(button.action);
+export function renderFormView(input: FormRenderInput): RenderedFormView {
+  const items: RenderedFormItem[] = [];
+  for (const child of input.descriptor.root.children) {
+    const rendered = renderNode(child, input.fieldsMeta, input.record);
+    if (rendered) items.push(rendered);
   }
-
   return {
-    fields: Object.freeze(
-      request.fields.map((field) =>
-        Object.freeze({
-          name: field.name,
-          label: field.label,
-          widget: field.widget ?? "text",
-          required: field.required === true,
-          ...(field.help === undefined ? {} : { help: field.help }),
-        }),
-      ),
-    ),
-    groups: Object.freeze(
-      request.groups.map((group) =>
-        Object.freeze({
-          name: group.name,
-          label: group.label,
-          fields: Object.freeze([...group.fields]),
-        }),
-      ),
-    ),
-    actions: Object.freeze(
-      request.actions.map((action) =>
-        Object.freeze({
-          name: action.name,
-          label: action.label,
-          bound: boundActionNames.has(action.name),
-        }),
-      ),
-    ),
-    buttons: Object.freeze(
-      request.buttons.map((button) =>
-        Object.freeze({
-          label: button.label,
-          action: button.action,
-          bound: true as const,
-        }),
-      ),
-    ),
-    server: Object.freeze({ applied: true as const }),
+    model: input.descriptor.model,
+    items,
   };
 }
