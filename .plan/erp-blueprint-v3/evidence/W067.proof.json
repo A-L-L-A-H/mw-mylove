@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W067",
+  "code": "W067",
+  "parent_proof_hashes": [
+    "751ea55cf647c7b58fca3579c664046b075842f7f435d75cea9b0f03cddd6df9"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/metadata/tests/ir-sequence.test.ts",
+      "exit_code": 0,
+      "duration_ms": 477,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/metadata/src/ir-sequence.ts",
+    "packages/metadata/tests/ir-sequence.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W3.7 sequence applies prefix padding and date range",
+      "satisfied": true
+    },
+    {
+      "criterion": "W3.7 concurrent next value has no gap policy violation",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:49:18.345Z",
+  "envelope_sha256": "b7a9fd918ec130f3eac91ebc15fdfd57e13ab0018457723b6992c9bd59213125"
+}
