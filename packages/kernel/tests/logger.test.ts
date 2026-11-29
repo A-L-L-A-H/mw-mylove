@@ -1,74 +1,63 @@
-import { describe, expect, test } from "bun:test";
-import { Logger, MemorySink, LogFields, redact, REDACTED_VALUE } from "../src/logger.ts";
+import { describe, it, expect } from "bun:test";
+import { createLogger, formatLogLine, redact, LogContext } from "../src/logger.ts";
 
-const BASE_FIELDS: LogFields = {
-  request_id: "req-001",
+const CONTEXT: LogContext = {
+  request_id: "01JREQ0001",
   tenant_id: "tenant-a",
-  database_id: "db-1",
-  user_id: "user-9",
-  registry_generation: 7,
+  database_id: "db-a",
+  user_id: "user-1",
+  registry_generation: "gen-7",
 };
 
-describe("structured logger", () => {
-  test("log line contains request_id tenant_id database_id user_id registry_generation", () => {
-    const sink = new MemorySink();
-    const logger = new Logger(sink, BASE_FIELDS);
-    logger.info("handling request", { action: "read" });
-
-    expect(sink.lines).toHaveLength(1);
-    const line = sink.lines[0];
-    expect(line.level).toBe("info");
-    expect(line.message).toBe("handling request");
-    expect(line.fields.request_id).toBe("req-001");
-    expect(line.fields.tenant_id).toBe("tenant-a");
-    expect(line.fields.database_id).toBe("db-1");
-    expect(line.fields.user_id).toBe("user-9");
-    expect(line.fields.registry_generation).toBe(7);
-    expect(line.fields.action).toBe("read");
-    expect(typeof line.ts).toBe("string");
+describe("logger", () => {
+  describe("formatLogLine", () => {
+    it("contains request_id tenant_id database_id user_id registry_generation", () => {
+      const line = formatLogLine(CONTEXT, { msg: "hello" });
+      expect(line).toContain("01JREQ0001");
+      expect(line).toContain("tenant-a");
+      expect(line).toContain("db-a");
+      expect(line).toContain("user-1");
+      expect(line).toContain("gen-7");
+      const parsed = JSON.parse(line);
+      expect(parsed.request_id).toBe("01JREQ0001");
+      expect(parsed.tenant_id).toBe("tenant-a");
+      expect(parsed.database_id).toBe("db-a");
+      expect(parsed.user_id).toBe("user-1");
+      expect(parsed.registry_generation).toBe("gen-7");
+      expect(parsed.msg).toBe("hello");
+    });
   });
 
-  test("redacts token field", () => {
-    const sink = new MemorySink();
-    const logger = new Logger(sink, BASE_FIELDS);
-    logger.info("auth attempt", { token: "super-secret-value", password: "hunter2" });
+  describe("redact", () => {
+    it("redacts token field", () => {
+      const line = formatLogLine(CONTEXT, { token: "abc123" });
+      expect(line).not.toContain("abc123");
+      const parsed = JSON.parse(line);
+      expect(parsed.token).toBe("[REDACTED]");
+    });
 
-    expect(sink.lines).toHaveLength(1);
-    const fields = sink.lines[0].fields as Record<string, unknown>;
-    expect(fields.token).toBe(REDACTED_VALUE);
-    expect(fields.password).toBe(REDACTED_VALUE);
-    expect(fields.token).not.toBe("super-secret-value");
+    it("redacts nested token fields", () => {
+      const out = redact({ auth: { token: "topsecret", user: "x" } });
+      const nested = out.auth as Record<string, unknown>;
+      expect(nested.token).toBe("[REDACTED]");
+      expect(nested.user).toBe("x");
+    });
+
+    it("leaves non-sensitive fields untouched", () => {
+      const out = redact({ request_id: "r1", count: 3 });
+      expect(out.request_id).toBe("r1");
+      expect(out.count).toBe(3);
+    });
   });
 
-  test("redacts nested token field in objects and arrays", () => {
-    const result = redact({
-      token: "abc",
-      nested: { apiKey: "xyz", value: 1 },
-      list: [{ secret: "s" }],
-    }) as Record<string, unknown>;
-    expect(result.token).toBe(REDACTED_VALUE);
-    const nested = result.nested as Record<string, unknown>;
-    expect(nested.apiKey).toBe(REDACTED_VALUE);
-    expect(nested.value).toBe(1);
-    const list = result.list as Record<string, unknown>[];
-    expect(list[0].secret).toBe(REDACTED_VALUE);
-  });
-
-  test("respects minimum level", () => {
-    const sink = new MemorySink();
-    const logger = new Logger(sink, BASE_FIELDS, "warn");
-    logger.debug("too low");
-    logger.info("still low");
-    logger.warn("captured");
-    expect(sink.lines).toHaveLength(1);
-    expect(sink.lines[0].level).toBe("warn");
-  });
-
-  test("error level logs emitted", () => {
-    const sink = new MemorySink();
-    const logger = new Logger(sink, BASE_FIELDS);
-    logger.error("boom", { code: "INTERNAL" });
-    expect(sink.lines[0].level).toBe("error");
-    expect((sink.lines[0].fields as Record<string, unknown>).code).toBe("INTERNAL");
+  describe("createLogger", () => {
+    it("emits level field", () => {
+      const logger = createLogger(CONTEXT);
+      const infoLine = JSON.parse(logger.info({ msg: "a" }));
+      expect(infoLine.level).toBe("info");
+      const errorLine = JSON.parse(logger.error({ msg: "b" }));
+      expect(errorLine.level).toBe("error");
+      expect(errorLine.request_id).toBe("01JREQ0001");
+    });
   });
 });

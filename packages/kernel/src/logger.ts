@@ -1,98 +1,57 @@
-export const REDACTED_VALUE = "[REDACTED]";
-
-const REDACT_KEYS = ["token", "password", "secret", "authorization", "api_key", "apikey"];
-
-export type LogLevel = "debug" | "info" | "warn" | "error";
-
-const LEVEL_ORDER: Record<LogLevel, number> = {
-  debug: 10,
-  info: 20,
-  warn: 30,
-  error: 40,
-};
-
-export interface LogFields {
+export interface LogContext {
   readonly request_id: string;
   readonly tenant_id: string;
   readonly database_id: string;
   readonly user_id: string;
-  readonly registry_generation: number;
-  readonly [key: string]: unknown;
+  readonly registry_generation: string;
 }
 
-export interface LogLine {
-  readonly ts: string;
-  readonly level: LogLevel;
-  readonly message: string;
-  readonly fields: LogFields;
-}
+export type LogFields = Record<string, unknown>;
 
-export interface LogSink {
-  write(line: LogLine): void;
-}
+const REDACTED = "[REDACTED]";
+const REDACT_KEYS = new Set(["token", "password", "secret", "authorization"]);
 
-export class MemorySink implements LogSink {
-  readonly lines: LogLine[] = [];
-
-  write(line: LogLine): void {
-    this.lines.push(line);
-  }
-}
-
-export function redact(value: unknown): unknown {
-  if (value === null || value === undefined) return value;
-  if (Array.isArray(value)) {
-    return value.map(redact);
-  }
-  if (value instanceof Date) {
-    return value.toISOString();
-  }
-  if (typeof value === "object") {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-      out[k] = REDACT_KEYS.some((r) => k.toLowerCase().includes(r)) ? REDACTED_VALUE : redact(v);
+export function redact(fields: LogFields): LogFields {
+  const out: LogFields = {};
+  for (const [key, value] of Object.entries(fields)) {
+    if (REDACT_KEYS.has(key.toLowerCase())) {
+      out[key] = REDACTED;
+    } else if (value !== null && typeof value === "object" && !Array.isArray(value)) {
+      out[key] = redact(value as LogFields);
+    } else {
+      out[key] = value;
     }
-    return out;
   }
-  return value;
+  return out;
 }
 
-export class Logger {
-  private readonly minLevel: number;
+export function formatLogLine(context: LogContext, fields: LogFields): string {
+  const merged: LogFields = {
+    request_id: context.request_id,
+    tenant_id: context.tenant_id,
+    database_id: context.database_id,
+    user_id: context.user_id,
+    registry_generation: context.registry_generation,
+    ...fields,
+  };
+  return JSON.stringify(redact(merged));
+}
 
-  constructor(
-    private readonly sink: LogSink,
-    private readonly baseFields: LogFields,
-    minLevel: LogLevel = "debug",
-  ) {
-    this.minLevel = LEVEL_ORDER[minLevel];
-  }
+export interface Logger {
+  log(fields: LogFields): string;
+  info(fields: LogFields): string;
+  warn(fields: LogFields): string;
+  error(fields: LogFields): string;
+}
 
-  private emit(level: LogLevel, message: string, extra: Record<string, unknown>): void {
-    if (LEVEL_ORDER[level] < this.minLevel) return;
-    const merged = { ...this.baseFields, ...extra } as Record<string, unknown>;
-    const fields = redact(merged) as LogFields;
-    this.sink.write({
-      ts: new Date().toISOString(),
-      level,
-      message,
-      fields,
-    });
-  }
+export function createLogger(context: LogContext): Logger {
+  const write = (level: string, fields: LogFields): string =>
+    formatLogLine(context, { ...fields, level });
 
-  debug(message: string, extra: Record<string, unknown> = {}): void {
-    this.emit("debug", message, extra);
-  }
-
-  info(message: string, extra: Record<string, unknown> = {}): void {
-    this.emit("info", message, extra);
-  }
-
-  warn(message: string, extra: Record<string, unknown> = {}): void {
-    this.emit("warn", message, extra);
-  }
-
-  error(message: string, extra: Record<string, unknown> = {}): void {
-    this.emit("error", message, extra);
-  }
+  return {
+    log: (fields) => write("log", fields),
+    info: (fields) => write("info", fields),
+    warn: (fields) => write("warn", fields),
+    error: (fields) => write("error", fields),
+  };
 }
