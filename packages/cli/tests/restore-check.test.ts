@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from "bun:test";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { dbBackup, dbRestoreCheck, runRestoreCheck } from "../src/restore-check.ts";
@@ -13,6 +13,7 @@ describe("restore-check", () => {
     workDir = await mkdtemp(join(tmpdir(), "restore-check-"));
     sourcePath = join(workDir, "db.sql");
     archivePath = join(workDir, "out", "backup.json");
+    await mkdir(join(workDir, "out"), { recursive: true });
     await writeFile(sourcePath, "CREATE TABLE t (id integer);\n", "utf8");
   });
 
