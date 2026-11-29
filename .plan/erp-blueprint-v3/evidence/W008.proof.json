@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W0/W008",
+  "code": "W008",
+  "parent_proof_hashes": [
+    "61b99e102e3533796309a9b63d573a7250d13697493b961deea424d3a10c23b2"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/sdk/tests/external-id-policy.test.ts",
+      "exit_code": 0,
+      "duration_ms": 356,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W0.4 parser accepts module.record_key",
+      "satisfied": true
+    },
+    {
+      "criterion": "W0.4 parser rejects key without module prefix",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "antigravity-coordinator",
+  "verified_at": "2026-11-29T04:07:17.109Z",
+  "envelope_sha256": "13de8f7f80e685fb5dec8a26d7f2944f134b64236d4c3a86ea57fbc769d1e3f2"
+}
