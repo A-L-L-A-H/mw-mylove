@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W0/W014",
+  "code": "W014",
+  "parent_proof_hashes": [
+    "eaff817027d3db16b3098ddef3729266eff6444c48a2d331fef1f603830bf376"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test tests/docs/odoo-docs-snapshot.test.ts",
+      "exit_code": 0,
+      "duration_ms": 324,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W0.7 doc records ISO date and doc URLs",
+      "satisfied": true
+    },
+    {
+      "criterion": "W0.7 test asserts date regex match",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "antigravity-coordinator",
+  "verified_at": "2026-11-29T04:07:31.437Z",
+  "envelope_sha256": "71bba90a1c651e9a07e0d529634c6e7a81cc408c5b4a0eeb6527b12f23eefc18"
+}
