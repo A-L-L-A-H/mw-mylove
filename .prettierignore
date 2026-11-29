@@ -6,3 +6,6 @@ Dockerfile
 Dockerfile.web
 Dockerfile.api
 Dockerfile.dockerignore
+
+# Plan-taskos generated shards are versioned raw
+.plan/
