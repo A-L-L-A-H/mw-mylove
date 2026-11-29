@@ -36,10 +36,7 @@ export interface MigrationResult {
 export interface MigrationExecutor {
   execute(context: MigrationContext): Promise<MigrationResult>;
   verifyChecksum(context: MigrationContext, expectedChecksum: string): boolean;
-  addNullableColumn(
-    tableName: string,
-    column: ColumnDefinition,
-  ): Promise<void>;
+  addNullableColumn(tableName: string, column: ColumnDefinition): Promise<void>;
   backfillColumn(
     tableName: string,
     columnName: string,
@@ -85,7 +82,9 @@ export function createMigrationExecutor(): MigrationExecutor {
               );
               localExecuted.push(`backfill:${table.tableName}.${column.name}`);
               await this.setNotNull(table.tableName, column.name);
-              localExecuted.push(`set_not_null:${table.tableName}.${column.name}`);
+              localExecuted.push(
+                `set_not_null:${table.tableName}.${column.name}`,
+              );
             } else if (column.defaultValue !== undefined) {
               await this.backfillColumn(
                 table.tableName,
@@ -99,7 +98,9 @@ export function createMigrationExecutor(): MigrationExecutor {
           for (const alter of table.alterColumns) {
             if (!alter.nullable) {
               await this.setNotNull(table.tableName, alter.name);
-              localExecuted.push(`alter_not_null:${table.tableName}.${alter.name}`);
+              localExecuted.push(
+                `alter_not_null:${table.tableName}.${alter.name}`,
+              );
             }
           }
         }
@@ -129,11 +130,7 @@ export function createMigrationExecutor(): MigrationExecutor {
       return record(`add_column:${tableName}.${column.name}`);
     },
 
-    backfillColumn(
-      tableName,
-      columnName,
-      _compute,
-    ): Promise<void> {
+    backfillColumn(tableName, columnName, _compute): Promise<void> {
       return record(`backfill:${tableName}.${columnName}`);
     },
 

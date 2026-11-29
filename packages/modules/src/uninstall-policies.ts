@@ -38,7 +38,8 @@ export function createUninstallPolicyEngine(): UninstallPolicyEngine {
       ) {
         return {
           allowed: false,
-          reason: "explicit_destructive requires an approval token for this module",
+          reason:
+            "explicit_destructive requires an approval token for this module",
         };
       }
       return {

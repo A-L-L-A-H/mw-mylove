@@ -20,7 +20,12 @@ describe("MigrationExecutor", () => {
           {
             tableName: "customers",
             addColumns: [
-              { name: "email", type: "varchar(255)", nullable: true, defaultValue: "" },
+              {
+                name: "email",
+                type: "varchar(255)",
+                nullable: true,
+                defaultValue: "",
+              },
             ],
             alterColumns: [],
             dropColumns: [],
@@ -47,7 +52,12 @@ describe("MigrationExecutor", () => {
           {
             tableName: "products",
             addColumns: [
-              { name: "status", type: "varchar(50)", nullable: true, defaultValue: "active" },
+              {
+                name: "status",
+                type: "varchar(50)",
+                nullable: true,
+                defaultValue: "active",
+              },
             ],
             alterColumns: [],
             dropColumns: [],
@@ -72,9 +82,7 @@ describe("MigrationExecutor", () => {
         tables: [
           {
             tableName: "employees",
-            addColumns: [
-              { name: "notes", type: "text", nullable: true },
-            ],
+            addColumns: [{ name: "notes", type: "text", nullable: true }],
             alterColumns: [],
             dropColumns: [],
           },
@@ -84,7 +92,9 @@ describe("MigrationExecutor", () => {
       const result = await executor.execute(context);
 
       expect(result.success).toBe(true);
-      expect(result.executedSteps).not.toContain("set_not_null:employees.notes");
+      expect(result.executedSteps).not.toContain(
+        "set_not_null:employees.notes",
+      );
     });
   });
 
@@ -100,7 +110,12 @@ describe("MigrationExecutor", () => {
           {
             tableName: "customers",
             addColumns: [
-              { name: "email", type: "varchar(255)", nullable: false, defaultValue: "unknown@example.com" },
+              {
+                name: "email",
+                type: "varchar(255)",
+                nullable: false,
+                defaultValue: "unknown@example.com",
+              },
             ],
             alterColumns: [],
             dropColumns: [],
@@ -112,8 +127,12 @@ describe("MigrationExecutor", () => {
 
       expect(result.success).toBe(true);
       const addIdx = result.executedSteps.indexOf("add_column:customers.email");
-      const backfillIdx = result.executedSteps.indexOf("backfill:customers.email");
-      const notNullIdx = result.executedSteps.indexOf("set_not_null:customers.email");
+      const backfillIdx = result.executedSteps.indexOf(
+        "backfill:customers.email",
+      );
+      const notNullIdx = result.executedSteps.indexOf(
+        "set_not_null:customers.email",
+      );
 
       expect(addIdx).toBeLessThan(backfillIdx);
       expect(backfillIdx).toBeLessThan(notNullIdx);
@@ -155,8 +174,18 @@ describe("MigrationExecutor", () => {
           {
             tableName: "transactions",
             addColumns: [
-              { name: "amount", type: "decimal(10,2)", nullable: false, defaultValue: "0.00" },
-              { name: "currency", type: "char(3)", nullable: false, defaultValue: "USD" },
+              {
+                name: "amount",
+                type: "decimal(10,2)",
+                nullable: false,
+                defaultValue: "0.00",
+              },
+              {
+                name: "currency",
+                type: "char(3)",
+                nullable: false,
+                defaultValue: "USD",
+              },
             ],
             alterColumns: [],
             dropColumns: [],
@@ -168,11 +197,17 @@ describe("MigrationExecutor", () => {
 
       expect(result.success).toBe(true);
       expect(result.executedSteps).toContain("add_column:transactions.amount");
-      expect(result.executedSteps).toContain("add_column:transactions.currency");
+      expect(result.executedSteps).toContain(
+        "add_column:transactions.currency",
+      );
       expect(result.executedSteps).toContain("backfill:transactions.amount");
       expect(result.executedSteps).toContain("backfill:transactions.currency");
-      expect(result.executedSteps).toContain("set_not_null:transactions.amount");
-      expect(result.executedSteps).toContain("set_not_null:transactions.currency");
+      expect(result.executedSteps).toContain(
+        "set_not_null:transactions.amount",
+      );
+      expect(result.executedSteps).toContain(
+        "set_not_null:transactions.currency",
+      );
     });
   });
 
@@ -224,7 +259,10 @@ describe("MigrationExecutor", () => {
         ],
       };
 
-      const result = await executor.execute({ ...context, expectedChecksum: "sha256:wrong" });
+      const result = await executor.execute({
+        ...context,
+        expectedChecksum: "sha256:wrong",
+      });
 
       expect(result.success).toBe(false);
       expect(result.checksumVerified).toBe(false);
@@ -250,7 +288,10 @@ describe("MigrationExecutor", () => {
         ],
       };
 
-      const result = await executor.execute({ ...context, expectedChecksum: "sha256:wrong" });
+      const result = await executor.execute({
+        ...context,
+        expectedChecksum: "sha256:wrong",
+      });
 
       expect(result.executedSteps.length).toBe(0);
     });
@@ -269,11 +310,14 @@ describe("MigrationExecutor", () => {
             tableName: "orders",
             addColumns: [
               { name: "customer_id", type: "int", nullable: true },
-              { name: "total", type: "decimal(10,2)", nullable: false, defaultValue: "0.00" },
+              {
+                name: "total",
+                type: "decimal(10,2)",
+                nullable: false,
+                defaultValue: "0.00",
+              },
             ],
-            alterColumns: [
-              { name: "status", nullable: false },
-            ],
+            alterColumns: [{ name: "status", nullable: false }],
             dropColumns: [],
           },
         ],
@@ -284,11 +328,21 @@ describe("MigrationExecutor", () => {
       expect(result.success).toBe(true);
       expect(result.checksumVerified).toBe(true);
 
-      const addCustomerIdx = result.executedSteps.indexOf("add_column:orders.customer_id");
-      const addTotalIdx = result.executedSteps.indexOf("add_column:orders.total");
-      const backfillTotalIdx = result.executedSteps.indexOf("backfill:orders.total");
-      const notNullTotalIdx = result.executedSteps.indexOf("set_not_null:orders.total");
-      const alterStatusIdx = result.executedSteps.indexOf("alter_not_null:orders.status");
+      const addCustomerIdx = result.executedSteps.indexOf(
+        "add_column:orders.customer_id",
+      );
+      const addTotalIdx = result.executedSteps.indexOf(
+        "add_column:orders.total",
+      );
+      const backfillTotalIdx = result.executedSteps.indexOf(
+        "backfill:orders.total",
+      );
+      const notNullTotalIdx = result.executedSteps.indexOf(
+        "set_not_null:orders.total",
+      );
+      const alterStatusIdx = result.executedSteps.indexOf(
+        "alter_not_null:orders.status",
+      );
 
       expect(addCustomerIdx).toBeGreaterThanOrEqual(0);
       expect(addTotalIdx).toBeGreaterThanOrEqual(0);
@@ -308,16 +362,19 @@ describe("MigrationExecutor", () => {
           {
             tableName: "users",
             addColumns: [
-              { name: "email", type: "varchar(255)", nullable: false, defaultValue: "" },
+              {
+                name: "email",
+                type: "varchar(255)",
+                nullable: false,
+                defaultValue: "",
+              },
             ],
             alterColumns: [],
             dropColumns: [],
           },
           {
             tableName: "roles",
-            addColumns: [
-              { name: "description", type: "text", nullable: true },
-            ],
+            addColumns: [{ name: "description", type: "text", nullable: true }],
             alterColumns: [],
             dropColumns: [],
           },

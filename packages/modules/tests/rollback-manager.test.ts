@@ -5,13 +5,10 @@ describe("RollbackManager", () => {
   let manager: ReturnType<typeof createRollbackManager>;
 
   beforeEach(() => {
-    manager = createRollbackManager(
-      { activeGenerationId: "gen-2" },
-      [
-        { id: "gen-1", version: "1.0.0" },
-        { id: "gen-2", version: "1.1.0" },
-      ],
-    );
+    manager = createRollbackManager({ activeGenerationId: "gen-2" }, [
+      { id: "gen-1", version: "1.0.0" },
+      { id: "gen-2", version: "1.1.0" },
+    ]);
   });
 
   test("rollback restores prior registry pointer", () => {
@@ -45,10 +42,9 @@ describe("RollbackManager", () => {
   });
 
   test("rollback fails with no prior generation", () => {
-    const solo = createRollbackManager(
-      { activeGenerationId: "gen-1" },
-      [{ id: "gen-1", version: "1.0.0" }],
-    );
+    const solo = createRollbackManager({ activeGenerationId: "gen-1" }, [
+      { id: "gen-1", version: "1.0.0" },
+    ]);
 
     const result = solo.rollback();
 
@@ -68,7 +64,10 @@ describe("RollbackManager", () => {
 
   test("rollback after switch returns to previous generation", () => {
     manager.registerGeneration({ id: "gen-3", version: "1.2.0" });
-    manager.switchGeneration({ targetGenerationId: "gen-3", validate: () => true });
+    manager.switchGeneration({
+      targetGenerationId: "gen-3",
+      validate: () => true,
+    });
 
     const result = manager.rollback();
 

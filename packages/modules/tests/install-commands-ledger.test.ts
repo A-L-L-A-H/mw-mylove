@@ -97,7 +97,9 @@ describe("InstallCommandLedger", () => {
       });
 
       const salesEntries = ledger.entries.filter((e) => e.moduleId === "sales");
-      const inventoryEntries = ledger.entries.filter((e) => e.moduleId === "inventory");
+      const inventoryEntries = ledger.entries.filter(
+        (e) => e.moduleId === "inventory",
+      );
 
       expect(salesEntries).toHaveLength(1);
       expect(inventoryEntries).toHaveLength(1);
@@ -303,7 +305,9 @@ describe("InstallCommandLedger", () => {
       expect(resume?.checkpoint).toBe("schema");
       expect(resume?.status).toBe("pending");
       expect(resume?.metadata.resumed).toBe(true);
-      expect(resume?.metadata.originalOperationId).toMatch(/^install:sales:\d+:\d+$/);
+      expect(resume?.metadata.originalOperationId).toMatch(
+        /^install:sales:\d+:\d+$/,
+      );
     });
 
     test("returns null when no failed operation exists", () => {

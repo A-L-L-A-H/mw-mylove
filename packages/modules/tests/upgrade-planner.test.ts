@@ -1,5 +1,8 @@
 import { describe, expect, test, beforeEach } from "bun:test";
-import { createMigrationRegistry, createUpgradePlanner } from "../src/upgrade-planner.ts";
+import {
+  createMigrationRegistry,
+  createUpgradePlanner,
+} from "../src/upgrade-planner.ts";
 import type { ParsedManifest } from "../src/manifest-parser.ts";
 
 interface TestManifest extends ParsedManifest {
@@ -282,7 +285,9 @@ describe("UpgradePlanner", () => {
       const validation = planner.validatePlan(plan);
 
       expect(validation.valid).toBe(false);
-      expect(validation.errors.some((e) => e.includes("Duplicate checksum"))).toBe(true);
+      expect(
+        validation.errors.some((e) => e.includes("Duplicate checksum")),
+      ).toBe(true);
     });
 
     test("validates invalid plan has blocking reason", () => {

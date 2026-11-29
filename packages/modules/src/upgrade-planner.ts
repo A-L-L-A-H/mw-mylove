@@ -36,7 +36,8 @@ export function createMigrationRegistry(): MigrationRegistry {
     },
 
     register(moduleId, step) {
-      const versionMap = migrations.get(moduleId) ?? new Map<string, MigrationStep>();
+      const versionMap =
+        migrations.get(moduleId) ?? new Map<string, MigrationStep>();
       migrations.set(moduleId, versionMap);
       const key = `${step.fromVersion}->${step.toVersion}`;
       versionMap.set(key, step);
@@ -83,13 +84,14 @@ export function createMigrationRegistry(): MigrationRegistry {
 
 export function createUpgradePlanner(registry: MigrationRegistry) {
   return {
-    planUpgrade(
-      manifest: ModuleManifest,
-      targetVersion: string,
-    ): UpgradePlan {
+    planUpgrade(manifest: ModuleManifest, targetVersion: string): UpgradePlan {
       const fromVersion = manifest.version;
       const steps = registry.getPath(manifest.id, fromVersion, targetVersion);
-      const completeSteps = registry.getCompletePath(manifest.id, fromVersion, targetVersion);
+      const completeSteps = registry.getCompletePath(
+        manifest.id,
+        fromVersion,
+        targetVersion,
+      );
       const lastStep = completeSteps.at(-1);
       const hasCompletePath =
         completeSteps.length > 0 && lastStep?.toVersion === targetVersion;

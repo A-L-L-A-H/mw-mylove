@@ -37,7 +37,9 @@ export function createUninstallAnalyzer(): {
 } {
   return {
     analyze(request): UninstallImpactReport {
-      const dependentClosure = collectDependentClosure(request.dependentModuleIds);
+      const dependentClosure = collectDependentClosure(
+        request.dependentModuleIds,
+      );
       const tables = request.tables.map((table): TableImpact => {
         const isShared = request.sharedTables.some(
           (shared) => shared.name === table.name,
@@ -59,7 +61,9 @@ export function createUninstallAnalyzer(): {
   };
 }
 
-function collectDependentClosure(dependentModuleIds: readonly string[]): string[] {
+function collectDependentClosure(
+  dependentModuleIds: readonly string[],
+): string[] {
   const seen = new Set<string>();
   for (const id of dependentModuleIds) seen.add(id);
   return [...seen].sort();
