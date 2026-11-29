@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W0/W003",
+  "code": "W003",
+  "parent_proof_hashes": [
+    "d4690c182bf4bc801f4f630cc04576f52260bc62cac0c593bb81c1954eb4212f"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test tests/docs/package-boundaries.test.ts",
+      "exit_code": 0,
+      "duration_ms": 276,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "docs/architecture/package-boundaries.md",
+    "tests/docs/package-boundaries.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W0.2 doc lists kernel to addon dependency direction",
+      "satisfied": true
+    },
+    {
+      "criterion": "W0.2 test asserts forbidden direction string present",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T00:45:55.020Z",
+  "envelope_sha256": "1decaa45bba25df6ef4cd85acb7222fa1a102db17eacc87f797eb6d4bd5b9bb3"
+}
