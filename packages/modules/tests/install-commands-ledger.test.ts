@@ -1,6 +1,5 @@
 import { describe, expect, test, beforeEach } from "bun:test";
 import { createInstallCommandLedger } from "../src/install-commands-ledger.ts";
-import { INSTALL_PHASES } from "../src/install-pipeline.ts";
 
 describe("InstallCommandLedger", () => {
   let ledger: ReturnType<typeof createInstallCommandLedger>;

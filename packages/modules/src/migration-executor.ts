@@ -50,6 +50,10 @@ export interface MigrationExecutor {
 
 export function createMigrationExecutor(): MigrationExecutor {
   const executedSteps: string[] = [];
+  const record = (step: string): Promise<void> =>
+    Promise.resolve().then(() => {
+      executedSteps.push(step);
+    });
 
   return {
     async execute(context): Promise<MigrationResult> {
@@ -57,7 +61,8 @@ export function createMigrationExecutor(): MigrationExecutor {
       const localExecuted: string[] = [];
 
       try {
-        if (!this.verifyChecksum(context, context.expectedChecksum ?? context.checksum)) {
+        const expected = context.expectedChecksum ?? context.checksum;
+        if (!this.verifyChecksum(context, expected)) {
           errors.push("Checksum verification failed");
           return {
             success: false,
@@ -76,7 +81,7 @@ export function createMigrationExecutor(): MigrationExecutor {
               await this.backfillColumn(
                 table.tableName,
                 column.name,
-                (row) => column.defaultValue ?? null,
+                (_row) => column.defaultValue ?? null,
               );
               localExecuted.push(`backfill:${table.tableName}.${column.name}`);
               await this.setNotNull(table.tableName, column.name);
@@ -85,7 +90,7 @@ export function createMigrationExecutor(): MigrationExecutor {
               await this.backfillColumn(
                 table.tableName,
                 column.name,
-                (row) => column.defaultValue,
+                (_row) => column.defaultValue,
               );
               localExecuted.push(`backfill:${table.tableName}.${column.name}`);
             }
@@ -120,20 +125,20 @@ export function createMigrationExecutor(): MigrationExecutor {
       return context.checksum === expectedChecksum;
     },
 
-    async addNullableColumn(tableName, column): Promise<void> {
-      executedSteps.push(`add_column:${tableName}.${column.name}`);
+    addNullableColumn(tableName, column): Promise<void> {
+      return record(`add_column:${tableName}.${column.name}`);
     },
 
-    async backfillColumn(
+    backfillColumn(
       tableName,
       columnName,
-      compute,
+      _compute,
     ): Promise<void> {
-      executedSteps.push(`backfill:${tableName}.${columnName}`);
+      return record(`backfill:${tableName}.${columnName}`);
     },
 
-    async setNotNull(tableName, columnName): Promise<void> {
-      executedSteps.push(`set_not_null:${tableName}.${columnName}`);
+    setNotNull(tableName, columnName): Promise<void> {
+      return record(`set_not_null:${tableName}.${columnName}`);
     },
   };
 }

@@ -32,6 +32,14 @@ describe("OperationLockManager", () => {
     let clock = 1000;
     const timed = createOperationLockManager(() => clock);
     timed.acquire({ databaseId: "db-1", operation: "install", owner: "a" });
+    const blocked = timed.acquire({
+      databaseId: "db-1",
+      operation: "install",
+      owner: "b",
+      timeoutMs: 30_000,
+    });
+    expect(blocked.errorCode).toBe(MODULE_OP_BUSY);
+
     clock += 31_000;
 
     const result = timed.acquire({
@@ -42,7 +50,6 @@ describe("OperationLockManager", () => {
     });
 
     expect(result.acquired).toBe(true);
-    void MODULE_OP_BUSY;
   });
 
   test("acquire while held returns MODULE_OP_BUSY error code", () => {

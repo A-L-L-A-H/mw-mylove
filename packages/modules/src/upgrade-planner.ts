@@ -36,11 +36,10 @@ export function createMigrationRegistry(): MigrationRegistry {
     },
 
     register(moduleId, step) {
-      if (!migrations.has(moduleId)) {
-        migrations.set(moduleId, new Map());
-      }
+      const versionMap = migrations.get(moduleId) ?? new Map<string, MigrationStep>();
+      migrations.set(moduleId, versionMap);
       const key = `${step.fromVersion}->${step.toVersion}`;
-      migrations.get(moduleId)!.set(key, step);
+      versionMap.set(key, step);
     },
 
     getPath(moduleId, from, to) {
@@ -56,7 +55,7 @@ export function createMigrationRegistry(): MigrationRegistry {
         visited.add(current);
 
         let found = false;
-        for (const [key, step] of moduleMigrations) {
+        for (const step of moduleMigrations.values()) {
           if (step.fromVersion === current) {
             path.push(step);
             current = step.toVersion;
@@ -72,9 +71,8 @@ export function createMigrationRegistry(): MigrationRegistry {
 
     getCompletePath(moduleId, from, to) {
       const path = this.getPath(moduleId, from, to);
-      if (path.length === 0) return [];
-      const last = path[path.length - 1];
-      return last.toVersion === to ? path : [];
+      const last = path.at(-1);
+      return last?.toVersion === to ? path : [];
     },
 
     hasPath(moduleId, from, to) {
@@ -92,7 +90,9 @@ export function createUpgradePlanner(registry: MigrationRegistry) {
       const fromVersion = manifest.version;
       const steps = registry.getPath(manifest.id, fromVersion, targetVersion);
       const completeSteps = registry.getCompletePath(manifest.id, fromVersion, targetVersion);
-      const hasCompletePath = completeSteps.length > 0 && completeSteps[completeSteps.length - 1].toVersion === targetVersion;
+      const lastStep = completeSteps.at(-1);
+      const hasCompletePath =
+        completeSteps.length > 0 && lastStep?.toVersion === targetVersion;
       const valid = hasCompletePath || fromVersion === targetVersion;
       const blockingReason = valid
         ? null
@@ -111,7 +111,6 @@ export function createUpgradePlanner(registry: MigrationRegistry) {
     validatePlan(plan: UpgradePlan): { valid: boolean; errors: string[] } {
       const errors: string[] = [];
 
-      // Check for broken chain (gap in versions)
       if (plan.steps.length > 0) {
         let currentVersion = plan.fromVersion;
         for (const step of plan.steps) {
@@ -124,7 +123,6 @@ export function createUpgradePlanner(registry: MigrationRegistry) {
           currentVersion = step.toVersion;
         }
 
-        // Check if chain reaches target
         if (errors.length === 0 && currentVersion !== plan.toVersion) {
           errors.push(
             `Migration chain incomplete: ends at ${currentVersion}, expected ${plan.toVersion}`,
