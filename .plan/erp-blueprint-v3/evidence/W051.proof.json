@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W051",
+  "code": "W051",
+  "parent_proof_hashes": [
+    "140f6694deaeea71429b2a4a40ba15ea3151d31788383fcb4060c53cb0436af0"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/orm/tests/prefetch.test.ts",
+      "exit_code": 0,
+      "duration_ms": 279,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/orm/src/prefetch.ts",
+    "packages/orm/tests/prefetch.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W2.10 scalar field read across 100 rows uses one query",
+      "satisfied": true
+    },
+    {
+      "criterion": "W2.10 related recordset subscribes to second-level prefetch",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:23:22.648Z",
+  "envelope_sha256": "79fae54f8430aa0b3f0a5b365b7904ae10fe966ac7ad71d41a6eae694882bed8"
+}
