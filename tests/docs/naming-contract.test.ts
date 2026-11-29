@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import path from "node:path";
 
 describe("naming contract", () => {
-  const docPath = join(
+  const docPath = path.join(
     import.meta.dirname,
     "..",
     "..",
@@ -11,7 +11,7 @@ describe("naming contract", () => {
     "architecture",
     "naming-contract.md",
   );
-  const content = readFileSync(docPath, "utf-8");
+  const content = readFileSync(docPath, "utf8");
 
   test("doc states dot notation and snake_case", () => {
     expect(content).toContain("dot notation");
