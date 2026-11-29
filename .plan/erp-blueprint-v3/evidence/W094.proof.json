@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W094",
+  "code": "W094",
+  "parent_proof_hashes": [
+    "b5bc6f2f7606898b932a59ea5e0db58da6159f7d12e471701f4135da9b59b42c"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/cli/tests/module-cli.test.ts",
+      "exit_code": 0,
+      "duration_ms": 253,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W4.10 CLI exposes list plan install upgrade uninstall resume verify",
+      "satisfied": true
+    },
+    {
+      "criterion": "W4.10 plan dry-run exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T11:29:37.983Z",
+  "envelope_sha256": "041f09963c98f0aa63b15b75ee881c018d043f618adc2ddb0b0545b27d14b24a"
+}
