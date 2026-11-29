@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W021",
+  "code": "W021",
+  "parent_proof_hashes": [
+    "92b2c9207489d4e2126fc38f29eed509877653c3f4c769ed93b00dd86a94286b"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/kernel/tests/tenant-resolver.test.ts",
+      "exit_code": 0,
+      "duration_ms": 303,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W1.3 resolver maps tenant key to database name",
+      "satisfied": true
+    },
+    {
+      "criterion": "W1.3 unknown tenant throws TENANT_NOT_FOUND",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "antigravity-coordinator",
+  "verified_at": "2026-11-29T04:07:48.544Z",
+  "envelope_sha256": "6c10d775d968983ef3d8dfd097f50179dbb17a7c5ed51328de7d356a7e6395e7"
+}
