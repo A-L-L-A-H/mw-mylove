@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W050",
+  "code": "W050",
+  "parent_proof_hashes": [
+    "aca3d738f2d24def826eaa26746ab25870e07397ad2a4c1e6ac6ab223248a08c"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/orm/tests/field-cache.test.ts",
+      "exit_code": 0,
+      "duration_ms": 431,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/orm/src/field-cache.ts",
+    "packages/orm/tests/field-cache.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W2.10 cache key includes database registry generation model record field company lang scope",
+      "satisfied": true
+    },
+    {
+      "criterion": "W2.10 policy change invalidates authorization cache",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:22:02.687Z",
+  "envelope_sha256": "140f6694deaeea71429b2a4a40ba15ea3151d31788383fcb4060c53cb0436af0"
+}
