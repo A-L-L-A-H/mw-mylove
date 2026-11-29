@@ -1,0 +1,1568 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "erp-blueprint-v3",
+  "wave_id": "W2",
+  "title": "Wave 2: Descriptor compiler and ORM",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W031",
+      "code": "W031",
+      "kind": "task",
+      "title": "W2.1 Implement model DSL",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/model-dsl.ts",
+          "packages/orm/tests/model-dsl.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W030"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/model-dsl.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.1 model accepts bare Char shorthand",
+          "W2.1 model rejects numeric model name"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W031"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W032",
+      "code": "W032",
+      "kind": "task",
+      "title": "W2.1 Implement DSL validator",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/dsl-validator.ts",
+          "packages/orm/tests/dsl-validator.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W031"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/dsl-validator.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.1 validator rejects reserved field id",
+          "W2.1 validator accepts active as reserved convention"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W032"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W033",
+      "code": "W033",
+      "kind": "task",
+      "title": "W2.2 Implement SQL type mapping",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/sql-type-map.ts",
+          "packages/orm/tests/sql-type-map.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W032"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/sql-type-map.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.2 Monetary maps to numeric precision scale",
+          "W2.2 Datetime maps to timestamptz"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W033"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W034",
+      "code": "W034",
+      "kind": "task",
+      "title": "W2.2 Implement identifier normalizer",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/identifier-normalizer.ts",
+          "packages/orm/tests/identifier-normalizer.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W033"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/identifier-normalizer.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.2 academy.course maps to academy_course",
+          "W2.2 overlong identifier fails with IDENTIFIER_TOO_LONG"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W034"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W035",
+      "code": "W035",
+      "kind": "task",
+      "title": "W2.3 Implement model field registry builder",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/registry/src/model-field-registry.ts",
+          "packages/registry/tests/model-field-registry.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W034"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/registry/tests/model-field-registry.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.3 builder registers fields from descriptor",
+          "W2.3 duplicate field name fails build"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W035"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W036",
+      "code": "W036",
+      "kind": "task",
+      "title": "W2.3 Implement registry index",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/registry/src/registry-index.ts",
+          "packages/registry/tests/registry-index.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W035"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/registry/tests/registry-index.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.3 index lookup by model name returns descriptor",
+          "W2.3 missing model returns undefined"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W036"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W037",
+      "code": "W037",
+      "kind": "task",
+      "title": "W2.4 Implement single record CRUD",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/crud-single.ts",
+          "packages/orm/tests/crud-single.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W036"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/crud-single.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.4 create returns record with id",
+          "W2.4 unlink removes row and returns count 1"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W037"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W038",
+      "code": "W038",
+      "kind": "task",
+      "title": "W2.4 Implement batch CRUD",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/crud-batch.ts",
+          "packages/orm/tests/crud-batch.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W037"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/crud-batch.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.4 batch create of 100 rows uses one transaction",
+          "W2.4 batch write of 100 rows uses bounded query count"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W038"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W039",
+      "code": "W039",
+      "kind": "task",
+      "title": "W2.5 Implement relation fields",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/relation-fields.ts",
+          "packages/orm/tests/relation-fields.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W038"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/relation-fields.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.5 Many2one resolves target recordset",
+          "W2.5 One2many uses declared inverse field"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W039"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W040",
+      "code": "W040",
+      "kind": "task",
+      "title": "W2.5 Implement relational commands",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/relation-commands.ts",
+          "packages/orm/tests/relation-commands.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W039"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/relation-commands.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.5 LINK and UNLINK change relation only",
+          "W2.5 DELETE removes target row subject to onDelete"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W040"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W041",
+      "code": "W041",
+      "kind": "task",
+      "title": "W2.6 Implement domain AST",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/domain-ast.ts",
+          "packages/orm/tests/domain-ast.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W040"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/domain-ast.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.6 AST supports AND OR NOT",
+          "W2.6 operator not in catalogue fails DOMAIN_OPERATOR_INVALID"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W041"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W042",
+      "code": "W042",
+      "kind": "task",
+      "title": "W2.6 Implement parameterized SQL compiler",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/domain-sql-compiler.ts",
+          "packages/orm/tests/domain-sql-compiler.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W041"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/domain-sql-compiler.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.6 compiler emits placeholders for all values",
+          "W2.6 compiler rejects caller supplied sort column"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W042"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W043",
+      "code": "W043",
+      "kind": "task",
+      "title": "W2.7 Implement recordset",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/recordset.ts",
+          "packages/orm/tests/recordset.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W042"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/recordset.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.7 recordset preserves environment and ordering",
+          "W2.7 singleton scalar access on two rows throws"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W043"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W044",
+      "code": "W044",
+      "kind": "task",
+      "title": "W2.7 Implement environment API",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/env-api.ts",
+          "packages/orm/tests/env-api.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W043"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/env-api.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.7 withUser returns new environment",
+          "W2.7 sudo equivalent requires capability and audit reason"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W044"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W045",
+      "code": "W045",
+      "kind": "task",
+      "title": "W2.8 Implement defaults",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/defaults.ts",
+          "packages/orm/tests/defaults.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W044"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/defaults.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.7 literal default applied on create",
+          "W2.8 context-derived default reads request context"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W045"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W046",
+      "code": "W046",
+      "kind": "task",
+      "title": "W2.8 Implement constraints",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/constraints.ts",
+          "packages/orm/tests/constraints.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W045"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/constraints.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.8 unique constraint maps to SQL constraint name",
+          "W2.8 constraint violation returns typed error"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W046"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W047",
+      "code": "W047",
+      "kind": "task",
+      "title": "W2.9 Implement compute graph",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/compute-graph.ts",
+          "packages/orm/tests/compute-graph.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W046"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/compute-graph.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.9 graph builds from depends paths",
+          "W2.9 cycle fails registry build"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W047"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W048",
+      "code": "W048",
+      "kind": "task",
+      "title": "W2.9 Implement related fields",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/related-fields.ts",
+          "packages/orm/tests/related-fields.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W047"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/related-fields.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.9 related path resolves value from target",
+          "W2.9 stored related field updates on source write"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W048"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W049",
+      "code": "W049",
+      "kind": "task",
+      "title": "W2.9 Implement inverse and search handlers",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/inverse-search.ts",
+          "packages/orm/tests/inverse-search.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W048"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/inverse-search.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.9 inverse write propagates to source",
+          "W2.9 search handler returns valid domain AST"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W049"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W050",
+      "code": "W050",
+      "kind": "task",
+      "title": "W2.10 Implement field cache",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/field-cache.ts",
+          "packages/orm/tests/field-cache.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W049"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/field-cache.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.10 cache key includes database registry generation model record field company lang scope",
+          "W2.10 policy change invalidates authorization cache"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W050"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W051",
+      "code": "W051",
+      "kind": "task",
+      "title": "W2.10 Implement prefetch",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/prefetch.ts",
+          "packages/orm/tests/prefetch.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W050"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/prefetch.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.10 scalar field read across 100 rows uses one query",
+          "W2.10 related recordset subscribes to second-level prefetch"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W051"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W052",
+      "code": "W052",
+      "kind": "task",
+      "title": "W2.11 Implement company guard",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/company-guard.ts",
+          "packages/orm/tests/company-guard.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W051"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/company-guard.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.11 allowed company subset validated",
+          "W2.11 cross-company relation with checkCompany throws"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W052"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W053",
+      "code": "W053",
+      "kind": "task",
+      "title": "W2.11 Implement tenant guard",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/tenant-guard.ts",
+          "packages/orm/tests/tenant-guard.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W052"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/tenant-guard.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.11 tenant scope added to query in shared mode",
+          "W2.11 guessed cross-tenant id returns no rows"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W053"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W054",
+      "code": "W054",
+      "kind": "task",
+      "title": "W2.12 Implement optimistic version",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm/src/optimistic-version.ts",
+          "packages/orm/tests/optimistic-version.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Addon model declarations are business schema, not handwritten SQL schema."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No SQL string concatenation from user/domain input."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W053"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/orm/tests/optimistic-version.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W2.12 stale version write throws CONCURRENCY_CONFLICT",
+          "W2.12 matching version write succeeds"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W054"
+      }
+    }
+  ]
+}

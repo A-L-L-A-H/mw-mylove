@@ -1,0 +1,1468 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "erp-blueprint-v3",
+  "wave_id": "W4",
+  "title": "Wave 4: Addon package manager and schema lifecycle",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W075",
+      "code": "W075",
+      "kind": "task",
+      "title": "W4.1 Implement package discovery",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/package-discovery.ts",
+          "packages/modules/tests/package-discovery.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W074"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/package-discovery.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.1 discovery reads manifest without code execution",
+          "W4.1 scanner reports trusted path list"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W075"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W076",
+      "code": "W076",
+      "kind": "task",
+      "title": "W4.1 Implement checksum policy",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/checksum-policy.ts",
+          "packages/modules/tests/checksum-policy.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W075"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/checksum-policy.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.1 checksum mismatch blocks discovery",
+          "W4.1 signature policy records verifier identity"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W076"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W077",
+      "code": "W077",
+      "kind": "task",
+      "title": "W4.2 Implement manifest parser",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/manifest-parser.ts",
+          "packages/modules/tests/manifest-parser.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W076"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/manifest-parser.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.2 parser validates required fields",
+          "W4.2 parser rejects unknown manifest field"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W077"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W078",
+      "code": "W078",
+      "kind": "task",
+      "title": "W4.2 Implement compatibility validator",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/compatibility-validator.ts",
+          "packages/modules/tests/compatibility-validator.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W077"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/compatibility-validator.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.2 core compatibility range accepted",
+          "W4.2 out of range version blocked"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W078"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W079",
+      "code": "W079",
+      "kind": "task",
+      "title": "W4.3 Implement dependency solver",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/dependency-solver.ts",
+          "packages/modules/tests/dependency-solver.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W078"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/dependency-solver.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.3 solver returns transitive closure",
+          "W4.3 cycle report includes full path"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W079"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W080",
+      "code": "W080",
+      "kind": "task",
+      "title": "W4.3 Implement auto-install rules",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/auto-install-rules.ts",
+          "packages/modules/tests/auto-install-rules.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W079"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/auto-install-rules.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.3 auto_install true installs when all dependencies present",
+          "W4.3 auto_install array uses listed subset"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W080"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W081",
+      "code": "W081",
+      "kind": "task",
+      "title": "W4.4 Implement CSV data loader",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/data-loader/src/csv-loader.ts",
+          "packages/data-loader/tests/csv-loader.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W080"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/data-loader/tests/csv-loader.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.4 CSV rows inserted by external id",
+          "W4.4 replay produces duplicate count zero"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W081"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W082",
+      "code": "W082",
+      "kind": "task",
+      "title": "W4.4 Implement JSON data loader",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/data-loader/src/json-loader.ts",
+          "packages/data-loader/tests/json-loader.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W081"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/data-loader/tests/json-loader.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.4 JSON structured record creates linked rows",
+          "W4.4 invalid field name fails load"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W082"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W083",
+      "code": "W083",
+      "kind": "task",
+      "title": "W4.4 Implement XML compatibility loader",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/data-loader/src/xml-compat-loader.ts",
+          "packages/data-loader/tests/xml-compat-loader.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W082"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/data-loader/tests/xml-compat-loader.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.4 constrained XML import maps to same record format",
+          "W4.4 unsupported XML element fails load"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W083"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W084",
+      "code": "W084",
+      "kind": "task",
+      "title": "W4.5 Implement external ID ownership",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/data-loader/src/external-id-owner.ts",
+          "packages/data-loader/tests/external-id-owner.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W083"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/data-loader/tests/external-id-owner.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.5 owner addon recorded on record",
+          "W4.5 cross-module reference does not transfer owner"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W084"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W085",
+      "code": "W085",
+      "kind": "task",
+      "title": "W4.5 Implement noupdate semantics",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/data-loader/src/noupdate-semantics.ts",
+          "packages/data-loader/tests/noupdate-semantics.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W084"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/data-loader/tests/noupdate-semantics.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.5 noupdate record unchanged on upgrade",
+          "W4.5 non noupdate record updated on upgrade"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W085"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W086",
+      "code": "W086",
+      "kind": "task",
+      "title": "W4.6 Implement install pipeline",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/install-pipeline.ts",
+          "packages/modules/tests/install-pipeline.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W085"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/install-pipeline.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.6 pipeline runs blueprint phase order",
+          "W4.6 external side effect before commit fails pipeline"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W086"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W087",
+      "code": "W087",
+      "kind": "task",
+      "title": "W4.6 Implement install command ledger",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/install-commands-ledger.ts",
+          "packages/modules/tests/install-commands-ledger.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W086"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/install-commands-ledger.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.6 ledger writes phase and checkpoint",
+          "W4.6 interrupted install resumes from checkpoint"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W087"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W088",
+      "code": "W088",
+      "kind": "task",
+      "title": "W4.7 Implement upgrade planner",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/upgrade-planner.ts",
+          "packages/modules/tests/upgrade-planner.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W087"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/upgrade-planner.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.7 planner lists intermediate migrations",
+          "W4.7 missing migration path blocks upgrade"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W088"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W089",
+      "code": "W089",
+      "kind": "task",
+      "title": "W4.7 Implement migration executor",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/migration-executor.ts",
+          "packages/modules/tests/migration-executor.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W088"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/migration-executor.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.7 nullable column added before backfill",
+          "W4.7 not null added after backfill validation"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W089"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W090",
+      "code": "W090",
+      "kind": "task",
+      "title": "W4.8 Implement uninstall analyzer",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/uninstall-analyzer.ts",
+          "packages/modules/tests/uninstall-analyzer.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W089"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/uninstall-analyzer.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.8 analyzer reports dependent closure and row counts",
+          "W4.8 shared table flagged preserve"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W090"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W091",
+      "code": "W091",
+      "kind": "task",
+      "title": "W4.8 Implement uninstall policies",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/uninstall-policies.ts",
+          "packages/modules/tests/uninstall-policies.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W090"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/uninstall-policies.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.8 explicit_destructive requires approval token",
+          "W4.8 preserve policy keeps business rows"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W091"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W092",
+      "code": "W092",
+      "kind": "task",
+      "title": "W4.9 Implement rollback manager",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "deep",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/rollback-manager.ts",
+          "packages/modules/tests/rollback-manager.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W091"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/rollback-manager.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.9 rollback restores prior registry pointer",
+          "W4.9 failed switch leaves previous generation active"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W092"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W093",
+      "code": "W093",
+      "kind": "task",
+      "title": "W4.9 Implement operation lock",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "deep",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/modules/src/operation-lock.ts",
+          "packages/modules/tests/operation-lock.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W092"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/modules/tests/operation-lock.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.9 second install on same database rejected",
+          "W4.9 lock timeout returns MODULE_OP_BUSY"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W093"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W094",
+      "code": "W094",
+      "kind": "task",
+      "title": "W4.10 Implement module CLI",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/cli/src/module-cli.ts",
+          "packages/cli/tests/module-cli.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No module install without dependency, compatibility and external dependency preflight."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No concurrent module lifecycle operation on the same database."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No schema drop/data deletion on uninstall without impact report and explicit policy."
+          },
+          {
+            "id": "INV-04",
+            "rule": "No data migration without version, checksum, deterministic replay policy and tests."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W093"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W4.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/cli/tests/module-cli.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W4.10 CLI exposes list plan install upgrade uninstall resume verify",
+          "W4.10 plan dry-run exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W094"
+      }
+    }
+  ]
+}
