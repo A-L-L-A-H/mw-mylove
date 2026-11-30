@@ -8,7 +8,6 @@ import {
   linkTicketToWorksheet,
   type FieldServiceWorksheet,
   type HelpdeskTicket,
-  type VehicleAssignment,
 } from "../src/fleet-fieldservice-helpdesk";
 
 describe("fleet-fieldservice-helpdesk", () => {

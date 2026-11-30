@@ -64,7 +64,8 @@ export function resolveGenerationForWorker(
     return {
       canServe: false,
       generation: pin.pinnedGeneration,
-      reason: `Worker ${pin.workerId} does not support schema version ${registry.schemaVersion}`,
+      reason:
+        `Worker ${pin.workerId} does not support schema version ${String(registry.schemaVersion)}`,
     };
   }
 
@@ -97,12 +98,13 @@ export function assertNoIncompatibleJobs(
 ): void {
   if (!pin.supportedSchemaVersions.includes(registry.schemaVersion)) {
     const active = jobs.filter(
-      (job) => job.workerId === pin.workerId && (job.status === "queued" || job.status === "running"),
+      (job) =>
+        job.workerId === pin.workerId && (job.status === "queued" || job.status === "running"),
     );
     if (active.length > 0) {
       throw new WorkerCompatError(
         "INCOMPATIBLE_SCHEMA",
-        `${active.length} active job(s) on worker ${pin.workerId} use incompatible schema`,
+        `${String(active.length)} active job(s) on worker ${pin.workerId} use incompatible schema`,
       );
     }
   }

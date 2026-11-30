@@ -35,7 +35,7 @@ const WHERE_PATTERN = /\bwhere\s+([a-z_][a-z0-9_]*)\s*(?:=|>|<|>=|<=|like|in\b)/
 export function suggestIndexCandidates(
   telemetry: readonly AdvisorTelemetry[],
 ): readonly IndexCandidate[] {
-  if (!telemetry.length) {
+  if (telemetry.length === 0) {
     return [];
   }
 
@@ -61,8 +61,8 @@ export function suggestIndexCandidates(
       continue;
     }
 
-    const table = tableMatch[1];
-    const column = whereMatch[1];
+    const table = String(tableMatch[1]);
+    const column = String(whereMatch[1]);
     const key = `${table}.${column}`;
     if (seen.has(key)) continue;
     seen.add(key);
@@ -73,7 +73,7 @@ export function suggestIndexCandidates(
       table,
       columns: [column],
       estimatedGainMs: Math.round(entry.sqlTimeMs * 0.6),
-      reason: `Slow query on ${key} (${entry.sqlTimeMs}ms)`,
+      reason: `Slow query on ${key} (${String(entry.sqlTimeMs)}ms)`,
     });
   }
 

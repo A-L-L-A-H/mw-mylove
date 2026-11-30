@@ -60,7 +60,7 @@ export function recordQueryTrace(
   }
 
   return {
-    traceId: `q-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    traceId: `q-${String(Date.now())}-${Math.random().toString(36).slice(2, 8)}`,
     sql,
     sqlTimeMs,
     timestamp: Date.now(),

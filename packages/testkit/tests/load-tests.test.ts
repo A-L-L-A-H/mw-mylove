@@ -125,7 +125,7 @@ describe("load-tests", () => {
   });
 
   it("CRUD mutation p95 under 250ms", async () => {
-    const { list, create, read, update, delete: del } = createCrudFixture();
+    const { create, read, update, delete: del } = createCrudFixture();
 
     await create({ name: "initial" });
 

@@ -87,6 +87,8 @@ export function listAllDependencies(records: readonly ComplianceRecord[]): Third
   return deps;
 }
 
-export function findUnlicensedDependencies(records: readonly ComplianceRecord[]): ThirdPartyDependency[] {
+export function findUnlicensedDependencies(
+  records: readonly ComplianceRecord[],
+): ThirdPartyDependency[] {
   return listAllDependencies(records).filter((d) => !d.license || d.license === "UNKNOWN");
 }

@@ -57,7 +57,7 @@ export class WorkerQueue {
 
   enqueue(task: () => Promise<void>): void {
     if (this.pending >= this.maxDepth) {
-      throw new SoakTestError("QUEUE_OVERFLOW", `Queue depth exceeded ${this.maxDepth}`);
+      throw new SoakTestError("QUEUE_OVERFLOW", `Queue depth exceeded ${String(this.maxDepth)}`);
     }
     this.items.push(task);
     this.pending++;
@@ -136,7 +136,7 @@ export async function probeQueryGrowth(
   }
 
   const first = probes[0].queryTimeMs;
-  const last = probes[probes.length - 1].queryTimeMs;
+  const last = probes.at(-1).queryTimeMs;
   const growthFactor = first === 0 ? 1 : last / first;
   const isBounded = growthFactor <= 10;
 
@@ -154,7 +154,8 @@ export function assertNoUnboundedGrowth(
   if (result.growthFactor > maxGrowthFactor) {
     throw new SoakTestError(
       "GROWTH_BUDGET_EXCEEDED",
-      `Query time grew ${result.growthFactor.toFixed(2)}x across rows; exceeds budget ${maxGrowthFactor}x`,
+      `Query time grew ${result.growthFactor.toFixed(2)}x across rows; ` +
+        `exceeds budget ${String(maxGrowthFactor)}x`,
     );
   }
 }

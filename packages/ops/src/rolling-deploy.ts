@@ -77,7 +77,8 @@ export function validateGeneration(
     return {
       validated: false,
       smokePassed: false,
-      blockedReason: `Incompatible workers: ${incompatibleWorkers.map((w) => w.workerId).join(", ")}`,
+      blockedReason:
+        `Incompatible workers: ${incompatibleWorkers.map((w) => w.workerId).join(", ")}`,
     };
   }
 
@@ -111,7 +112,10 @@ export function completeRollout(state: RolloutState): RolloutState {
     throw new RollingDeployError("ROLLOUT_BLOCKED", "No candidate generation to promote");
   }
   if (state.status !== "validating") {
-    throw new RollingDeployError("ROLLOUT_BLOCKED", `Cannot complete rollout from status ${state.status}`);
+    throw new RollingDeployError(
+      "ROLLOUT_BLOCKED",
+      `Cannot complete rollout from status ${state.status}`,
+    );
   }
 
   return {

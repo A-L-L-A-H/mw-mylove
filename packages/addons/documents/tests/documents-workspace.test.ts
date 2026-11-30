@@ -4,8 +4,6 @@ import {
   createFolder,
   createVersion,
   DocumentsWorkspaceError,
-  type DocumentFolder,
-  type DocumentVersion,
 } from "../src/documents-workspace";
 
 describe("documents-workspace", () => {

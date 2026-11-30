@@ -34,8 +34,8 @@ export function createAuditLog(): AuditLog {
 }
 
 export function registerCommand(
-  log: AuditLog,
-  command: Omit<RegisteredCommand, "allowed">,
+  _log: AuditLog,
+  command: RegisteredCommand,
 ): RegisteredCommand {
   if (command.capability === "sudo" && command.allowed) {
     throw new AccessReviewError(
@@ -43,8 +43,7 @@ export function registerCommand(
       `unrestricted sudo command cannot be registered: ${command.name}`,
     );
   }
-  const registered: RegisteredCommand = { ...command, allowed: command.allowed };
-  return registered;
+  return command;
 }
 
 export function findUnrestrictedSudo(commands: readonly RegisteredCommand[]): RegisteredCommand[] {
@@ -75,7 +74,7 @@ export function auditInvocation(
     action: command.allowed ? "invoked" : "denied",
     at,
   };
-  (log.rows as AuditRow[]).push(row);
+  (log.rows as unknown as AuditRow[]).push(row);
   return row;
 }
 

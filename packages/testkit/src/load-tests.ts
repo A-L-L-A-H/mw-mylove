@@ -105,13 +105,13 @@ export function assertP95UnderThreshold(result: LoadTestResult, thresholdMs: num
   if (result.p95 > thresholdMs) {
     throw new LoadTestError(
       "MEASUREMENT_FAILED",
-      `${result.name} p95 ${result.p95.toFixed(2)}ms exceeds threshold ${thresholdMs}ms`,
+      `${result.name} p95 ${result.p95.toFixed(2)}ms exceeds threshold ${String(thresholdMs)}ms`,
     );
   }
 }
 
 export function createListPageFixture(itemCount: number): readonly unknown[] {
-  return Array.from({ length: itemCount }, (_, i) => ({ id: `item-${i}`, value: i }));
+  return Array.from({ length: itemCount }, (_, i) => ({ id: `item-${String(i)}`, value: i }));
 }
 
 export function createCrudFixture(): {
@@ -125,23 +125,25 @@ export function createCrudFixture(): {
   let counter = 0;
 
   return {
-    list: async () => Array.from(store.values()),
-    create: async (data) => {
-      const id = `rec-${counter++}`;
+    list: () => Promise.resolve([...store.values()]),
+    create: (data) => {
+      const id = `rec-${String(counter++)}`;
       store.set(id, data);
-      return { id };
+      return Promise.resolve({ id });
     },
-    read: async (id) => {
+    read: (id) => {
       const item = store.get(id);
-      if (!item) throw new Error("Not found");
-      return item;
+      if (!item) return Promise.reject(new Error("Not found"));
+      return Promise.resolve(item);
     },
-    update: async (id, data) => {
-      if (!store.has(id)) throw new Error("Not found");
+    update: (id, data) => {
+      if (!store.has(id)) return Promise.reject(new Error("Not found"));
       store.set(id, data);
+      return Promise.resolve();
     },
-    delete: async (id) => {
+    delete: (id) => {
       store.delete(id);
+      return Promise.resolve();
     },
   };
 }

@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach } from "bun:test";
+import { describe, expect, it } from "bun:test";
 
 import {
   appendSignEvidence,
@@ -8,7 +8,6 @@ import {
   sealEvidenceLog,
   unsealEvidenceLog,
   SignSpreadsheetDashboardError,
-  type DashboardCard,
   type SignEvidence,
   type SignRequest,
 } from "../src/sign-spreadsheet-dashboard";
@@ -102,7 +101,7 @@ describe("sign-spreadsheet-dashboard", () => {
 
   it("rejects null report action", () => {
     const card = createDashboardCard("ss-1", sampleSignRequests);
-    expect(() => bindReportAction(card, null as unknown as () => Promise<unknown>)).toThrow(
+    expect(() => bindReportAction(card, null)).toThrow(
       SignSpreadsheetDashboardError,
     );
   });

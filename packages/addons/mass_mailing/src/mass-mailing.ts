@@ -58,33 +58,22 @@ export function filterAudience(
   });
 }
 
+function assertNonNegativeInt(value: number, label: string): void {
+  if (!Number.isInteger(value) || value < 0) {
+    throw new MassMailingError(
+      "INVALID_METRICS",
+      `${label} count must be a non-negative integer`,
+    );
+  }
+}
+
 export function recordDeliveryMetrics(
   metrics: MailingMetrics,
 ): MailingMetrics {
-  if (!Number.isInteger(metrics.sent) || metrics.sent < 0) {
-    throw new MassMailingError(
-      "INVALID_METRICS",
-      "Sent count must be a non-negative integer",
-    );
-  }
-  if (!Number.isInteger(metrics.bounced) || metrics.bounced < 0) {
-    throw new MassMailingError(
-      "INVALID_METRICS",
-      "Bounced count must be a non-negative integer",
-    );
-  }
-  if (!Number.isInteger(metrics.opened) || metrics.opened < 0) {
-    throw new MassMailingError(
-      "INVALID_METRICS",
-      "Opened count must be a non-negative integer",
-    );
-  }
-  if (!Number.isInteger(metrics.clicked) || metrics.clicked < 0) {
-    throw new MassMailingError(
-      "INVALID_METRICS",
-      "Clicked count must be a non-negative integer",
-    );
-  }
+  assertNonNegativeInt(metrics.sent, "Sent");
+  assertNonNegativeInt(metrics.bounced, "Bounced");
+  assertNonNegativeInt(metrics.opened, "Opened");
+  assertNonNegativeInt(metrics.clicked, "Clicked");
   if (metrics.bounced > metrics.sent) {
     throw new MassMailingError(
       "INVALID_METRICS",

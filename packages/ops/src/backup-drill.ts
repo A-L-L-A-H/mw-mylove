@@ -48,10 +48,10 @@ function checksum(value: string): string {
 export function createBackupSnapshot(
   database: DatabaseFixture,
   storage: ObjectStorageFixture,
-  id: string = `backup-${Date.now()}`,
+  id: string = `backup-${String(Date.now())}`,
 ): BackupSnapshot {
   const databasePayload = JSON.stringify(database.rows);
-  const objectEntries = Array.from(storage.objects.entries()).sort(([a], [b]) => a.localeCompare(b));
+  const objectEntries = [...storage.objects.entries()].sort(([a], [b]) => a.localeCompare(b));
   const objectPayload = JSON.stringify(objectEntries);
 
   return {
@@ -76,7 +76,8 @@ export function runRestoreDrill(
   if (!databaseChecksumMatch || !objectChecksumMatch) {
     throw new BackupDrillError(
       "CHECKSUM_MISMATCH",
-      `Restore drill checksum mismatch: database=${databaseChecksumMatch} object=${objectChecksumMatch}`,
+      `Restore drill checksum mismatch: database=${String(databaseChecksumMatch)} ` +
+        `object=${String(objectChecksumMatch)}`,
     );
   }
 

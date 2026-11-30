@@ -5,7 +5,6 @@ import {
   recordQueryTrace,
   redactTelemetry,
   summarizeTelemetry,
-  type QueryTelemetryEntry,
 } from "../src/query-telemetry";
 
 describe("query-telemetry", () => {

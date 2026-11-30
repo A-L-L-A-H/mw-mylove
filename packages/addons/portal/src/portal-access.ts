@@ -58,17 +58,7 @@ export function issuePortalToken(
   return `${encodedPayload}.${signature}`;
 }
 
-export function verifyPortalToken(
-  token: string,
-  secret: string,
-  now: number = Date.now(),
-): PortalTokenPayload {
-  const parts = token.split(".");
-  if (parts.length !== 2 || !parts[0] || !parts[1]) {
-    throw new PortalAccessError("INVALID_TOKEN", "Malformed portal token");
-  }
-
-  const [encodedPayload, signature] = parts as [string, string];
+function assertValidSignature(encodedPayload: string, signature: string, secret: string): void {
   const expectedSignature = createHmac("sha256", secret)
     .update(encodedPayload)
     .digest("base64url");
@@ -80,7 +70,9 @@ export function verifyPortalToken(
   ) {
     throw new PortalAccessError("INVALID_TOKEN", "Invalid portal token signature");
   }
+}
 
+function parseTokenPayload(encodedPayload: string): PortalTokenPayload {
   let decoded: unknown;
   try {
     decoded = JSON.parse(Buffer.from(encodedPayload, "base64url").toString("utf8"));
@@ -100,10 +92,26 @@ export function verifyPortalToken(
   ) {
     throw new PortalAccessError("INVALID_TOKEN", "Invalid portal token payload");
   }
+  return { userId: payload.userId, expiresAt: payload.expiresAt };
+}
+
+export function verifyPortalToken(
+  token: string,
+  secret: string,
+  now: number = Date.now(),
+): PortalTokenPayload {
+  const parts = token.split(".");
+  if (parts.length !== 2 || !parts[0] || !parts[1]) {
+    throw new PortalAccessError("INVALID_TOKEN", "Malformed portal token");
+  }
+
+  const [encodedPayload, signature] = parts as [string, string];
+  assertValidSignature(encodedPayload, signature, secret);
+  const payload = parseTokenPayload(encodedPayload);
   if (now >= payload.expiresAt) {
     throw new PortalAccessError("TOKEN_EXPIRED", "Portal token has expired");
   }
-  return { userId: payload.userId, expiresAt: payload.expiresAt };
+  return payload;
 }
 
 export function listVisibleDocuments(

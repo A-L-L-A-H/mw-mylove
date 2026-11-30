@@ -98,7 +98,7 @@ export function createVersion(
   if (existingVersion) {
     throw new DocumentsWorkspaceError(
       "VERSION_MISMATCH",
-      `Version ${input.version} already exists for document ${input.documentId}`,
+      `Version ${String(input.version)} already exists for document ${input.documentId}`,
     );
   }
 

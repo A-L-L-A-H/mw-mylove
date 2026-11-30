@@ -1,8 +1,8 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import path from "node:path";
 
-const runbookPath = join(import.meta.dir, "../../docs/ops/operation-runbooks.md");
+const runbookPath = path.join(import.meta.dir, "../../docs/ops/operation-runbooks.md");
 const runbook = readFileSync(runbookPath, "utf8");
 
 describe("operation runbooks", () => {

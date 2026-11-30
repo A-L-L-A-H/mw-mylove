@@ -86,7 +86,7 @@ export function createDashboardCard(
     id: `dash-${spreadsheetId}`,
     spreadsheetId,
     title: `Sign Dashboard: ${spreadsheetId}`,
-    reportAction: async () => {
+    reportAction: () => {
       const relevantEvidence = evidenceLogRef.filter(
         (e) => signRequests.some((sr) => sr.id === e.signRequestId),
       );
@@ -104,9 +104,9 @@ export function createDashboardCard(
 
 export function bindReportAction(
   card: DashboardCard,
-  action: () => Promise<ReportResult>,
+  action: (() => Promise<ReportResult>) | null,
 ): DashboardCard {
-  if (!action) {
+  if (action === null) {
     throw new SignSpreadsheetDashboardError(
       "REPORT_ACTION_UNAVAILABLE",
       "Report action cannot be null or undefined",
