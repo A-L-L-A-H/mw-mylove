@@ -5,7 +5,7 @@ export interface HierarchyNode {
 
 export function computeParentPath(
   nodes: readonly HierarchyNode[],
-  id: string
+  id: string,
 ): string {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const chain: string[] = [];
@@ -24,7 +24,7 @@ export function computeParentPath(
 
 export function findDescendants(
   nodes: readonly HierarchyNode[],
-  rootId: string
+  rootId: string,
 ): readonly string[] {
   const result: string[] = [];
   const queue: string[] = [rootId];

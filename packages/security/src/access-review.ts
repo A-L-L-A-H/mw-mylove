@@ -46,11 +46,17 @@ export function registerCommand(
   return command;
 }
 
-export function findUnrestrictedSudo(commands: readonly RegisteredCommand[]): RegisteredCommand[] {
-  return commands.filter((command) => command.capability === "sudo" && command.allowed);
+export function findUnrestrictedSudo(
+  commands: readonly RegisteredCommand[],
+): RegisteredCommand[] {
+  return commands.filter(
+    (command) => command.capability === "sudo" && command.allowed,
+  );
 }
 
-export function assertNoUnrestrictedSudo(commands: readonly RegisteredCommand[]): void {
+export function assertNoUnrestrictedSudo(
+  commands: readonly RegisteredCommand[],
+): void {
   const violations = findUnrestrictedSudo(commands);
   if (violations.length > 0) {
     throw new AccessReviewError(

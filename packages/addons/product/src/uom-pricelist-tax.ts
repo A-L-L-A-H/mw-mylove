@@ -3,7 +3,11 @@ export interface UomDefinition {
   readonly factorToBase: number;
 }
 
-export function convertUom(qty: number, from: UomDefinition, to: UomDefinition): number {
+export function convertUom(
+  qty: number,
+  from: UomDefinition,
+  to: UomDefinition,
+): number {
   const baseQty = qty * from.factorToBase;
   return baseQty / to.factorToBase;
 }
@@ -14,7 +18,10 @@ export interface PricelistRule {
   readonly taxRate: number;
 }
 
-export function computePricelistTotal(rule: PricelistRule, qty: number): {
+export function computePricelistTotal(
+  rule: PricelistRule,
+  qty: number,
+): {
   readonly subtotal: number;
   readonly tax: number;
   readonly total: number;

@@ -61,7 +61,11 @@ export function auditAddonCompliance(
   addon: AddonCompliance,
   recordedAt: string,
 ): ComplianceRecord {
-  const base = recordEditionScope(addon.addonId, addon.capabilities, recordedAt);
+  const base = recordEditionScope(
+    addon.addonId,
+    addon.capabilities,
+    recordedAt,
+  );
   return recordDependencies(base, addon.dependencies);
 }
 
@@ -79,7 +83,9 @@ export function validateEditionScope(
   return true;
 }
 
-export function listAllDependencies(records: readonly ComplianceRecord[]): ThirdPartyDependency[] {
+export function listAllDependencies(
+  records: readonly ComplianceRecord[],
+): ThirdPartyDependency[] {
   const deps: ThirdPartyDependency[] = [];
   for (const record of records) {
     deps.push(...record.dependencies);
@@ -90,5 +96,7 @@ export function listAllDependencies(records: readonly ComplianceRecord[]): Third
 export function findUnlicensedDependencies(
   records: readonly ComplianceRecord[],
 ): ThirdPartyDependency[] {
-  return listAllDependencies(records).filter((d) => !d.license || d.license === "UNKNOWN");
+  return listAllDependencies(records).filter(
+    (d) => !d.license || d.license === "UNKNOWN",
+  );
 }

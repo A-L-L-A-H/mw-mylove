@@ -1,7 +1,5 @@
 export type SoakTestErrorCode =
-  | "INVALID_WINDOW"
-  | "QUEUE_OVERFLOW"
-  | "GROWTH_BUDGET_EXCEEDED";
+  "INVALID_WINDOW" | "QUEUE_OVERFLOW" | "GROWTH_BUDGET_EXCEEDED";
 
 export class SoakTestError extends Error {
   readonly code: SoakTestErrorCode;
@@ -57,7 +55,10 @@ export class WorkerQueue {
 
   enqueue(task: () => Promise<void>): void {
     if (this.pending >= this.maxDepth) {
-      throw new SoakTestError("QUEUE_OVERFLOW", `Queue depth exceeded ${String(this.maxDepth)}`);
+      throw new SoakTestError(
+        "QUEUE_OVERFLOW",
+        `Queue depth exceeded ${String(this.maxDepth)}`,
+      );
     }
     this.items.push(task);
     this.pending++;
@@ -88,7 +89,10 @@ export async function recordQueueLagOverWindow(
     throw new SoakTestError("INVALID_WINDOW", "Soak window must be positive");
   }
   if (sampleIntervalMs <= 0) {
-    throw new SoakTestError("INVALID_WINDOW", "Sample interval must be positive");
+    throw new SoakTestError(
+      "INVALID_WINDOW",
+      "Sample interval must be positive",
+    );
   }
 
   const samples: QueueLagSample[] = [];
@@ -105,7 +109,10 @@ export async function recordQueueLagOverWindow(
   }
 
   if (samples.length === 0) {
-    throw new SoakTestError("INVALID_WINDOW", "No samples recorded in soak window");
+    throw new SoakTestError(
+      "INVALID_WINDOW",
+      "No samples recorded in soak window",
+    );
   }
 
   const lags = samples.map((s) => s.lagMs);
@@ -124,7 +131,10 @@ export async function probeQueryGrowth(
   rowCounts: readonly number[],
 ): Promise<QueryGrowthResult> {
   if (rowCounts.length < 2) {
-    throw new SoakTestError("GROWTH_BUDGET_EXCEEDED", "Need at least 2 row counts to probe growth");
+    throw new SoakTestError(
+      "GROWTH_BUDGET_EXCEEDED",
+      "Need at least 2 row counts to probe growth",
+    );
   }
 
   const probes: QueryGrowthProbe[] = [];

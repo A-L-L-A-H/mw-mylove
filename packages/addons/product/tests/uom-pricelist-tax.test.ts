@@ -9,7 +9,7 @@ describe("uom-pricelist-tax", () => {
 
     const price = computePricelistTotal(
       { basePrice: 100, discountRate: 0.1, taxRate: 0.11 },
-      2
+      2,
     );
     expect(price.subtotal).toBe(180);
     expect(price.tax).toBeCloseTo(19.8, 5);

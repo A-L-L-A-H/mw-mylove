@@ -52,7 +52,10 @@ describe("W5.3 XPath locator", () => {
   });
 
   test("finds target node by absolute child path", () => {
-    const match = locateXPath(sampleTree, "/form/header/button[@name=\"action_confirm\"]");
+    const match = locateXPath(
+      sampleTree,
+      '/form/header/button[@name="action_confirm"]',
+    );
     expect(match).not.toBeNull();
     expect(match?.node.tag).toBe("button");
     expect(match?.path).toEqual([0, 0]);
@@ -61,7 +64,10 @@ describe("W5.3 XPath locator", () => {
   test("locateAllXPath returns all matching nodes", () => {
     const matches = locateAllXPath(sampleTree, "//field");
     expect(matches.length).toBe(2);
-    expect(matches.map((m) => m.node.attrs.name)).toEqual(["partner_id", "order_date"]);
+    expect(matches.map((m) => m.node.attrs.name)).toEqual([
+      "partner_id",
+      "order_date",
+    ]);
   });
 
   test("throws when target node is missing and optional is not flagged", () => {

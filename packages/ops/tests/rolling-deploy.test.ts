@@ -58,11 +58,9 @@ describe("rolling-deploy", () => {
     const current = createRegistryGeneration(1, 1, new Map());
     const candidate = createRegistryGeneration(2, 99, new Map());
 
-    const result = validateGeneration(
-      current,
-      candidate,
-      [{ workerId: "w-old", supportedSchemaVersions: [1] }],
-    );
+    const result = validateGeneration(current, candidate, [
+      { workerId: "w-old", supportedSchemaVersions: [1] },
+    ]);
 
     expect(result.validated).toBeFalse();
     expect(result.blockedReason).toContain("w-old");

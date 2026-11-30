@@ -1,7 +1,5 @@
 export type EventSurveyErrorCode =
-  | "EVENT_FULL"
-  | "ATTENDEE_EXISTS"
-  | "INVALID_SCORE";
+  "EVENT_FULL" | "ATTENDEE_EXISTS" | "INVALID_SCORE";
 
 export class EventSurveyError extends Error {
   readonly code: EventSurveyErrorCode;

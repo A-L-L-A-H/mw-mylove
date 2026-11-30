@@ -47,7 +47,10 @@ function assertPolicy(policy: QrisExpiryPolicy, receivedAt: string): void {
   if (policy.effectiveTo === null) {
     throw new Error("QRIS_EXPIRY_POLICY_EFFECTIVE_TO_REQUIRED");
   }
-  assertIsoDate(policy.effectiveFrom, "QRIS_EXPIRY_POLICY_EFFECTIVE_FROM_INVALID");
+  assertIsoDate(
+    policy.effectiveFrom,
+    "QRIS_EXPIRY_POLICY_EFFECTIVE_FROM_INVALID",
+  );
   assertIsoDate(policy.effectiveTo, "QRIS_EXPIRY_POLICY_EFFECTIVE_TO_INVALID");
   const timestamp = Date.parse(receivedAt);
   if (!Number.isFinite(timestamp)) {
@@ -122,7 +125,10 @@ export function applyQrisCallback(
   );
   if (index !== -1) {
     const current = state.records[index];
-    if (current !== undefined && callbackFingerprints(current) === fingerprint(callback)) {
+    if (
+      current !== undefined &&
+      callbackFingerprints(current) === fingerprint(callback)
+    ) {
       return state;
     }
     throw new Error("QRIS_CALLBACK_CONFLICT");
@@ -137,7 +143,9 @@ export function applyQrisCallback(
     currency: callback.currency,
     qrIssuedAt: callback.qrIssuedAt,
     receivedAt: callback.receivedAt,
-    ...(resolved.expiredAt === undefined ? {} : { expiredAt: resolved.expiredAt }),
+    ...(resolved.expiredAt === undefined
+      ? {}
+      : { expiredAt: resolved.expiredAt }),
   });
   return Object.freeze({
     kind: "qris.reconciliation.state",

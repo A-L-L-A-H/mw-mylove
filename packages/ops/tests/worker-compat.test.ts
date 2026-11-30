@@ -102,8 +102,12 @@ describe("worker-compat", () => {
   });
 
   it("rejects invalid pin generation", () => {
-    expect(() => pinWorkerGeneration("worker-1", 0, [1])).toThrow(WorkerCompatError);
+    expect(() => pinWorkerGeneration("worker-1", 0, [1])).toThrow(
+      WorkerCompatError,
+    );
     expect(() => pinWorkerGeneration("", 1, [1])).toThrow(WorkerCompatError);
-    expect(() => pinWorkerGeneration("worker-1", 1, [])).toThrow(WorkerCompatError);
+    expect(() => pinWorkerGeneration("worker-1", 1, [])).toThrow(
+      WorkerCompatError,
+    );
   });
 });

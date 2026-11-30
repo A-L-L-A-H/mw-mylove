@@ -30,7 +30,7 @@ export class ActivityEngine {
 
   listOverdue(nowIso: string): readonly ActivityItem[] {
     return [...this.items.values()].filter(
-      (item) => item.status === "pending" && item.dueAt < nowIso
+      (item) => item.status === "pending" && item.dueAt < nowIso,
     );
   }
 }

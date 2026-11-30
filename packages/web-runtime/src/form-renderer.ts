@@ -1,4 +1,7 @@
-import type { ViewDescriptor, ViewNode } from "../../views/src/view-descriptor-parser.ts";
+import type {
+  ViewDescriptor,
+  ViewNode,
+} from "../../views/src/view-descriptor-parser.ts";
 
 export interface FormFieldMeta {
   readonly string?: string;
@@ -25,13 +28,13 @@ export interface RenderedFormButton {
 export interface RenderedFormGroup {
   readonly kind: "group";
   readonly title?: string;
-  readonly items: readonly (RenderedFormField | RenderedFormButton | RenderedFormGroup)[];
+  readonly items: readonly (
+    RenderedFormField | RenderedFormButton | RenderedFormGroup
+  )[];
 }
 
 export type RenderedFormItem =
-  | RenderedFormField
-  | RenderedFormButton
-  | RenderedFormGroup;
+  RenderedFormField | RenderedFormButton | RenderedFormGroup;
 
 export interface RenderedFormView {
   readonly model: string;
@@ -44,7 +47,10 @@ export interface FormRenderInput {
   readonly record: Readonly<Record<string, unknown>>;
 }
 
-function isFieldRequired(node: ViewNode, meta: FormFieldMeta | undefined): boolean {
+function isFieldRequired(
+  node: ViewNode,
+  meta: FormFieldMeta | undefined,
+): boolean {
   if (node.attrs.required === "1" || node.attrs.required === "true") {
     return true;
   }
@@ -72,7 +78,9 @@ function renderFieldNode(
 function renderButtonNode(node: ViewNode): RenderedFormButton {
   const actionName = node.attrs.name;
   if (!actionName) {
-    throw new Error("FORM_BUTTON_ACTION_REQUIRED: button must bind to a named action");
+    throw new Error(
+      "FORM_BUTTON_ACTION_REQUIRED: button must bind to a named action",
+    );
   }
   return {
     kind: "button",

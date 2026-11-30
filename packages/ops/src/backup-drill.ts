@@ -1,9 +1,7 @@
 import { createHash } from "node:crypto";
 
 export type BackupDrillErrorCode =
-  | "INVALID_FIXTURE"
-  | "CHECKSUM_MISMATCH"
-  | "RESTORE_FAILED";
+  "INVALID_FIXTURE" | "CHECKSUM_MISMATCH" | "RESTORE_FAILED";
 
 export class BackupDrillError extends Error {
   readonly code: BackupDrillErrorCode;
@@ -51,7 +49,9 @@ export function createBackupSnapshot(
   id: string = `backup-${String(Date.now())}`,
 ): BackupSnapshot {
   const databasePayload = JSON.stringify(database.rows);
-  const objectEntries = [...storage.objects.entries()].sort(([a], [b]) => a.localeCompare(b));
+  const objectEntries = [...storage.objects.entries()].sort(([a], [b]) =>
+    a.localeCompare(b),
+  );
   const objectPayload = JSON.stringify(objectEntries);
 
   return {
@@ -70,8 +70,10 @@ export function runRestoreDrill(
   storage: ObjectStorageFixture,
 ): RestoreResult {
   const currentSnapshot = createBackupSnapshot(database, storage, snapshot.id);
-  const databaseChecksumMatch = currentSnapshot.databaseChecksum === snapshot.databaseChecksum;
-  const objectChecksumMatch = currentSnapshot.objectChecksum === snapshot.objectChecksum;
+  const databaseChecksumMatch =
+    currentSnapshot.databaseChecksum === snapshot.databaseChecksum;
+  const objectChecksumMatch =
+    currentSnapshot.objectChecksum === snapshot.objectChecksum;
 
   if (!databaseChecksumMatch || !objectChecksumMatch) {
     throw new BackupDrillError(
@@ -82,7 +84,10 @@ export function runRestoreDrill(
   }
 
   if (currentSnapshot.rowCount !== snapshot.rowCount) {
-    throw new BackupDrillError("RESTORE_FAILED", "Restored row count does not match snapshot");
+    throw new BackupDrillError(
+      "RESTORE_FAILED",
+      "Restored row count does not match snapshot",
+    );
   }
 
   return {

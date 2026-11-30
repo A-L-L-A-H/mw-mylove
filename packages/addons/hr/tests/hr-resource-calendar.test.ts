@@ -65,9 +65,7 @@ describe("HR resource calendar", () => {
 
   it("rejects orphan, double and unpaired attendance", () => {
     expect(() =>
-      pairAttendance([
-        { employeeId: "EMP-1", at: "08:00", direction: "out" },
-      ]),
+      pairAttendance([{ employeeId: "EMP-1", at: "08:00", direction: "out" }]),
     ).toThrow("ATTENDANCE_ORPHAN_OUT");
 
     expect(() =>
@@ -78,9 +76,7 @@ describe("HR resource calendar", () => {
     ).toThrow("ATTENDANCE_DOUBLE_IN");
 
     expect(() =>
-      pairAttendance([
-        { employeeId: "EMP-1", at: "08:00", direction: "in" },
-      ]),
+      pairAttendance([{ employeeId: "EMP-1", at: "08:00", direction: "in" }]),
     ).toThrow("ATTENDANCE_UNPAIRED_IN");
 
     expect(() =>

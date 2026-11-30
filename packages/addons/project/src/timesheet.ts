@@ -27,9 +27,7 @@ export function recordTimesheet(
   entry: TimesheetEntry,
 ): TimesheetRecord {
   if (!accounts.some((account) => account.id === entry.analyticAccountId)) {
-    throw new Error(
-      `TIMESHEET_ANALYTIC_UNKNOWN: '${entry.analyticAccountId}'`,
-    );
+    throw new Error(`TIMESHEET_ANALYTIC_UNKNOWN: '${entry.analyticAccountId}'`);
   }
   if (!Number.isFinite(entry.hours) || entry.hours <= 0) {
     throw new Error(

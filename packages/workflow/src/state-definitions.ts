@@ -26,22 +26,30 @@ export interface StateMachineDefinition {
   readonly transitions: readonly StateTransitionRule[];
 }
 
-export function validateStateMachine(def: StateMachineDefinition): StateMachineDefinition {
+export function validateStateMachine(
+  def: StateMachineDefinition,
+): StateMachineDefinition {
   const stateNames = new Set(def.states.map((s) => s.name));
   if (!stateNames.has(def.initial)) {
-    throw new StateDefinitionError("MISSING_INITIAL", `Initial state '${def.initial}' not found`);
+    throw new StateDefinitionError(
+      "MISSING_INITIAL",
+      `Initial state '${def.initial}' not found`,
+    );
   }
   for (const rule of def.transitions) {
     if (!stateNames.has(rule.from) || !stateNames.has(rule.to)) {
       throw new StateDefinitionError(
         "UNKNOWN_STATE",
-        `Transition '${rule.event}' references unknown state`
+        `Transition '${rule.event}' references unknown state`,
       );
     }
   }
   return def;
 }
 
-export function isTerminalState(def: StateMachineDefinition, stateName: string): boolean {
+export function isTerminalState(
+  def: StateMachineDefinition,
+  stateName: string,
+): boolean {
   return def.states.some((s) => s.name === stateName && s.terminal === true);
 }

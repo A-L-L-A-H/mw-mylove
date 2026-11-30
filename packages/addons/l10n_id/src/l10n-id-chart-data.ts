@@ -27,9 +27,7 @@ export function loadChartOfAccounts(
   for (const row of rows) {
     assertExternalId(row.externalId);
     if (index.has(row.externalId)) {
-      throw new Error(
-        `L10N_ACCOUNT_DUPLICATE: '${row.externalId}'`,
-      );
+      throw new Error(`L10N_ACCOUNT_DUPLICATE: '${row.externalId}'`);
     }
     if (row.code.length === 0) {
       throw new Error(`L10N_ACCOUNT_CODE_REQUIRED: '${row.externalId}'`);
@@ -66,10 +64,7 @@ export function loadTaxRows(
       throw new Error(`L10N_TAX_RATE_INVALID: '${row.externalId}'`);
     }
     const current = index.get(row.externalId);
-    if (
-      current !== undefined &&
-      row.effectiveFrom <= current.effectiveFrom
-    ) {
+    if (current !== undefined && row.effectiveFrom <= current.effectiveFrom) {
       throw new Error(
         `L10N_TAX_EFFECTIVE_ORDER: '${row.externalId}' ` +
           `'${row.effectiveFrom}' not after '${current.effectiveFrom}'`,

@@ -52,16 +52,16 @@ describe("POS order payment", () => {
       }),
     ).toThrow("POS_SEQUENCE_CONFLICT");
 
-    expect(() =>
-      enqueueOfflinePayment([], { ...queued, sequence: 0 }),
-    ).toThrow("POS_SEQUENCE_INVALID");
+    expect(() => enqueueOfflinePayment([], { ...queued, sequence: 0 })).toThrow(
+      "POS_SEQUENCE_INVALID",
+    );
 
     expect(() =>
       finalizePayment({ ...intent, providerReference: "  " }),
     ).toThrow("POS_PROVIDER_REF_REQUIRED");
 
-    expect(() =>
-      finalizePayment({ ...intent, state: "finalized" }),
-    ).toThrow("POS_PAYMENT_ALREADY_FINALIZED");
+    expect(() => finalizePayment({ ...intent, state: "finalized" })).toThrow(
+      "POS_PAYMENT_ALREADY_FINALIZED",
+    );
   });
 });

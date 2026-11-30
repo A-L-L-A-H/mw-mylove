@@ -18,9 +18,7 @@ export interface RenderedKanbanView {
   readonly columns: readonly KanbanColumn[];
 }
 
-export function renderKanbanView(
-  input: KanbanRenderInput,
-): RenderedKanbanView {
+export function renderKanbanView(input: KanbanRenderInput): RenderedKanbanView {
   const groupBy = input.descriptor.root.attrs.default_group_by;
   if (!groupBy) {
     throw new Error("KANBAN_GROUP_BY_REQUIRED: default_group_by is required");
@@ -37,7 +35,9 @@ export function renderKanbanView(
   for (const record of input.records) {
     const rawKey = record[groupBy];
     const key =
-      typeof rawKey === "string" || typeof rawKey === "number" || typeof rawKey === "boolean"
+      typeof rawKey === "string" ||
+      typeof rawKey === "number" ||
+      typeof rawKey === "boolean"
         ? String(rawKey)
         : "unassigned";
     const bucket = grouped.get(key);

@@ -13,9 +13,27 @@ import {
 } from "../src/sign-spreadsheet-dashboard";
 
 const sampleSignRequests: readonly SignRequest[] = [
-  { id: "sr-1", spreadsheetId: "ss-1", signerId: "user-1", requestedAt: 1000, status: "pending" },
-  { id: "sr-2", spreadsheetId: "ss-1", signerId: "user-2", requestedAt: 2000, status: "signed" },
-  { id: "sr-3", spreadsheetId: "ss-1", signerId: "user-3", requestedAt: 3000, status: "rejected" },
+  {
+    id: "sr-1",
+    spreadsheetId: "ss-1",
+    signerId: "user-1",
+    requestedAt: 1000,
+    status: "pending",
+  },
+  {
+    id: "sr-2",
+    spreadsheetId: "ss-1",
+    signerId: "user-2",
+    requestedAt: 2000,
+    status: "signed",
+  },
+  {
+    id: "sr-3",
+    spreadsheetId: "ss-1",
+    signerId: "user-3",
+    requestedAt: 3000,
+    status: "rejected",
+  },
 ];
 
 describe("sign-spreadsheet-dashboard", () => {

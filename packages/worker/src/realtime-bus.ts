@@ -5,7 +5,7 @@ export class RealtimeBus {
 
   subscribe<TPayload = unknown>(
     channel: string,
-    listener: BusListener<TPayload>
+    listener: BusListener<TPayload>,
   ): () => void {
     const set = this.listeners.get(channel) ?? new Set<BusListener>();
     set.add(listener as BusListener);

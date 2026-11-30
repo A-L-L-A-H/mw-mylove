@@ -11,7 +11,9 @@ export class WidgetRegistry {
 
   public register(widget: WidgetDescriptor): void {
     if (!widget.runtimeVersion) {
-      throw new TypeError(`WIDGET_VERSION_REQUIRED: '${widget.name}' must declare runtimeVersion`);
+      throw new TypeError(
+        `WIDGET_VERSION_REQUIRED: '${widget.name}' must declare runtimeVersion`,
+      );
     }
     this.byName.set(widget.name, widget);
     for (const ft of widget.fieldTypes) {

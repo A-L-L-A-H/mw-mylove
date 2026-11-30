@@ -41,10 +41,16 @@ export function createRegistryGeneration(
   entries: ReadonlyMap<string, string>,
 ): RegistryGeneration {
   if (!Number.isInteger(generation) || generation < 1) {
-    throw new RollingDeployError("INVALID_GENERATION", "Generation must be a positive integer");
+    throw new RollingDeployError(
+      "INVALID_GENERATION",
+      "Generation must be a positive integer",
+    );
   }
   if (!Number.isInteger(schemaVersion) || schemaVersion < 1) {
-    throw new RollingDeployError("INVALID_GENERATION", "Schema version must be a positive integer");
+    throw new RollingDeployError(
+      "INVALID_GENERATION",
+      "Schema version must be a positive integer",
+    );
   }
 
   return {
@@ -66,7 +72,8 @@ export function validateGeneration(
     return {
       validated: false,
       smokePassed: false,
-      blockedReason: "Candidate generation must be newer than active generation",
+      blockedReason:
+        "Candidate generation must be newer than active generation",
     };
   }
 
@@ -77,8 +84,9 @@ export function validateGeneration(
     return {
       validated: false,
       smokePassed: false,
-      blockedReason:
-        `Incompatible workers: ${incompatibleWorkers.map((w) => w.workerId).join(", ")}`,
+      blockedReason: `Incompatible workers: ${incompatibleWorkers
+        .map((w) => w.workerId)
+        .join(", ")}`,
     };
   }
 
@@ -109,7 +117,10 @@ export function startRollout(
 
 export function completeRollout(state: RolloutState): RolloutState {
   if (state.candidateGeneration === null) {
-    throw new RollingDeployError("ROLLOUT_BLOCKED", "No candidate generation to promote");
+    throw new RollingDeployError(
+      "ROLLOUT_BLOCKED",
+      "No candidate generation to promote",
+    );
   }
   if (state.status !== "validating") {
     throw new RollingDeployError(
@@ -125,7 +136,10 @@ export function completeRollout(state: RolloutState): RolloutState {
   };
 }
 
-export function rollbackRollout(state: RolloutState, reason: string): RolloutState {
+export function rollbackRollout(
+  state: RolloutState,
+  reason: string,
+): RolloutState {
   return {
     activeGeneration: state.activeGeneration,
     candidateGeneration: null,

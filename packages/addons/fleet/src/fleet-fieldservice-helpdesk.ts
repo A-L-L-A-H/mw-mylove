@@ -120,7 +120,10 @@ export function linkTicketToWorksheet(
 ): HelpdeskTicket {
   const ticket = tickets.find((t) => t.id === ticketId);
   if (!ticket) {
-    throw new FleetFieldServiceHelpdeskError("TICKET_NOT_FOUND", `Ticket ${ticketId} not found`);
+    throw new FleetFieldServiceHelpdeskError(
+      "TICKET_NOT_FOUND",
+      `Ticket ${ticketId} not found`,
+    );
   }
 
   const worksheet = worksheets.find((w) => w.id === worksheetId);

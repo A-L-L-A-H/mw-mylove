@@ -78,10 +78,16 @@ describe("backup-drill", () => {
 
   it("object checksum is order-independent", () => {
     const storageA: ObjectStorageFixture = {
-      objects: new Map([["a", "1"], ["b", "2"]]),
+      objects: new Map([
+        ["a", "1"],
+        ["b", "2"],
+      ]),
     };
     const storageB: ObjectStorageFixture = {
-      objects: new Map([["b", "2"], ["a", "1"]]),
+      objects: new Map([
+        ["b", "2"],
+        ["a", "1"],
+      ]),
     };
 
     const snapshotA = createBackupSnapshot(database, storageA);

@@ -21,7 +21,9 @@ export function validateImportAction(req: ImportRequest): {
   readonly rowCount: number;
 } {
   if (!req.policy.allowImport) {
-    throw new Error(`IMPORT_FORBIDDEN: model '${req.model}' does not allow import`);
+    throw new Error(
+      `IMPORT_FORBIDDEN: model '${req.model}' does not allow import`,
+    );
   }
   return {
     ok: true,

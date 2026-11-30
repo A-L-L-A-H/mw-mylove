@@ -46,11 +46,16 @@ export function renderCalendarView(
 ): RenderedCalendarView {
   const dateStartField = input.descriptor.root.attrs.date_start;
   if (!dateStartField) {
-    throw new Error("CALENDAR_DATE_FIELD_REQUIRED: date_start attribute is required");
+    throw new Error(
+      "CALENDAR_DATE_FIELD_REQUIRED: date_start attribute is required",
+    );
   }
 
   const startMeta = input.fieldsMeta[dateStartField];
-  if (!startMeta || (startMeta.type !== "date" && startMeta.type !== "datetime")) {
+  if (
+    !startMeta ||
+    (startMeta.type !== "date" && startMeta.type !== "datetime")
+  ) {
     throw new Error(
       `CALENDAR_DATE_FIELD_INVALID: '${dateStartField}' is missing or not a date/datetime field`,
     );

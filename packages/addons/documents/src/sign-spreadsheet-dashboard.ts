@@ -1,7 +1,5 @@
 export type SignSpreadsheetDashboardErrorCode =
-  | "INVALID_SIGN_REQUEST"
-  | "EVIDENCE_LOG_SEALED"
-  | "REPORT_ACTION_UNAVAILABLE";
+  "INVALID_SIGN_REQUEST" | "EVIDENCE_LOG_SEALED" | "REPORT_ACTION_UNAVAILABLE";
 
 export class SignSpreadsheetDashboardError extends Error {
   readonly code: SignSpreadsheetDashboardErrorCode;
@@ -87,15 +85,17 @@ export function createDashboardCard(
     spreadsheetId,
     title: `Sign Dashboard: ${spreadsheetId}`,
     reportAction: () => {
-      const relevantEvidence = evidenceLogRef.filter(
-        (e) => signRequests.some((sr) => sr.id === e.signRequestId),
+      const relevantEvidence = evidenceLogRef.filter((e) =>
+        signRequests.some((sr) => sr.id === e.signRequestId),
       );
       return {
         spreadsheetId,
         totalRequests: signRequests.length,
         signedCount: signRequests.filter((sr) => sr.status === "signed").length,
-        pendingCount: signRequests.filter((sr) => sr.status === "pending").length,
-        rejectedCount: signRequests.filter((sr) => sr.status === "rejected").length,
+        pendingCount: signRequests.filter((sr) => sr.status === "pending")
+          .length,
+        rejectedCount: signRequests.filter((sr) => sr.status === "rejected")
+          .length,
         evidenceLog: relevantEvidence,
       };
     },

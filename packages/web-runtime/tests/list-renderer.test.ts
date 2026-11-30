@@ -10,7 +10,11 @@ const descriptor: ViewDescriptor = {
     attrs: { string: "Partners" },
     children: [
       { tag: "field", attrs: { name: "name" }, children: [] },
-      { tag: "field", attrs: { name: "email", string: "Work Email" }, children: [] },
+      {
+        tag: "field",
+        attrs: { name: "email", string: "Work Email" },
+        children: [],
+      },
     ],
   },
 };

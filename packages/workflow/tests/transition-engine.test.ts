@@ -5,7 +5,11 @@ import { TransitionError, applyTransition } from "../src/transition-engine";
 const machine = validateStateMachine({
   id: "order",
   initial: "draft",
-  states: [{ name: "draft" }, { name: "confirmed" }, { name: "paid", terminal: true }],
+  states: [
+    { name: "draft" },
+    { name: "confirmed" },
+    { name: "paid", terminal: true },
+  ],
   transitions: [
     { from: "draft", to: "confirmed", event: "confirm" },
     { from: "confirmed", to: "paid", event: "pay" },
@@ -26,7 +30,7 @@ describe("applyTransition", () => {
 
   it("throws INVALID_TRANSITION for disallowed event", () => {
     expect(() =>
-      applyTransition({ machine, currentState: "draft", event: "pay" })
+      applyTransition({ machine, currentState: "draft", event: "pay" }),
     ).toThrow(TransitionError);
   });
 
@@ -37,7 +41,7 @@ describe("applyTransition", () => {
         currentState: "draft",
         event: "confirm",
         guard: () => false,
-      })
+      }),
     ).toThrow(TransitionError);
   });
 });

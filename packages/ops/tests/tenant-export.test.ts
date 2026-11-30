@@ -62,14 +62,20 @@ describe("tenant-export", () => {
     const artifact = exportTenantRecords(records, "t1", SECRET);
     const tampered = { ...artifact, ciphertext: "invalid-ciphertext" };
 
-    expect(() => verifyExportChecksum(tampered, SECRET)).toThrow(TenantExportError);
+    expect(() => verifyExportChecksum(tampered, SECRET)).toThrow(
+      TenantExportError,
+    );
   });
 
   it("rejects empty tenant ID", () => {
-    expect(() => exportTenantRecords(records, "", SECRET)).toThrow(TenantExportError);
+    expect(() => exportTenantRecords(records, "", SECRET)).toThrow(
+      TenantExportError,
+    );
   });
 
   it("rejects empty secret", () => {
-    expect(() => exportTenantRecords(records, "t1", "")).toThrow(TenantExportError);
+    expect(() => exportTenantRecords(records, "t1", "")).toThrow(
+      TenantExportError,
+    );
   });
 });

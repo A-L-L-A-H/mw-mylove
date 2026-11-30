@@ -64,9 +64,9 @@ describe("qris adapter", () => {
   it("rejects a missing vault credential", () => {
     const emptyVault = createQrisCredentialVault(() => undefined);
 
-    expect(() =>
-      buildQrisPaymentPayload(request, config, emptyVault),
-    ).toThrow("QRIS_VAULT_CREDENTIAL_MISSING");
+    expect(() => buildQrisPaymentPayload(request, config, emptyVault)).toThrow(
+      "QRIS_VAULT_CREDENTIAL_MISSING",
+    );
   });
 
   it("requires effective-date ownership for the QR schema", () => {

@@ -18,15 +18,18 @@ export class RecursionGuard {
   run<TResult>(
     key: string,
     stack: readonly string[],
-    fn: (nextStack: readonly string[]) => TResult
+    fn: (nextStack: readonly string[]) => TResult,
   ): TResult {
     if (stack.includes(key)) {
-      throw new RecursionGuardError("CYCLE_DETECTED", `Cycle detected at '${key}'`);
+      throw new RecursionGuardError(
+        "CYCLE_DETECTED",
+        `Cycle detected at '${key}'`,
+      );
     }
     if (stack.length >= this.maxDepth) {
       throw new RecursionGuardError(
         "MAX_DEPTH_EXCEEDED",
-        `Max recursion depth ${String(this.maxDepth)} exceeded`
+        `Max recursion depth ${String(this.maxDepth)} exceeded`,
       );
     }
     return fn([...stack, key]);

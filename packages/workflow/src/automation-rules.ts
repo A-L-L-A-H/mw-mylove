@@ -8,7 +8,7 @@ export interface AutomationRule<TContext = unknown> {
 export function evaluateAutomationRules<TContext = unknown>(
   rules: readonly AutomationRule<TContext>[],
   event: string,
-  context: TContext
+  context: TContext,
 ): readonly string[] {
   const executed: string[] = [];
   for (const rule of rules) {

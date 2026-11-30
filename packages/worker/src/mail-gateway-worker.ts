@@ -18,7 +18,7 @@ export interface MailDeliveryResult {
 
 export async function processMailQueue(
   emails: readonly OutboundEmail[],
-  transport: MailTransport
+  transport: MailTransport,
 ): Promise<readonly MailDeliveryResult[]> {
   const results: MailDeliveryResult[] = [];
   for (const email of emails) {

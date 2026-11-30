@@ -19,7 +19,11 @@ describe("W5.5 form renderer", () => {
                 tag: "group",
                 attrs: { string: "Details" },
                 children: [
-                  { tag: "field", attrs: { name: "name", required: "1" }, children: [] },
+                  {
+                    tag: "field",
+                    attrs: { name: "name", required: "1" },
+                    children: [],
+                  },
                   { tag: "field", attrs: { name: "email" }, children: [] },
                 ],
               },
@@ -105,7 +109,9 @@ describe("W5.5 form renderer", () => {
       root: {
         tag: "form",
         attrs: {},
-        children: [{ tag: "button", attrs: { string: "No Action" }, children: [] }],
+        children: [
+          { tag: "button", attrs: { string: "No Action" }, children: [] },
+        ],
       },
     };
 

@@ -13,7 +13,11 @@ const descriptor: ViewDescriptor = {
     attrs: {},
     children: [
       { tag: "field", attrs: { name: "state", type: "row" }, children: [] },
-      { tag: "field", attrs: { name: "amount_total", type: "measure" }, children: [] },
+      {
+        tag: "field",
+        attrs: { name: "amount_total", type: "measure" },
+        children: [],
+      },
     ],
   },
 };
@@ -32,7 +36,9 @@ describe("W5.7 graph renderer", () => {
         expect(model).toBe("sale.order");
         expect(groupBy).toBe("state");
         expect(measures).toEqual(["amount_total"]);
-        return [{ groupKey: "sale", count: 3, aggregates: { amount_total: 450 } }];
+        return [
+          { groupKey: "sale", count: 3, aggregates: { amount_total: 450 } },
+        ];
       },
     });
 

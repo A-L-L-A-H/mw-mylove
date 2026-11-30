@@ -22,7 +22,7 @@ describe("product-template", () => {
         name: "T-Shirt",
         attributeNames: ["size", "color"],
         variants: [{ sku: "TS-M", attributes: { size: "M" } }],
-      })
+      }),
     ).toThrow(ProductTemplateError);
   });
 });

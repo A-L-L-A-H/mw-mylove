@@ -22,7 +22,7 @@ export interface TransactionContext<TRow, TPayload> {
 
 export interface OutboxStore<TRow, TPayload> {
   transaction<TResult>(
-    fn: (tx: TransactionContext<TRow, TPayload>) => TResult
+    fn: (tx: TransactionContext<TRow, TPayload>) => TResult,
   ): TResult;
 }
 
@@ -34,11 +34,14 @@ export interface WriteWithOutboxInput<TRow, TPayload> {
 }
 
 export function writeWithOutbox<TRow, TPayload>(
-  input: WriteWithOutboxInput<TRow, TPayload>
+  input: WriteWithOutboxInput<TRow, TPayload>,
 ): { row: TRow; event: OutboxEvent<TPayload> } {
   const { store, row, event, onBeforeCommit } = input;
   if (!event.id || !event.topic) {
-    throw new OutboxWriteError("INVALID_EVENT", "Outbox event requires id and topic");
+    throw new OutboxWriteError(
+      "INVALID_EVENT",
+      "Outbox event requires id and topic",
+    );
   }
 
   return store.transaction((tx) => {

@@ -7,7 +7,7 @@ export interface FieldChange {
 export function diffTrackedFields(
   before: Record<string, unknown>,
   after: Record<string, unknown>,
-  trackedFields: readonly string[]
+  trackedFields: readonly string[],
 ): readonly FieldChange[] {
   const changes: FieldChange[] = [];
   for (const field of trackedFields) {

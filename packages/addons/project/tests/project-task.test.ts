@@ -53,9 +53,9 @@ describe("project task", () => {
       projectId: "PRJ-1",
       stageId: "STAGE-BACKLOG",
     });
-    expect(() =>
-      moveTaskToStage(task, stages, "STAGE-OTHER"),
-    ).toThrow("TASK_STAGE_PROJECT_MISMATCH");
+    expect(() => moveTaskToStage(task, stages, "STAGE-OTHER")).toThrow(
+      "TASK_STAGE_PROJECT_MISMATCH",
+    );
   });
 
   it("subtask link uses parent field", () => {

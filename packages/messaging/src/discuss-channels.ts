@@ -29,6 +29,8 @@ export class DiscussChannelRegistry {
   }
 
   listForUser(userId: string): readonly DiscussChannel[] {
-    return [...this.channels.values()].filter((c) => c.memberIds.includes(userId));
+    return [...this.channels.values()].filter((c) =>
+      c.memberIds.includes(userId),
+    );
   }
 }

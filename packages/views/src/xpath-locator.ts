@@ -16,12 +16,19 @@ interface XPathStep {
   readonly attrValue?: string;
 }
 
-function parseStepSegment(segment: string, descendant: boolean, expr: string): XPathStep {
-  const predicateMatch = /^([a-zA-Z_*][a-zA-Z0-9_-]*)(?:\[@([a-zA-Z_][a-zA-Z0-9_-]*)=(?:'([^']*)'|"([^"]*)")\])?$/.exec(
-    segment,
-  );
+function parseStepSegment(
+  segment: string,
+  descendant: boolean,
+  expr: string,
+): XPathStep {
+  const predicateMatch =
+    /^([a-zA-Z_*][a-zA-Z0-9_-]*)(?:\[@([a-zA-Z_][a-zA-Z0-9_-]*)=(?:'([^']*)'|"([^"]*)")\])?$/.exec(
+      segment,
+    );
   if (!predicateMatch) {
-    throw new TypeError(`XPATH_INVALID: invalid step '${segment}' in '${expr}'`);
+    throw new TypeError(
+      `XPATH_INVALID: invalid step '${segment}' in '${expr}'`,
+    );
   }
 
   const tag = predicateMatch[1];
@@ -39,7 +46,9 @@ function parseStepSegment(segment: string, descendant: boolean, expr: string): X
 function parseXPath(expr: string): readonly XPathStep[] {
   const trimmed = expr.trim();
   if (!trimmed.startsWith("/")) {
-    throw new TypeError(`XPATH_INVALID: expression must start with '/' (${expr})`);
+    throw new TypeError(
+      `XPATH_INVALID: expression must start with '/' (${expr})`,
+    );
   }
 
   const steps: XPathStep[] = [];
@@ -53,7 +62,9 @@ function parseXPath(expr: string): readonly XPathStep[] {
     } else if (trimmed[index] === "/") {
       index += 1;
     } else {
-      throw new TypeError(`XPATH_INVALID: unexpected token at ${String(index)} in '${expr}'`);
+      throw new TypeError(
+        `XPATH_INVALID: unexpected token at ${String(index)} in '${expr}'`,
+      );
     }
 
     if (index >= trimmed.length) {
@@ -61,7 +72,8 @@ function parseXPath(expr: string): readonly XPathStep[] {
     }
 
     const nextSlash = trimmed.indexOf("/", index);
-    const segment = nextSlash === -1 ? trimmed.slice(index) : trimmed.slice(index, nextSlash);
+    const segment =
+      nextSlash === -1 ? trimmed.slice(index) : trimmed.slice(index, nextSlash);
     index = nextSlash === -1 ? trimmed.length : nextSlash;
     steps.push(parseStepSegment(segment, descendant, expr));
   }

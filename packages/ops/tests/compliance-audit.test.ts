@@ -54,8 +54,12 @@ describe("compliance audit", () => {
   it("validates edition scope for a capability", () => {
     const records = [auditAddonCompliance(addon, recordedAt)];
     expect(validateEditionScope(records, "read-data", "community")).toBe(true);
-    expect(validateEditionScope(records, "write-data", "enterprise")).toBe(true);
-    expect(validateEditionScope(records, "write-data", "community")).toBe(false);
+    expect(validateEditionScope(records, "write-data", "enterprise")).toBe(
+      true,
+    );
+    expect(validateEditionScope(records, "write-data", "community")).toBe(
+      false,
+    );
   });
 
   it("lists all dependencies across records", () => {
@@ -66,7 +70,12 @@ describe("compliance audit", () => {
   });
 
   it("finds unlicensed dependencies", () => {
-    const badDep = { name: "mystery", version: "1.0", license: "UNKNOWN", transitive: false };
+    const badDep = {
+      name: "mystery",
+      version: "1.0",
+      license: "UNKNOWN",
+      transitive: false,
+    };
     const record = recordDependencies(
       recordEditionScope(addon.addonId, capabilities, recordedAt),
       [...dependencies, badDep],

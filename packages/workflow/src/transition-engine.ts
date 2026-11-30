@@ -19,21 +19,21 @@ export interface TransitionRequest<TContext = unknown> {
 }
 
 export function applyTransition<TContext = unknown>(
-  req: TransitionRequest<TContext>
+  req: TransitionRequest<TContext>,
 ): string {
   const rule = req.machine.transitions.find(
-    (t) => t.from === req.currentState && t.event === req.event
+    (t) => t.from === req.currentState && t.event === req.event,
   );
   if (!rule) {
     throw new TransitionError(
       "INVALID_TRANSITION",
-      `No transition from '${req.currentState}' on event '${req.event}'`
+      `No transition from '${req.currentState}' on event '${req.event}'`,
     );
   }
   if (req.guard && !req.guard(req.context)) {
     throw new TransitionError(
       "GUARD_REJECTED",
-      `Guard rejected transition '${req.event}' from '${req.currentState}'`
+      `Guard rejected transition '${req.event}' from '${req.currentState}'`,
     );
   }
   return rule.to;

@@ -29,10 +29,13 @@ export class InboxDeduplicator {
 
   process<TPayload, TResult>(
     message: InboxMessage<TPayload>,
-    handler: (msg: InboxMessage<TPayload>) => TResult
+    handler: (msg: InboxMessage<TPayload>) => TResult,
   ): InboxDedupResult<TResult> {
     if (!message.eventId) {
-      throw new InboxDedupError("INVALID_EVENT_ID", "Inbox message requires eventId");
+      throw new InboxDedupError(
+        "INVALID_EVENT_ID",
+        "Inbox message requires eventId",
+      );
     }
     if (this.seenIds.has(message.eventId)) {
       return { processed: false, duplicate: true };

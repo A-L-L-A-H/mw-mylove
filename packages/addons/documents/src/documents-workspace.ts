@@ -83,7 +83,9 @@ export function createVersion(
     );
   }
 
-  const checksum = createHash("sha256").update(input.content, "utf8").digest("hex");
+  const checksum = createHash("sha256")
+    .update(input.content, "utf8")
+    .digest("hex");
 
   if (!checksum || checksum.length !== 64) {
     throw new DocumentsWorkspaceError(

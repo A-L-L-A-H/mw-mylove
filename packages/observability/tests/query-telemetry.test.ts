@@ -9,7 +9,12 @@ import {
 
 describe("query-telemetry", () => {
   it("records slow query trace with SQL time", () => {
-    const entry = recordQueryTrace("SELECT * FROM users WHERE id = ?", 250, ["secret-value"], 100);
+    const entry = recordQueryTrace(
+      "SELECT * FROM users WHERE id = ?",
+      250,
+      ["secret-value"],
+      100,
+    );
 
     expect(entry.sql).toBe("SELECT * FROM users WHERE id = ?");
     expect(entry.sqlTimeMs).toBe(250);
@@ -26,7 +31,10 @@ describe("query-telemetry", () => {
   });
 
   it("omits bound parameter values from telemetry entry", () => {
-    const entry = recordQueryTrace("SELECT * FROM users WHERE email = ?", 150, ["user@secret.com", 12345]);
+    const entry = recordQueryTrace("SELECT * FROM users WHERE email = ?", 150, [
+      "user@secret.com",
+      12345,
+    ]);
 
     const serialized = JSON.stringify(entry);
     expect(serialized).not.toContain("user@secret.com");
@@ -36,7 +44,9 @@ describe("query-telemetry", () => {
 
   it("redactTelemetry omits bound parameter values", () => {
     const entries = [
-      recordQueryTrace("SELECT * FROM accounts WHERE token = ?", 300, ["s3cr3t-token"]),
+      recordQueryTrace("SELECT * FROM accounts WHERE token = ?", 300, [
+        "s3cr3t-token",
+      ]),
     ];
 
     const redacted = redactTelemetry(entries);
@@ -74,6 +84,8 @@ describe("query-telemetry", () => {
   });
 
   it("rejects invalid slow threshold", () => {
-    expect(() => recordQueryTrace("SELECT 1", 100, [], 0)).toThrow(QueryTelemetryError);
+    expect(() => recordQueryTrace("SELECT 1", 100, [], 0)).toThrow(
+      QueryTelemetryError,
+    );
   });
 });

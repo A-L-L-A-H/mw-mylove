@@ -36,13 +36,13 @@ describe("POS session", () => {
   });
 
   it("rejects invalid session state and cashbox", () => {
-    expect(() =>
-      openPosSession({ ...openSession, state: "closed" }),
-    ).toThrow("POS_SESSION_NOT_OPEN");
+    expect(() => openPosSession({ ...openSession, state: "closed" })).toThrow(
+      "POS_SESSION_NOT_OPEN",
+    );
 
-    expect(() =>
-      openPosSession({ ...openSession, cashboxId: "  " }),
-    ).toThrow("POS_CASHBOX_REQUIRED");
+    expect(() => openPosSession({ ...openSession, cashboxId: "  " })).toThrow(
+      "POS_CASHBOX_REQUIRED",
+    );
 
     expect(() =>
       closePosSession({ ...openSession, state: "closed" }, 100, 0),

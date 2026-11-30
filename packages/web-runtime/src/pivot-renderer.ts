@@ -19,13 +19,21 @@ export interface PivotRenderInput {
 
 export interface RenderedPivotView {
   readonly model: string;
-  readonly rowHeaders: readonly { readonly name: string; readonly label: string }[];
+  readonly rowHeaders: readonly {
+    readonly name: string;
+    readonly label: string;
+  }[];
   readonly rows: readonly PivotGroupRow[];
 }
 
 export function renderPivotView(input: PivotRenderInput): RenderedPivotView {
   const rowFields = input.descriptor.root.children
-    .filter((n) => n.tag === "field" && n.attrs.type === "row" && typeof n.attrs.name === "string")
+    .filter(
+      (n) =>
+        n.tag === "field" &&
+        n.attrs.type === "row" &&
+        typeof n.attrs.name === "string",
+    )
     .map((n) => n.attrs.name ?? "");
 
   const rowHeaders = rowFields.map((name) => ({

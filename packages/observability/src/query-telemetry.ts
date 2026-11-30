@@ -1,7 +1,5 @@
 export type QueryTelemetryErrorCode =
-  | "INVALID_SQL"
-  | "INVALID_THRESHOLD"
-  | "SERIALIZATION_FAILED";
+  "INVALID_SQL" | "INVALID_THRESHOLD" | "SERIALIZATION_FAILED";
 
 export class QueryTelemetryError extends Error {
   readonly code: QueryTelemetryErrorCode;
@@ -45,18 +43,30 @@ export function recordQueryTrace(
   slowThresholdMs: number = 100,
 ): QueryTelemetryEntry {
   if (!sql.trim()) {
-    throw new QueryTelemetryError("INVALID_SQL", "SQL statement cannot be empty");
+    throw new QueryTelemetryError(
+      "INVALID_SQL",
+      "SQL statement cannot be empty",
+    );
   }
   if (sqlTimeMs < 0) {
-    throw new QueryTelemetryError("INVALID_THRESHOLD", "SQL time cannot be negative");
+    throw new QueryTelemetryError(
+      "INVALID_THRESHOLD",
+      "SQL time cannot be negative",
+    );
   }
   if (slowThresholdMs <= 0) {
-    throw new QueryTelemetryError("INVALID_THRESHOLD", "Slow threshold must be positive");
+    throw new QueryTelemetryError(
+      "INVALID_THRESHOLD",
+      "Slow threshold must be positive",
+    );
   }
 
   const serialized = JSON.stringify(params);
   if (!serialized) {
-    throw new QueryTelemetryError("SERIALIZATION_FAILED", "Cannot serialize parameters");
+    throw new QueryTelemetryError(
+      "SERIALIZATION_FAILED",
+      "Cannot serialize parameters",
+    );
   }
 
   return {
@@ -92,7 +102,9 @@ export function summarizeTelemetry(
   };
 }
 
-export function redactTelemetry(entries: readonly QueryTelemetryEntry[]): string {
+export function redactTelemetry(
+  entries: readonly QueryTelemetryEntry[],
+): string {
   return JSON.stringify(
     entries.map((e) => ({
       traceId: e.traceId,

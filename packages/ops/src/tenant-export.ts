@@ -1,9 +1,12 @@
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHash,
+  randomBytes,
+} from "node:crypto";
 
 export type TenantExportErrorCode =
-  | "INVALID_TENANT"
-  | "INVALID_KEY"
-  | "ENCRYPTION_FAILED";
+  "INVALID_TENANT" | "INVALID_KEY" | "ENCRYPTION_FAILED";
 
 export class TenantExportError extends Error {
   readonly code: TenantExportErrorCode;
@@ -91,12 +94,21 @@ export function decryptTenantExport(
     ]);
     return JSON.parse(decrypted.toString("utf8")) as TenantRecord[];
   } catch {
-    throw new TenantExportError("ENCRYPTION_FAILED", "Failed to decrypt tenant export");
+    throw new TenantExportError(
+      "ENCRYPTION_FAILED",
+      "Failed to decrypt tenant export",
+    );
   }
 }
 
-export function verifyExportChecksum(artifact: EncryptedExportArtifact, secret: string): boolean {
+export function verifyExportChecksum(
+  artifact: EncryptedExportArtifact,
+  secret: string,
+): boolean {
   const records = decryptTenantExport(artifact, secret);
   const plaintext = JSON.stringify(records);
-  return createHash("sha256").update(plaintext, "utf8").digest("hex") === artifact.checksum;
+  return (
+    createHash("sha256").update(plaintext, "utf8").digest("hex") ===
+    artifact.checksum
+  );
 }

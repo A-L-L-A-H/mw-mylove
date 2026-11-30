@@ -1,5 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import { EmailTemplateError, renderEmailTemplate } from "../src/email-templates";
+import {
+  EmailTemplateError,
+  renderEmailTemplate,
+} from "../src/email-templates";
 
 describe("renderEmailTemplate", () => {
   it("interpolates subject and body variables", () => {
@@ -9,7 +12,7 @@ describe("renderEmailTemplate", () => {
         subject: "Hello {{name}}",
         body: "Order {{orderId}} is ready.",
       },
-      { name: "Alice", orderId: "SO-10" }
+      { name: "Alice", orderId: "SO-10" },
     );
     expect(rendered).toEqual({
       subject: "Hello Alice",
@@ -19,7 +22,7 @@ describe("renderEmailTemplate", () => {
 
   it("throws MISSING_VARIABLE when a placeholder has no value", () => {
     expect(() =>
-      renderEmailTemplate({ id: "t", subject: "Hi {{name}}", body: "" }, {})
+      renderEmailTemplate({ id: "t", subject: "Hi {{name}}", body: "" }, {}),
     ).toThrow(EmailTemplateError);
   });
 });

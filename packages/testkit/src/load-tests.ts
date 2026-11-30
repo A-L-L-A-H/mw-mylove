@@ -1,7 +1,5 @@
 export type LoadTestErrorCode =
-  | "INVALID_DURATION"
-  | "INVALID_CONCURRENCY"
-  | "MEASUREMENT_FAILED";
+  "INVALID_DURATION" | "INVALID_CONCURRENCY" | "MEASUREMENT_FAILED";
 
 export class LoadTestError extends Error {
   readonly code: LoadTestErrorCode;
@@ -40,7 +38,10 @@ export async function runLoadTest<T>(
     throw new LoadTestError("INVALID_DURATION", "Duration must be positive");
   }
   if (config.concurrency <= 0) {
-    throw new LoadTestError("INVALID_CONCURRENCY", "Concurrency must be positive");
+    throw new LoadTestError(
+      "INVALID_CONCURRENCY",
+      "Concurrency must be positive",
+    );
   }
 
   const warmupMs = config.warmupMs ?? 100;
@@ -82,11 +83,15 @@ export async function runLoadTest<T>(
   await Promise.all(workers);
 
   if (latencies.length === 0) {
-    throw new LoadTestError("MEASUREMENT_FAILED", "No successful iterations recorded");
+    throw new LoadTestError(
+      "MEASUREMENT_FAILED",
+      "No successful iterations recorded",
+    );
   }
 
   latencies.sort((a, b) => a - b);
-  const percentile = (p: number) => latencies[Math.floor(latencies.length * p / 100)];
+  const percentile = (p: number) =>
+    latencies[Math.floor((latencies.length * p) / 100)];
 
   return {
     name: config.name,
@@ -101,7 +106,10 @@ export async function runLoadTest<T>(
   };
 }
 
-export function assertP95UnderThreshold(result: LoadTestResult, thresholdMs: number): void {
+export function assertP95UnderThreshold(
+  result: LoadTestResult,
+  thresholdMs: number,
+): void {
   if (result.p95 > thresholdMs) {
     throw new LoadTestError(
       "MEASUREMENT_FAILED",
@@ -111,7 +119,10 @@ export function assertP95UnderThreshold(result: LoadTestResult, thresholdMs: num
 }
 
 export function createListPageFixture(itemCount: number): readonly unknown[] {
-  return Array.from({ length: itemCount }, (_, i) => ({ id: `item-${String(i)}`, value: i }));
+  return Array.from({ length: itemCount }, (_, i) => ({
+    id: `item-${String(i)}`,
+    value: i,
+  }));
 }
 
 export function createCrudFixture(): {

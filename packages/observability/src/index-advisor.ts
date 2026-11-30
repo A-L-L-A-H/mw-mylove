@@ -1,7 +1,5 @@
 export type IndexAdvisorErrorCode =
-  | "INVALID_SQL"
-  | "INVALID_TELEMETRY"
-  | "INDEX_CREATION_FORBIDDEN";
+  "INVALID_SQL" | "INVALID_TELEMETRY" | "INDEX_CREATION_FORBIDDEN";
 
 export class IndexAdvisorError extends Error {
   readonly code: IndexAdvisorErrorCode;
@@ -30,7 +28,8 @@ export interface IndexCandidate {
 }
 
 const FROM_PATTERN = /\bfrom\s+([a-z_][a-z0-9_]*)/i;
-const WHERE_PATTERN = /\bwhere\s+([a-z_][a-z0-9_]*)\s*(?:=|>|<|>=|<=|like|in\b)/i;
+const WHERE_PATTERN =
+  /\bwhere\s+([a-z_][a-z0-9_]*)\s*(?:=|>|<|>=|<=|like|in\b)/i;
 
 export function suggestIndexCandidates(
   telemetry: readonly AdvisorTelemetry[],
@@ -49,10 +48,16 @@ export function suggestIndexCandidates(
 
   for (const entry of slowEntries) {
     if (!entry.sql.trim()) {
-      throw new IndexAdvisorError("INVALID_SQL", "SQL statement cannot be empty");
+      throw new IndexAdvisorError(
+        "INVALID_SQL",
+        "SQL statement cannot be empty",
+      );
     }
     if (entry.sqlTimeMs < 0) {
-      throw new IndexAdvisorError("INVALID_TELEMETRY", "SQL time cannot be negative");
+      throw new IndexAdvisorError(
+        "INVALID_TELEMETRY",
+        "SQL time cannot be negative",
+      );
     }
 
     const tableMatch = entry.sql.match(FROM_PATTERN);

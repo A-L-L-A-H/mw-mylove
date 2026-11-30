@@ -11,14 +11,14 @@ describe("InboxDeduplicator", () => {
       () => {
         count += 1;
         return "ok";
-      }
+      },
     );
     const second = dedup.process(
       { eventId: "evt-1", topic: "order.paid", payload: { id: "1" } },
       () => {
         count += 1;
         return "ok";
-      }
+      },
     );
 
     expect(first).toEqual({ processed: true, duplicate: false, result: "ok" });
@@ -30,7 +30,7 @@ describe("InboxDeduplicator", () => {
   it("throws INVALID_EVENT_ID when eventId is empty", () => {
     const dedup = new InboxDeduplicator();
     expect(() =>
-      dedup.process({ eventId: "", topic: "x", payload: {} }, () => "ok")
+      dedup.process({ eventId: "", topic: "x", payload: {} }, () => "ok"),
     ).toThrow(InboxDedupError);
   });
 });

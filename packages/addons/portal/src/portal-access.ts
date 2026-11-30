@@ -1,9 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export type PortalAccessErrorCode =
-  | "INVALID_TOKEN"
-  | "TOKEN_EXPIRED"
-  | "INVALID_TTL";
+  "INVALID_TOKEN" | "TOKEN_EXPIRED" | "INVALID_TTL";
 
 export class PortalAccessError extends Error {
   readonly code: PortalAccessErrorCode;
@@ -58,7 +56,11 @@ export function issuePortalToken(
   return `${encodedPayload}.${signature}`;
 }
 
-function assertValidSignature(encodedPayload: string, signature: string, secret: string): void {
+function assertValidSignature(
+  encodedPayload: string,
+  signature: string,
+  secret: string,
+): void {
   const expectedSignature = createHmac("sha256", secret)
     .update(encodedPayload)
     .digest("base64url");
@@ -68,19 +70,30 @@ function assertValidSignature(encodedPayload: string, signature: string, secret:
     suppliedSignature.length !== validSignature.length ||
     !timingSafeEqual(suppliedSignature, validSignature)
   ) {
-    throw new PortalAccessError("INVALID_TOKEN", "Invalid portal token signature");
+    throw new PortalAccessError(
+      "INVALID_TOKEN",
+      "Invalid portal token signature",
+    );
   }
 }
 
 function parseTokenPayload(encodedPayload: string): PortalTokenPayload {
   let decoded: unknown;
   try {
-    decoded = JSON.parse(Buffer.from(encodedPayload, "base64url").toString("utf8"));
+    decoded = JSON.parse(
+      Buffer.from(encodedPayload, "base64url").toString("utf8"),
+    );
   } catch {
-    throw new PortalAccessError("INVALID_TOKEN", "Invalid portal token payload");
+    throw new PortalAccessError(
+      "INVALID_TOKEN",
+      "Invalid portal token payload",
+    );
   }
   if (typeof decoded !== "object" || decoded === null) {
-    throw new PortalAccessError("INVALID_TOKEN", "Invalid portal token payload");
+    throw new PortalAccessError(
+      "INVALID_TOKEN",
+      "Invalid portal token payload",
+    );
   }
 
   const payload = decoded as Partial<PortalTokenPayload>;
@@ -90,7 +103,10 @@ function parseTokenPayload(encodedPayload: string): PortalTokenPayload {
     typeof payload.expiresAt !== "number" ||
     !Number.isFinite(payload.expiresAt)
   ) {
-    throw new PortalAccessError("INVALID_TOKEN", "Invalid portal token payload");
+    throw new PortalAccessError(
+      "INVALID_TOKEN",
+      "Invalid portal token payload",
+    );
   }
   return { userId: payload.userId, expiresAt: payload.expiresAt };
 }

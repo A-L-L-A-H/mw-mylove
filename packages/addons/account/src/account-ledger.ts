@@ -42,7 +42,8 @@ export function assertMoveBalanced(move: JournalMove): {
     );
   }
   const invalid = move.entries.find(
-    (entry) => entry.debit < 0 || entry.credit < 0 || entry.debit === entry.credit,
+    (entry) =>
+      entry.debit < 0 || entry.credit < 0 || entry.debit === entry.credit,
   );
   if (invalid) {
     throw new Error(
@@ -67,10 +68,7 @@ export function assertMoveBalanced(move: JournalMove): {
   return { totalDebit, totalCredit };
 }
 
-export function postMove(
-  move: JournalMove,
-  lock: PeriodLock,
-): PostedMove {
+export function postMove(move: JournalMove, lock: PeriodLock): PostedMove {
   const totals = assertMoveBalanced(move);
   if (move.postedOn <= lock.lockedThrough) {
     throw new Error(

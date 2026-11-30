@@ -31,9 +31,7 @@ export function linkEmployeeUserDepartment(
     (candidate) => candidate.id === employee.departmentId,
   );
   if (department === undefined) {
-    throw new Error(
-      `EMPLOYEE_DEPARTMENT_UNKNOWN: '${employee.departmentId}'`,
-    );
+    throw new Error(`EMPLOYEE_DEPARTMENT_UNKNOWN: '${employee.departmentId}'`);
   }
   if (employee.userId.trim().length === 0) {
     throw new Error(`EMPLOYEE_USER_REQUIRED: '${employee.id}'`);
@@ -60,9 +58,7 @@ export function resolveManagerChain(
     }
     const manager = byId.get(cursor.managerId);
     if (manager === undefined) {
-      throw new Error(
-        `EMPLOYEE_MANAGER_UNKNOWN: '${cursor.managerId}'`,
-      );
+      throw new Error(`EMPLOYEE_MANAGER_UNKNOWN: '${cursor.managerId}'`);
     }
     trail.add(manager.id);
     managers.push(manager.id);

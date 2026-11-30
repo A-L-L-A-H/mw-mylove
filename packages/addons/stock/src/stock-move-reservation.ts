@@ -108,9 +108,7 @@ export class StockReservationLedger {
 
   private assertQty(productId: string, qty: number): void {
     if (!Number.isInteger(qty) || qty <= 0) {
-      throw new Error(
-        `RESERVE_QTY_INVALID: '${productId}' qty ${String(qty)}`,
-      );
+      throw new Error(`RESERVE_QTY_INVALID: '${productId}' qty ${String(qty)}`);
     }
   }
 

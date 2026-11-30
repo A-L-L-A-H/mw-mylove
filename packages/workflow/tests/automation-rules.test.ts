@@ -20,7 +20,7 @@ describe("evaluateAutomationRules", () => {
         },
       ],
       "order.created",
-      { total: 250 }
+      { total: 250 },
     );
 
     expect(executed).toEqual(["r-1"]);

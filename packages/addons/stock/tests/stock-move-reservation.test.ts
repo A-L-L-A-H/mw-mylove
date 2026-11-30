@@ -57,18 +57,14 @@ describe("stock move reservation", () => {
     const ledger = seededLedger();
     ledger.reserve("PROD-A", 5);
 
-    expect(() => ledger.release("PROD-A", 6)).toThrow(
-      "RESERVE_RELEASE_EXCESS",
-    );
+    expect(() => ledger.release("PROD-A", 6)).toThrow("RESERVE_RELEASE_EXCESS");
   });
 
   it("rejects invalid quantities and unknown products", () => {
     const ledger = seededLedger();
 
     expect(() => ledger.reserve("PROD-A", 0)).toThrow("RESERVE_QTY_INVALID");
-    expect(() => ledger.reserve("PROD-A", 2.5)).toThrow(
-      "RESERVE_QTY_INVALID",
-    );
+    expect(() => ledger.reserve("PROD-A", 2.5)).toThrow("RESERVE_QTY_INVALID");
     expect(() => ledger.reserve("PROD-GHOST", 1)).toThrow(
       "RESERVE_UNKNOWN_PRODUCT",
     );

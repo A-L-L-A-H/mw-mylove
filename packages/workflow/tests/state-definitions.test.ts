@@ -33,7 +33,7 @@ describe("state-definitions", () => {
         initial: "none",
         states: [{ name: "draft" }],
         transitions: [],
-      })
+      }),
     ).toThrow(StateDefinitionError);
   });
 });

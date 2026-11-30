@@ -126,7 +126,12 @@ describe("fleet-fieldservice-helpdesk", () => {
       createdAt: 2000,
     };
 
-    const updated = linkTicketToWorksheet([ticket], [worksheet], "tk-1", "ws-1");
+    const updated = linkTicketToWorksheet(
+      [ticket],
+      [worksheet],
+      "tk-1",
+      "ws-1",
+    );
 
     expect(updated.worksheetId).toBe("ws-1");
     expect(updated.status).toBe("in_progress");
@@ -154,9 +159,9 @@ describe("fleet-fieldservice-helpdesk", () => {
       createdAt: 2000,
     };
 
-    expect(() => linkTicketToWorksheet([ticket], [worksheet], "tk-1", "ws-1")).toThrow(
-      FleetFieldServiceHelpdeskError,
-    );
+    expect(() =>
+      linkTicketToWorksheet([ticket], [worksheet], "tk-1", "ws-1"),
+    ).toThrow(FleetFieldServiceHelpdeskError);
   });
 
   it("rejects linking non-existent ticket", () => {
@@ -169,15 +174,29 @@ describe("fleet-fieldservice-helpdesk", () => {
       createdAt: 2000,
     };
 
-    expect(() => linkTicketToWorksheet([], [worksheet], "tk-999", "ws-1")).toThrow(
-      FleetFieldServiceHelpdeskError,
-    );
+    expect(() =>
+      linkTicketToWorksheet([], [worksheet], "tk-999", "ws-1"),
+    ).toThrow(FleetFieldServiceHelpdeskError);
   });
 
   it("gets worksheet for ticket", () => {
     const worksheets: readonly FieldServiceWorksheet[] = [
-      { id: "ws-1", ticketId: "tk-1", vehicleId: "veh-1", technicianId: "tech-1", tasks: ["A"], createdAt: 1000 },
-      { id: "ws-2", ticketId: "tk-2", vehicleId: "veh-2", technicianId: "tech-2", tasks: ["B"], createdAt: 2000 },
+      {
+        id: "ws-1",
+        ticketId: "tk-1",
+        vehicleId: "veh-1",
+        technicianId: "tech-1",
+        tasks: ["A"],
+        createdAt: 1000,
+      },
+      {
+        id: "ws-2",
+        ticketId: "tk-2",
+        vehicleId: "veh-2",
+        technicianId: "tech-2",
+        tasks: ["B"],
+        createdAt: 2000,
+      },
     ];
 
     const found = getWorksheetForTicket(worksheets, "tk-1");

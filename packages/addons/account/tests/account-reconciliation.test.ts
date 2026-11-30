@@ -40,9 +40,7 @@ describe("reconciliation", () => {
   it("rejects already matched and non-positive items", () => {
     expect(() =>
       reconcileOpenItems(
-        [
-          { id: "INV-1", direction: "debit", amount: 10, state: "matched" },
-        ],
+        [{ id: "INV-1", direction: "debit", amount: 10, state: "matched" }],
         { total: 10 },
       ),
     ).toThrow("RECON_ITEM_NOT_OPEN");

@@ -9,6 +9,8 @@ describe("RecursionGuard", () => {
     expect(out).toBe("ok");
 
     expect(() => guard.run("a", ["a"], () => "x")).toThrow(RecursionGuardError);
-    expect(() => guard.run("c", ["a", "b"], () => "x")).toThrow(RecursionGuardError);
+    expect(() => guard.run("c", ["a", "b"], () => "x")).toThrow(
+      RecursionGuardError,
+    );
   });
 });

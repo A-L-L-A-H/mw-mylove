@@ -1,7 +1,5 @@
 export type WorkerCompatErrorCode =
-  | "INVALID_PIN"
-  | "INCOMPATIBLE_SCHEMA"
-  | "JOB_NOT_PAUSABLE";
+  "INVALID_PIN" | "INCOMPATIBLE_SCHEMA" | "JOB_NOT_PAUSABLE";
 
 export class WorkerCompatError extends Error {
   readonly code: WorkerCompatErrorCode;
@@ -42,10 +40,16 @@ export function pinWorkerGeneration(
     throw new WorkerCompatError("INVALID_PIN", "Worker ID is required");
   }
   if (!Number.isInteger(generation) || generation < 1) {
-    throw new WorkerCompatError("INVALID_PIN", "Pinned generation must be a positive integer");
+    throw new WorkerCompatError(
+      "INVALID_PIN",
+      "Pinned generation must be a positive integer",
+    );
   }
   if (supportedSchemaVersions.length === 0) {
-    throw new WorkerCompatError("INVALID_PIN", "Worker must support at least one schema version");
+    throw new WorkerCompatError(
+      "INVALID_PIN",
+      "Worker must support at least one schema version",
+    );
   }
 
   return {
@@ -64,8 +68,9 @@ export function resolveGenerationForWorker(
     return {
       canServe: false,
       generation: pin.pinnedGeneration,
-      reason:
-        `Worker ${pin.workerId} does not support schema version ${String(registry.schemaVersion)}`,
+      reason: `Worker ${pin.workerId} does not support schema version ${String(
+        registry.schemaVersion,
+      )}`,
     };
   }
 
@@ -82,7 +87,8 @@ export function pauseIncompatibleJobs(
 ): readonly WorkerJob[] {
   if (!pin.supportedSchemaVersions.includes(registry.schemaVersion)) {
     return jobs.map((job) =>
-      job.workerId === pin.workerId && (job.status === "queued" || job.status === "running")
+      job.workerId === pin.workerId &&
+      (job.status === "queued" || job.status === "running")
         ? { ...job, status: "paused" as const }
         : job,
     );
@@ -99,7 +105,8 @@ export function assertNoIncompatibleJobs(
   if (!pin.supportedSchemaVersions.includes(registry.schemaVersion)) {
     const active = jobs.filter(
       (job) =>
-        job.workerId === pin.workerId && (job.status === "queued" || job.status === "running"),
+        job.workerId === pin.workerId &&
+        (job.status === "queued" || job.status === "running"),
     );
     if (active.length > 0) {
       throw new WorkerCompatError(

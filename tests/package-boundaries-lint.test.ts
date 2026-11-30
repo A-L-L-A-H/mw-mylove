@@ -38,15 +38,23 @@ async function hasBoundaryError(
 describe("Package boundaries lint rule", () => {
   const timeout = 20_000;
 
-  test("rejects kernel import from addon", async () => {
-    expect(await hasBoundaryError("@mw/auth", "packages/ui/src/index.ts")).toBe(
-      true,
-    );
-  }, timeout);
+  test(
+    "rejects kernel import from addon",
+    async () => {
+      expect(
+        await hasBoundaryError("@mw/auth", "packages/ui/src/index.ts"),
+      ).toBe(true);
+    },
+    timeout,
+  );
 
-  test("passes on kernel source importing kernel", async () => {
-    expect(
-      await hasBoundaryError("@mw/auth", "packages/portal/src/index.ts"),
-    ).toBe(false);
-  }, timeout);
+  test(
+    "passes on kernel source importing kernel",
+    async () => {
+      expect(
+        await hasBoundaryError("@mw/auth", "packages/portal/src/index.ts"),
+      ).toBe(false);
+    },
+    timeout,
+  );
 });

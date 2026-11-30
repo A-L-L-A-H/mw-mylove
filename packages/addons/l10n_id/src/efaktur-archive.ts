@@ -63,8 +63,13 @@ function freezeRecord(record: EfakturArchiveRecord): EfakturArchiveRecord {
   return Object.freeze(record);
 }
 
-function freezeArchive(records: readonly EfakturArchiveRecord[]): EfakturArchive {
-  return Object.freeze({ kind: "efaktur.archive", records: Object.freeze([...records]) });
+function freezeArchive(
+  records: readonly EfakturArchiveRecord[],
+): EfakturArchive {
+  return Object.freeze({
+    kind: "efaktur.archive",
+    records: Object.freeze([...records]),
+  });
 }
 
 export function createEfakturArchive(): EfakturArchive {
@@ -76,7 +81,9 @@ export function archiveGeneratedEfaktur(
   write: EfakturArchiveWrite,
 ): EfakturArchive {
   assertSchema(write.schema);
-  const current = archive.records.find((row) => row.documentId === write.documentId);
+  const current = archive.records.find(
+    (row) => row.documentId === write.documentId,
+  );
   if (current !== undefined) {
     if (current.checksum !== checksumOf(write.content)) {
       throw new Error("EFACTUR_ARCHIVE_IMMUTABLE");
@@ -101,7 +108,9 @@ export function recordEfakturRedownload(
   checksum: EfakturArchiveChecksum,
   requestedAt: string,
 ): EfakturArchive {
-  const index = archive.records.findIndex((row) => row.documentId === documentId);
+  const index = archive.records.findIndex(
+    (row) => row.documentId === documentId,
+  );
   const current = archive.records[index];
   if (index === -1 || current === undefined) {
     throw new Error("EFACTUR_ARCHIVE_NOT_FOUND");

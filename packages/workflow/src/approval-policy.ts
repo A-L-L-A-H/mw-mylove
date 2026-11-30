@@ -17,10 +17,13 @@ export interface ApprovalRule {
 
 export function evaluateApprovalPolicy(
   rules: readonly ApprovalRule[],
-  amount: number
+  amount: number,
 ): ApprovalRule | null {
   if (amount < 0) {
-    throw new ApprovalPolicyError("INVALID_THRESHOLD", "Amount cannot be negative");
+    throw new ApprovalPolicyError(
+      "INVALID_THRESHOLD",
+      "Amount cannot be negative",
+    );
   }
   const matching = rules
     .filter((r) => amount >= r.minAmount)
@@ -28,7 +31,12 @@ export function evaluateApprovalPolicy(
   return matching[0] ?? null;
 }
 
-export function isQuorumMet(rule: ApprovalRule, approverRoles: readonly string[]): boolean {
-  const eligibleCount = approverRoles.filter((role) => rule.roles.includes(role)).length;
+export function isQuorumMet(
+  rule: ApprovalRule,
+  approverRoles: readonly string[],
+): boolean {
+  const eligibleCount = approverRoles.filter((role) =>
+    rule.roles.includes(role),
+  ).length;
   return eligibleCount >= rule.requiredApprovers;
 }

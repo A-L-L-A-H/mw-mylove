@@ -65,7 +65,7 @@ function expectedXml(): string {
     "  <invoiceDate>2024-06-01</invoiceDate>",
     '  <seller npwp="012345678901000">Seller &amp; Co &lt;&quot;T&quot;</seller>',
     '  <buyer npwp="023456789012000">PT Pembeli</buyer>',
-    "  <line productCode=\"EFC-PROD-1\" uomCode=\"KGM\" quantity=\"2\" " +
+    '  <line productCode="EFC-PROD-1" uomCode="KGM" quantity="2" ' +
       'unitPrice="100" taxRate="0.11" />',
     "  <taxTotal>22</taxTotal>",
     "  <grandTotal>222</grandTotal>",

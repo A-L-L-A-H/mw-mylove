@@ -8,6 +8,9 @@ export function computeBackoffMs(attempt: number, policy: RetryPolicy): number {
   return policy.baseDelayMs * 2 ** (safeAttempt - 1);
 }
 
-export function shouldRetryWebhook(attempt: number, policy: RetryPolicy): boolean {
+export function shouldRetryWebhook(
+  attempt: number,
+  policy: RetryPolicy,
+): boolean {
   return attempt < policy.maxAttempts;
 }

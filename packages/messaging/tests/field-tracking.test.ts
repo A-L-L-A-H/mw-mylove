@@ -6,8 +6,10 @@ describe("diffTrackedFields", () => {
     const changes = diffTrackedFields(
       { status: "draft", amount: 100, notes: "a" },
       { status: "posted", amount: 100, notes: "b" },
-      ["status", "amount"]
+      ["status", "amount"],
     );
-    expect(changes).toEqual([{ field: "status", before: "draft", after: "posted" }]);
+    expect(changes).toEqual([
+      { field: "status", before: "draft", after: "posted" },
+    ]);
   });
 });

@@ -1,8 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import {
-  validateNik,
-  validateNpwp,
-} from "../src/partner-id-validation";
+import { validateNik, validateNpwp } from "../src/partner-id-validation";
 
 describe("Indonesia partner ID validation", () => {
   it("NPWP format validated", () => {

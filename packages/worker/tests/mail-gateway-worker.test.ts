@@ -15,7 +15,7 @@ describe("processMailQueue", () => {
           }
           return { messageId: `msg-${email.id}` };
         },
-      }
+      },
     );
 
     expect(results).toEqual([

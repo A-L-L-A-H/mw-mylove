@@ -16,14 +16,14 @@ export interface EmailTemplate {
 
 export function renderEmailTemplate(
   template: EmailTemplate,
-  variables: Record<string, string>
+  variables: Record<string, string>,
 ): { subject: string; body: string } {
   const replace = (input: string) =>
     input.replaceAll(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, key: string) => {
       if (!(key in variables)) {
         throw new EmailTemplateError(
           "MISSING_VARIABLE",
-          `Missing template variable '${key}'`
+          `Missing template variable '${key}'`,
         );
       }
       return variables[key] ?? "";

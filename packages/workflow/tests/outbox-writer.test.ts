@@ -86,7 +86,7 @@ describe("writeWithOutbox", () => {
           visibleBeforeCommit = outboxEvents.length;
           throw new OutboxWriteError("TX_FAILED", "Simulated failure");
         },
-      })
+      }),
     ).toThrow(OutboxWriteError);
 
     expect(visibleBeforeCommit).toBe(0);

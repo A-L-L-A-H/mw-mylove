@@ -8,12 +8,30 @@ import {
 } from "../src/license-audit";
 
 const validAddons = [
-  { addonId: "core", name: "Core", license: "MIT", edition: "community" as const, provenanceHash: "abc" },
-  { addonId: "enterprise", name: "Enterprise", license: "Apache-2.0", edition: "enterprise" as const, provenanceHash: "def" },
+  {
+    addonId: "core",
+    name: "Core",
+    license: "MIT",
+    edition: "community" as const,
+    provenanceHash: "abc",
+  },
+  {
+    addonId: "enterprise",
+    name: "Enterprise",
+    license: "Apache-2.0",
+    edition: "enterprise" as const,
+    provenanceHash: "def",
+  },
 ];
 
 const unknownLicenseAddons = [
-  { addonId: "risky", name: "Risky", license: "Custom-Proprietary", edition: "community" as const, provenanceHash: "ghi" },
+  {
+    addonId: "risky",
+    name: "Risky",
+    license: "Custom-Proprietary",
+    edition: "community" as const,
+    provenanceHash: "ghi",
+  },
 ];
 
 const reviewedAt = "2026-11-30T00:00:00.000Z";
@@ -52,7 +70,9 @@ describe("license audit", () => {
   it("blocks production install when unknown license present", () => {
     const mixed = [...validAddons, unknownLicenseAddons[0]];
     const records = auditAddonLicenses(mixed, reviewedAt);
-    expect(() => assertProductionInstallAllowed(records)).toThrow(LicenseAuditError);
+    expect(() => assertProductionInstallAllowed(records)).toThrow(
+      LicenseAuditError,
+    );
     expect(() => assertProductionInstallAllowed(records)).toThrow(
       "production install blocked: unknown license for risky",
     );

@@ -10,7 +10,12 @@ import {
 describe("index-advisor", () => {
   it("emits index candidate from slow telemetry", () => {
     const telemetry: readonly AdvisorTelemetry[] = [
-      { sql: "SELECT * FROM users WHERE email = ?", sqlTimeMs: 500, slow: true, paramCount: 1 },
+      {
+        sql: "SELECT * FROM users WHERE email = ?",
+        sqlTimeMs: 500,
+        slow: true,
+        paramCount: 1,
+      },
     ];
 
     const candidates = suggestIndexCandidates(telemetry);
@@ -25,7 +30,12 @@ describe("index-advisor", () => {
 
   it("does not emit candidates for fast telemetry", () => {
     const telemetry: readonly AdvisorTelemetry[] = [
-      { sql: "SELECT * FROM users WHERE email = ?", sqlTimeMs: 10, slow: false, paramCount: 1 },
+      {
+        sql: "SELECT * FROM users WHERE email = ?",
+        sqlTimeMs: 10,
+        slow: false,
+        paramCount: 1,
+      },
     ];
 
     const candidates = suggestIndexCandidates(telemetry);
@@ -34,8 +44,18 @@ describe("index-advisor", () => {
 
   it("deduplicates candidates for same table.column", () => {
     const telemetry: readonly AdvisorTelemetry[] = [
-      { sql: "SELECT * FROM users WHERE email = ?", sqlTimeMs: 500, slow: true, paramCount: 1 },
-      { sql: "SELECT id FROM users WHERE email LIKE ?", sqlTimeMs: 400, slow: true, paramCount: 1 },
+      {
+        sql: "SELECT * FROM users WHERE email = ?",
+        sqlTimeMs: 500,
+        slow: true,
+        paramCount: 1,
+      },
+      {
+        sql: "SELECT id FROM users WHERE email LIKE ?",
+        sqlTimeMs: 400,
+        slow: true,
+        paramCount: 1,
+      },
     ];
 
     const candidates = suggestIndexCandidates(telemetry);
@@ -65,7 +85,12 @@ describe("index-advisor", () => {
 
   it("advisor does not auto create index", () => {
     const telemetry: readonly AdvisorTelemetry[] = [
-      { sql: "SELECT * FROM users WHERE email = ?", sqlTimeMs: 500, slow: true, paramCount: 1 },
+      {
+        sql: "SELECT * FROM users WHERE email = ?",
+        sqlTimeMs: 500,
+        slow: true,
+        paramCount: 1,
+      },
     ];
 
     const candidates = suggestIndexCandidates(telemetry);

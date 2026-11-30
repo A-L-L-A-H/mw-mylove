@@ -11,38 +11,41 @@
  *   1 — timeout or failure
  *   2 — invalid args
  */
-import { execFileSync } from 'node:child_process';
+import { execFileSync } from "node:child_process";
 
 function run(args) {
   try {
-    return execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+    return execFileSync("gh", args, {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }).trim();
   } catch {
-    return '';
+    return "";
   }
 }
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const result = { sha: '', repo: '', checks: [], timeout: 2400, interval: 30 };
+  const result = { sha: "", repo: "", checks: [], timeout: 2400, interval: 30 };
   for (let i = 0; i < args.length; i++) {
     switch (args[i]) {
-      case '--sha': {
+      case "--sha": {
         result.sha = args[++i];
         break;
       }
-      case '--repo': {
+      case "--repo": {
         result.repo = args[++i];
         break;
       }
-      case '--checks': {
+      case "--checks": {
         result.checks = JSON.parse(args[++i]);
         break;
       }
-      case '--timeout-seconds': {
+      case "--timeout-seconds": {
         result.timeout = Number.parseInt(args[++i], 10);
         break;
       }
-      case '--interval-seconds': {
+      case "--interval-seconds": {
         result.interval = Number.parseInt(args[++i], 10);
         break;
       }
@@ -53,7 +56,7 @@ function parseArgs() {
     }
   }
   if (!result.sha || !result.repo || result.checks.length === 0) {
-    process.stderr.write('Missing required args: --sha --repo --checks\n');
+    process.stderr.write("Missing required args: --sha --repo --checks\n");
     process.exit(2);
   }
   return result;
@@ -68,15 +71,17 @@ function evaluateChecks(required, byName) {
       process.stdout.write(`  ${check}: pending (not started)\n`);
       allPassed = false;
       anyPending = true;
-    } else if (checkRun.status !== 'completed') {
+    } else if (checkRun.status !== "completed") {
       process.stdout.write(`  ${check}: ${checkRun.status}\n`);
       allPassed = false;
       anyPending = true;
-    } else if (checkRun.conclusion === 'success') {
+    } else if (checkRun.conclusion === "success") {
       process.stdout.write(`  ${check}: success\n`);
     } else {
       process.stdout.write(`  ${check}: ${checkRun.conclusion}\n`);
-      process.stderr.write(`Check ${check} failed with conclusion: ${checkRun.conclusion}\n`);
+      process.stderr.write(
+        `Check ${check} failed with conclusion: ${checkRun.conclusion}\n`,
+      );
       process.exit(1);
     }
   }
@@ -93,18 +98,27 @@ async function main() {
   );
 
   while (Date.now() - start < timeout * 1000) {
-    const jqExpr = '.check_runs[] | {name: .name, conclusion: .conclusion, status: .status}';
-    const json = run(['api', `repos/${repo}/commits/${sha}/check-runs`, '--jq', jqExpr]);
+    const jqExpr =
+      ".check_runs[] | {name: .name, conclusion: .conclusion, status: .status}";
+    const json = run([
+      "api",
+      `repos/${repo}/commits/${sha}/check-runs`,
+      "--jq",
+      jqExpr,
+    ]);
     if (!json) {
-      process.stdout.write('  No check runs yet, waiting...\n');
+      process.stdout.write("  No check runs yet, waiting...\n");
       await new Promise((r) => setTimeout(r, interval * 1000));
       continue;
     }
 
-    const runs = json.split('\n').filter(Boolean).map((l) => JSON.parse(l));
+    const runs = json
+      .split("\n")
+      .filter(Boolean)
+      .map((l) => JSON.parse(l));
     const byName = new Map();
     for (const r of runs) {
-      if (!byName.has(r.name) || r.status === 'completed') {
+      if (!byName.has(r.name) || r.status === "completed") {
         byName.set(r.name, r);
       }
     }
@@ -112,7 +126,7 @@ async function main() {
     const { allPassed, anyPending } = evaluateChecks(required, byName);
 
     if (allPassed) {
-      process.stdout.write('All required checks passed.\n');
+      process.stdout.write("All required checks passed.\n");
       process.exit(0);
     }
 

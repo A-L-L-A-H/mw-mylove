@@ -27,7 +27,11 @@ const expiryPolicy: QrisExpiryPolicy = {
 
 describe("qris reconciliation", () => {
   it("deduplicates duplicate callbacks by provider transaction id", () => {
-    const first = applyQrisCallback(createQrisReconciliation(), paid, expiryPolicy);
+    const first = applyQrisCallback(
+      createQrisReconciliation(),
+      paid,
+      expiryPolicy,
+    );
     const second = applyQrisCallback(first, paid, expiryPolicy);
 
     expect(second).toBe(first);
@@ -39,7 +43,12 @@ describe("qris reconciliation", () => {
     const state: QrisReconciliationState = createQrisReconciliation();
     const expired = applyQrisCallback(
       state,
-      { ...paid, status: "pending", qrIssuedAt: "2024-06-01T10:00:00Z", receivedAt: "2024-06-01T10:31:00Z" },
+      {
+        ...paid,
+        status: "pending",
+        qrIssuedAt: "2024-06-01T10:00:00Z",
+        receivedAt: "2024-06-01T10:31:00Z",
+      },
       expiryPolicy,
     );
 
@@ -51,7 +60,12 @@ describe("qris reconciliation", () => {
   it("keeps pending state before expiry", () => {
     const next = applyQrisCallback(
       createQrisReconciliation(),
-      { ...paid, status: "pending", qrIssuedAt: "2024-06-01T10:00:00Z", receivedAt: "2024-06-01T10:29:59Z" },
+      {
+        ...paid,
+        status: "pending",
+        qrIssuedAt: "2024-06-01T10:00:00Z",
+        receivedAt: "2024-06-01T10:29:59Z",
+      },
       expiryPolicy,
     );
 
@@ -79,7 +93,11 @@ describe("qris reconciliation", () => {
   });
 
   it("rejects conflicting callback payloads for the same transaction", () => {
-    const first = applyQrisCallback(createQrisReconciliation(), paid, expiryPolicy);
+    const first = applyQrisCallback(
+      createQrisReconciliation(),
+      paid,
+      expiryPolicy,
+    );
 
     expect(() =>
       applyQrisCallback(first, { ...paid, amount: 999 }, expiryPolicy),

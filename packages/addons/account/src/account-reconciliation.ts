@@ -86,7 +86,9 @@ export function amendPostedEntry(entry: PostedEntry): never {
   );
 }
 
-export function reversePostedEntry(entry: ReversalEligibleEntry): ReversedEntry {
+export function reversePostedEntry(
+  entry: ReversalEligibleEntry,
+): ReversedEntry {
   if (entry.state !== "posted") {
     throw new Error(
       `RECON_REVERSAL_SOURCE_STATE: '${entry.id}' is '${entry.state}'`,

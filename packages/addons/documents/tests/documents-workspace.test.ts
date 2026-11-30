@@ -22,7 +22,11 @@ describe("documents-workspace", () => {
       name: "Parent",
       parentId: undefined,
     });
-    const child = createFolder([parent], { id: "c1", name: "Child", parentId: "p1" });
+    const child = createFolder([parent], {
+      id: "c1",
+      name: "Child",
+      parentId: "p1",
+    });
 
     expect(child.parentId).toBe("p1");
     expect(child.accessRights).toEqual(parent.accessRights);
@@ -104,7 +108,13 @@ describe("documents-workspace", () => {
     expect(() =>
       createVersion(
         [
-          { id: "v1", documentId: "doc-1", content: "First", checksum: "abc", version: 1 },
+          {
+            id: "v1",
+            documentId: "doc-1",
+            content: "First",
+            checksum: "abc",
+            version: 1,
+          },
         ],
         { id: "v2", documentId: "doc-1", content: "Second", version: 1 },
       ),
@@ -113,13 +123,28 @@ describe("documents-workspace", () => {
 
   it("rejects invalid version number", () => {
     expect(() =>
-      createVersion([], { id: "v1", documentId: "doc-1", content: "X", version: 0 }),
+      createVersion([], {
+        id: "v1",
+        documentId: "doc-1",
+        content: "X",
+        version: 0,
+      }),
     ).toThrow(DocumentsWorkspaceError);
     expect(() =>
-      createVersion([], { id: "v1", documentId: "doc-1", content: "X", version: -1 }),
+      createVersion([], {
+        id: "v1",
+        documentId: "doc-1",
+        content: "X",
+        version: -1,
+      }),
     ).toThrow(DocumentsWorkspaceError);
     expect(() =>
-      createVersion([], { id: "v1", documentId: "doc-1", content: "X", version: 1.5 }),
+      createVersion([], {
+        id: "v1",
+        documentId: "doc-1",
+        content: "X",
+        version: 1.5,
+      }),
     ).toThrow(DocumentsWorkspaceError);
   });
 });

@@ -53,8 +53,8 @@ describe("timesheet", () => {
       }),
     ).toThrow("TIMESHEET_ANALYTIC_UNKNOWN");
 
-    expect(() =>
-      recordTimesheet(accounts, { ...entry, hours: 0 }),
-    ).toThrow("TIMESHEET_HOURS_INVALID");
+    expect(() => recordTimesheet(accounts, { ...entry, hours: 0 })).toThrow(
+      "TIMESHEET_HOURS_INVALID",
+    );
   });
 });

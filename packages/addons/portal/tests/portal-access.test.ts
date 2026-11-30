@@ -36,7 +36,9 @@ describe("portal-access", () => {
     const now = Date.UTC(2026, 0, 1);
     const token = issuePortalToken("user-1", SECRET, 30, now);
 
-    expect(verifyPortalToken(token, SECRET, now + 29_000).userId).toBe("user-1");
+    expect(verifyPortalToken(token, SECRET, now + 29_000).userId).toBe(
+      "user-1",
+    );
   });
 
   it("rejects a token with an invalid signature", () => {

@@ -79,9 +79,9 @@ describe("soak-tests", () => {
   });
 
   it("rejects probe with insufficient row counts", async () => {
-    await expect(
-      probeQueryGrowth(async (n) => n, [10]),
-    ).rejects.toThrow(SoakTestError);
+    await expect(probeQueryGrowth(async (n) => n, [10])).rejects.toThrow(
+      SoakTestError,
+    );
   });
 
   it("tracks processed count across soak window", async () => {

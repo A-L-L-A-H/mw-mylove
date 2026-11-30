@@ -17,7 +17,7 @@ export interface WebhookDispatchResult {
 
 export async function dispatchWebhook(
   payload: WebhookPayload,
-  sender: WebhookSender
+  sender: WebhookSender,
 ): Promise<WebhookDispatchResult> {
   const res = await sender.post(payload.url, payload.body);
   return {

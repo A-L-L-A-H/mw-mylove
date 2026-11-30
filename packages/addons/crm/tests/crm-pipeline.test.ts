@@ -13,7 +13,7 @@ describe("crm-pipeline", () => {
     const team = assignTeamByRegion(
       [{ region: "apac", teamId: "team-apac" }],
       "apac",
-      "team-default"
+      "team-default",
     );
     expect(team).toBe("team-apac");
     expect(assignTeamByRegion([], "emea", "team-default")).toBe("team-default");

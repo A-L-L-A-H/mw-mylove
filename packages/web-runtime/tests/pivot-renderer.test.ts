@@ -10,7 +10,11 @@ const descriptor: ViewDescriptor = {
     attrs: { string: "Sales Analysis" },
     children: [
       { tag: "field", attrs: { name: "team_id", type: "row" }, children: [] },
-      { tag: "field", attrs: { name: "amount_total", type: "measure" }, children: [] },
+      {
+        tag: "field",
+        attrs: { name: "amount_total", type: "measure" },
+        children: [],
+      },
     ],
   },
 };

@@ -15,7 +15,7 @@ export interface PartnerRecord extends PartnerAddress {
 }
 
 export function createPartner(
-  input: Omit<PartnerRecord, "isCompany"> & { isCompany?: boolean }
+  input: Omit<PartnerRecord, "isCompany"> & { isCompany?: boolean },
 ): PartnerRecord {
   return {
     ...input,

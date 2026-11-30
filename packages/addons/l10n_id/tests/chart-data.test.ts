@@ -56,9 +56,9 @@ describe("Indonesia chart and tax data", () => {
   });
 
   it("rejects duplicate accounts and malformed tax dates", () => {
-    expect(() =>
-      loadChartOfAccounts([...accounts, accounts[0]!]),
-    ).toThrow("L10N_ACCOUNT_DUPLICATE");
+    expect(() => loadChartOfAccounts([...accounts, accounts[0]!])).toThrow(
+      "L10N_ACCOUNT_DUPLICATE",
+    );
 
     expect(() =>
       loadTaxRows([

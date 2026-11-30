@@ -25,19 +25,35 @@ describe("event-survey", () => {
 
   it("rejects duplicate registration for same user and event", () => {
     const attendees: EventAttendee[] = [];
-    registerAttendee(attendees, { eventId: "evt-1", userId: "user-1", capacity: 10 });
+    registerAttendee(attendees, {
+      eventId: "evt-1",
+      userId: "user-1",
+      capacity: 10,
+    });
 
     expect(() =>
-      registerAttendee(attendees, { eventId: "evt-1", userId: "user-1", capacity: 10 }),
+      registerAttendee(attendees, {
+        eventId: "evt-1",
+        userId: "user-1",
+        capacity: 10,
+      }),
     ).toThrow(EventSurveyError);
   });
 
   it("rejects registration when event is at capacity", () => {
     const attendees: EventAttendee[] = [];
-    registerAttendee(attendees, { eventId: "evt-1", userId: "user-1", capacity: 1 });
+    registerAttendee(attendees, {
+      eventId: "evt-1",
+      userId: "user-1",
+      capacity: 1,
+    });
 
     expect(() =>
-      registerAttendee(attendees, { eventId: "evt-1", userId: "user-2", capacity: 1 }),
+      registerAttendee(attendees, {
+        eventId: "evt-1",
+        userId: "user-2",
+        capacity: 1,
+      }),
     ).toThrow(EventSurveyError);
   });
 

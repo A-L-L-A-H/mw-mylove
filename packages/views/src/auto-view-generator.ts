@@ -56,9 +56,7 @@ export function generateDefaultViews(
     ],
   };
 
-  const searchFields = input.fields.filter(
-    (f) => f.searchable !== false,
-  );
+  const searchFields = input.fields.filter((f) => f.searchable !== false);
   const searchRoot: ViewNode = {
     tag: "search",
     attrs: { string: input.model },
@@ -91,7 +89,6 @@ export function generateDefaultViews(
   );
 
   if (titleField && statusField) {
-
     return {
       ...result,
       kanban: {

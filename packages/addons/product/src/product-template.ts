@@ -20,13 +20,15 @@ export interface ProductTemplate {
   readonly variants: readonly ProductVariant[];
 }
 
-export function createProductTemplate(template: ProductTemplate): ProductTemplate {
+export function createProductTemplate(
+  template: ProductTemplate,
+): ProductTemplate {
   for (const variant of template.variants) {
     for (const attr of template.attributeNames) {
       if (!variant.attributes[attr]) {
         throw new ProductTemplateError(
           "INVALID_VARIANT_ATTRIBUTE",
-          `Variant '${variant.sku}' missing attribute '${attr}'`
+          `Variant '${variant.sku}' missing attribute '${attr}'`,
         );
       }
     }

@@ -74,9 +74,7 @@ describe("accounting ledger", () => {
   it("locked period rejects backdated posting", () => {
     const backdated: JournalMove = { ...balancedMove, postedOn: "2026-10-15" };
 
-    expect(() => postMove(backdated, openLock)).toThrow(
-      "LEDGER_PERIOD_LOCKED",
-    );
+    expect(() => postMove(backdated, openLock)).toThrow("LEDGER_PERIOD_LOCKED");
     // Boundary day itself is locked; only strictly later dates post.
     expect(() =>
       postMove({ ...balancedMove, postedOn: "2026-10-31" }, openLock),

@@ -49,8 +49,18 @@ describe("access review suite", () => {
   it("detects unrestricted sudo among registered commands", () => {
     const log = createAuditLog();
     const commands = [
-      registerCommand(log, { id: "a", name: "list", capability: "standard", allowed: true }),
-      registerCommand(log, { id: "b", name: "sudo-b", capability: "sudo", allowed: false }),
+      registerCommand(log, {
+        id: "a",
+        name: "list",
+        capability: "standard",
+        allowed: true,
+      }),
+      registerCommand(log, {
+        id: "b",
+        name: "sudo-b",
+        capability: "sudo",
+        allowed: false,
+      }),
     ];
     expect(findUnrestrictedSudo(commands)).toHaveLength(0);
     expect(() => assertNoUnrestrictedSudo(commands)).not.toThrow();
@@ -58,7 +68,12 @@ describe("access review suite", () => {
 
   it("asserts on unrestricted sudo present in command set", () => {
     const commands = [
-      { id: "c", name: "sudo-root", capability: "sudo" as const, allowed: true },
+      {
+        id: "c",
+        name: "sudo-root",
+        capability: "sudo" as const,
+        allowed: true,
+      },
     ];
     expect(findUnrestrictedSudo(commands)).toHaveLength(1);
     expect(() => assertNoUnrestrictedSudo(commands)).toThrow(
@@ -74,7 +89,12 @@ describe("access review suite", () => {
       capability: "privileged",
       allowed: true,
     });
-    const row = auditInvocation(log, command, "operator-1", "2026-11-30T00:00:00.000Z");
+    const row = auditInvocation(
+      log,
+      command,
+      "operator-1",
+      "2026-11-30T00:00:00.000Z",
+    );
     expect(row.capability).toBe("privileged");
     expect(row.action).toBe("invoked");
     expect(row.actor).toBe("operator-1");
@@ -89,7 +109,12 @@ describe("access review suite", () => {
       capability: "privileged",
       allowed: false,
     });
-    const row = auditInvocation(log, command, "guest", "2026-11-30T00:01:00.000Z");
+    const row = auditInvocation(
+      log,
+      command,
+      "guest",
+      "2026-11-30T00:01:00.000Z",
+    );
     expect(row.action).toBe("denied");
   });
 

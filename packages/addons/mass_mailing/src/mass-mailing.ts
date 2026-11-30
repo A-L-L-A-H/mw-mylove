@@ -1,7 +1,5 @@
 export type MassMailingErrorCode =
-  | "INVALID_AUDIENCE_FILTER"
-  | "INVALID_RECIPIENT"
-  | "INVALID_METRICS";
+  "INVALID_AUDIENCE_FILTER" | "INVALID_RECIPIENT" | "INVALID_METRICS";
 
 export class MassMailingError extends Error {
   readonly code: MassMailingErrorCode;
@@ -67,18 +65,13 @@ function assertNonNegativeInt(value: number, label: string): void {
   }
 }
 
-export function recordDeliveryMetrics(
-  metrics: MailingMetrics,
-): MailingMetrics {
+export function recordDeliveryMetrics(metrics: MailingMetrics): MailingMetrics {
   assertNonNegativeInt(metrics.sent, "Sent");
   assertNonNegativeInt(metrics.bounced, "Bounced");
   assertNonNegativeInt(metrics.opened, "Opened");
   assertNonNegativeInt(metrics.clicked, "Clicked");
   if (metrics.bounced > metrics.sent) {
-    throw new MassMailingError(
-      "INVALID_METRICS",
-      "Bounced cannot exceed sent",
-    );
+    throw new MassMailingError("INVALID_METRICS", "Bounced cannot exceed sent");
   }
   if (metrics.opened > metrics.sent - metrics.bounced) {
     throw new MassMailingError(

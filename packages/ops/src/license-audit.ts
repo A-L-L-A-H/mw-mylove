@@ -64,7 +64,9 @@ export function recordLicenseAudit(
   };
 }
 
-export function assertProductionInstallAllowed(records: readonly LicenseAuditRecord[]): void {
+export function assertProductionInstallAllowed(
+  records: readonly LicenseAuditRecord[],
+): void {
   const blocked = records.filter((r) => !r.approved);
   if (blocked.length > 0) {
     const addons = blocked.map((r) => r.addonId).join(", ");
