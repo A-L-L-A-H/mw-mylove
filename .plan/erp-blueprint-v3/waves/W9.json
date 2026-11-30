@@ -472,8 +472,8 @@
       "kind": "task",
       "title": "W9.4 Implement rental order",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
@@ -528,7 +528,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W176"
+        "taskos_code": "W176",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W176.proof.json"
       }
     },
     {
