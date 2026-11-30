@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W8/W157",
+  "code": "W157",
+  "parent_proof_hashes": [
+    "b074c0cde994420659d6a5b7dfab67e6ca2eb5d9dc0f91d3729317ce3e986a04"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/addons/l10n_id/tests/efaktur-xml-export.test.ts",
+      "exit_code": 0,
+      "duration_ms": 244,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W8.3 XML output matches schema fixture",
+      "satisfied": true
+    },
+    {
+      "criterion": "W8.3 product and UoM codes mapped",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-30T02:52:46.132Z",
+  "envelope_sha256": "f72c3f997991c0e415d75c99174674db24f67518e87ea71c7121bec6a0133978"
+}

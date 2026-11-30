@@ -258,8 +258,8 @@
       "kind": "task",
       "title": "W8.3 Generate e-Faktur XML",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
@@ -310,7 +310,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W157"
+        "taskos_code": "W157",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W157.proof.json"
       }
     },
     {
