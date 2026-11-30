@@ -118,15 +118,21 @@ async function main() {
       .map((l) => JSON.parse(l));
     const byName = new Map();
     for (const r of runs) {
-      if (!byName.has(r.name) || r.status === "completed") {
+      const existing = byName.get(r.name);
+      if (!existing) {
         byName.set(r.name, r);
-      }
-    }
-
-    // Prefer successful check runs over skipped ones
-    for (const [name, check] of byName) {
-      if (check.conclusion === "success") {
-        byName.set(name, check);
+      } else if (existing.conclusion === "success") {
+        // Never overwrite a successful check run
+      } else if (r.conclusion === "success") {
+        byName.set(r.name, r);
+      } else if (
+        existing.conclusion === "skipped" &&
+        r.status !== "completed"
+      ) {
+        // Prefer an active check run over a skipped one from another workflow
+        byName.set(r.name, r);
+      } else if (r.status === "completed" && r.conclusion !== "skipped") {
+        byName.set(r.name, r);
       }
     }
 
