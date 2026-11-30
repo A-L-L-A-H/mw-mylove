@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W10/W196",
+  "code": "W196",
+  "parent_proof_hashes": [
+    "5320f1132446a07b82b3de16b330cd0b87fee26368f1bc58122e36404274b395"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test tests/docs/operation-runbooks.test.ts",
+      "exit_code": 0,
+      "duration_ms": 270,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "docs/ops/operation-runbooks.md",
+    "tests/docs/operation-runbooks.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W10.6 runbooks cover install upgrade rollback uninstall",
+      "satisfied": true
+    },
+    {
+      "criterion": "W10.6 test asserts four tokens present",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-30T03:41:17.230Z",
+  "envelope_sha256": "de9c4e438b804c2a8f1a6636f365f3ae30de081c3330a5f73d94a037716e31a1"
+}
