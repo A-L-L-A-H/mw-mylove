@@ -76,8 +76,8 @@
       "kind": "task",
       "title": "W9.1 Implement work centers",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
@@ -132,7 +132,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W170"
+        "taskos_code": "W170",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W170.proof.json"
       }
     },
     {
