@@ -123,6 +123,13 @@ async function main() {
       }
     }
 
+    // Prefer successful check runs over skipped ones
+    for (const [name, check] of byName) {
+      if (check.conclusion === "success") {
+        byName.set(name, check);
+      }
+    }
+
     const { allPassed, anyPending } = evaluateChecks(required, byName);
 
     if (allPassed) {
