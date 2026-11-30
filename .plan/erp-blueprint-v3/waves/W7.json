@@ -630,8 +630,8 @@
       "kind": "task",
       "title": "W7.6 Implement stock location",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
@@ -682,7 +682,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W143"
+        "taskos_code": "W143",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W143.proof.json"
       }
     },
     {
