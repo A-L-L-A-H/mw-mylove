@@ -1,16 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@moonwitness/ui/components/alert";
-import { Button } from "@moonwitness/ui/components/button";
-import { Field } from "@moonwitness/ui/components/field";
-import { Input } from "@moonwitness/ui/components/input";
-import { Panel } from "@moonwitness/ui/components/panel";
-import { Textarea } from "@moonwitness/ui/components/textarea";
+import { Alert, AlertDescription, AlertTitle } from "@mw/ui/components/alert";
+import { Button } from "@mw/ui/components/button";
+import { Field } from "@mw/ui/components/field";
+import { Input } from "@mw/ui/components/input";
+import { Panel } from "@mw/ui/components/panel";
+import { Textarea } from "@mw/ui/components/textarea";
 import type { Locale } from "../lib/locale";
 
 interface ResultState {

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeader } from "@moonwitness/ui/components/page-header";
-import { Panel } from "@moonwitness/ui/components/panel";
-import { BookOpenIcon } from "@moonwitness/ui/icons/book-open";
-import { ArrowRightIcon } from "@moonwitness/ui/icons/arrow-right";
+import { PageHeader } from "@mw/ui/components/page-header";
+import { Panel } from "@mw/ui/components/panel";
+import { BookOpenIcon } from "@mw/ui/icons/book-open";
+import { ArrowRightIcon } from "@mw/ui/icons/arrow-right";
 import { getLocale } from "../lib/locale";
 
 export const metadata: Metadata = { title: "The Living Knowledge Base" };

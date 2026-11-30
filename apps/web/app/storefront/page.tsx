@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Card } from "@moonwitness/ui/components/card";
-import { PageHeader } from "@moonwitness/ui/components/page-header";
-import { Button } from "@moonwitness/ui/components/button";
+import { Card } from "@mw/ui/components/card";
+import { PageHeader } from "@mw/ui/components/page-header";
+import { Button } from "@mw/ui/components/button";
 import { dispatchPortalRequest } from "../lib/portal-handler";
 import { getLocale } from "../lib/locale";
 import { StorefrontActions } from "./storefront-actions";
