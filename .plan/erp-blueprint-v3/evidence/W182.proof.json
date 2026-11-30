@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W182",
+  "code": "W182",
+  "parent_proof_hashes": [
+    "32496c507df8b01373845aba9a935c990b5e7726c6156f2adbde40f4630f2fb4"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/addons/documents/tests/documents-workspace.test.ts",
+      "exit_code": 0,
+      "duration_ms": 283,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/addons/documents/src/documents-workspace.ts",
+    "packages/addons/documents/tests/documents-workspace.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W9.7 folder access inherits parent rights",
+      "satisfied": true
+    },
+    {
+      "criterion": "W9.7 version row stores checksum",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-30T03:18:28.581Z",
+  "envelope_sha256": "f7af748255e4fc1ee00eb0e214a50e8242588b287d2e206c9a6b4352fa54640a"
+}
