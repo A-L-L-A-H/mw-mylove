@@ -1,0 +1,1466 @@
+{
+  "schemaVersion": "moonwitness-design-tokens/v1",
+  "defaultSkinId": "moonwitness-ink",
+  "skins": [
+    {
+      "id": "moonwitness-ink",
+      "label": "MoonWitness Ink",
+      "description": "Signature zine and manga editorial aesthetic with warm paper and bold ink.",
+      "supportedModes": [
+        "light",
+        "dark"
+      ],
+      "supportedDensities": [
+        "comfortable",
+        "compact"
+      ],
+      "defaultMode": "light",
+      "defaultDensity": "comfortable",
+      "swatch": {
+        "background": "#f3efe4",
+        "surface": "#fffdf6",
+        "foreground": "#0d0d0d",
+        "accent": "#ffe031"
+      }
+    },
+    {
+      "id": "moonwitness-compact",
+      "label": "MoonWitness Compact",
+      "description": "Dense operational skin with crisp neutral surfaces and tighter spacing.",
+      "supportedModes": [
+        "light",
+        "dark"
+      ],
+      "supportedDensities": [
+        "compact",
+        "comfortable"
+      ],
+      "defaultMode": "light",
+      "defaultDensity": "compact",
+      "swatch": {
+        "background": "#f0eee9",
+        "surface": "#ffffff",
+        "foreground": "#111113",
+        "accent": "#00b8f0"
+      }
+    },
+    {
+      "id": "moonwitness-high-contrast",
+      "label": "MoonWitness High Contrast",
+      "description": "Accessibility-focused skin with maximum contrast and reinforced focus borders.",
+      "supportedModes": [
+        "light",
+        "dark"
+      ],
+      "supportedDensities": [
+        "comfortable",
+        "compact"
+      ],
+      "defaultMode": "light",
+      "defaultDensity": "comfortable",
+      "swatch": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "foreground": "#000000",
+        "accent": "#ffd000"
+      }
+    },
+    {
+      "id": "moonwitness-riot",
+      "label": "MoonWitness Riot",
+      "description": "High-impact punk zine and comic skin with stark contrast, heavy ink borders, and electric neon accents.",
+      "supportedModes": [
+        "light",
+        "dark"
+      ],
+      "supportedDensities": [
+        "comfortable",
+        "compact"
+      ],
+      "defaultMode": "dark",
+      "defaultDensity": "comfortable",
+      "swatch": {
+        "background": "#09090b",
+        "surface": "#121216",
+        "foreground": "#f5efdf",
+        "accent": "#ff2e88"
+      }
+    },
+    {
+      "id": "cartoon-pop",
+      "label": "Cartoon Pop",
+      "description": "Cel-shaded Saturday-morning cartoon palette with chunky ink outlines, rounded corners, and playful punch.",
+      "supportedModes": [
+        "light",
+        "dark"
+      ],
+      "supportedDensities": [
+        "comfortable",
+        "compact"
+      ],
+      "defaultMode": "light",
+      "defaultDensity": "comfortable",
+      "swatch": {
+        "background": "#fff8e7",
+        "surface": "#ffffff",
+        "foreground": "#14132a",
+        "accent": "#ff5c5c"
+      }
+    },
+    {
+      "id": "arcade-neon",
+      "label": "Arcade Neon",
+      "description": "High-contrast game HUD and cyber-arcade aesthetic with deep obsidian surfaces and electric cyan/magenta accents.",
+      "supportedModes": [
+        "light",
+        "dark"
+      ],
+      "supportedDensities": [
+        "comfortable",
+        "compact"
+      ],
+      "defaultMode": "dark",
+      "defaultDensity": "compact",
+      "swatch": {
+        "background": "#080b14",
+        "surface": "#111728",
+        "foreground": "#eef6ff",
+        "accent": "#00e5ff"
+      }
+    },
+    {
+      "id": "clean-motion",
+      "label": "Clean Motion",
+      "description": "Refined modern web and SaaS product skin with crisp neutral elevation, smooth radii, and tactile micro-motion.",
+      "supportedModes": [
+        "light",
+        "dark"
+      ],
+      "supportedDensities": [
+        "comfortable",
+        "compact"
+      ],
+      "defaultMode": "light",
+      "defaultDensity": "comfortable",
+      "swatch": {
+        "background": "#f8fafc",
+        "surface": "#ffffff",
+        "foreground": "#0f172a",
+        "accent": "#2563eb"
+      }
+    },
+    {
+      "id": "cozy-rpg",
+      "label": "Cozy RPG",
+      "description": "Warm storybook parchment and forest-gold journal aesthetic crafted for RPG menus, quests, and dialogue.",
+      "supportedModes": [
+        "light",
+        "dark"
+      ],
+      "supportedDensities": [
+        "comfortable",
+        "compact"
+      ],
+      "defaultMode": "light",
+      "defaultDensity": "comfortable",
+      "swatch": {
+        "background": "#f6eedc",
+        "surface": "#fdf9ef",
+        "foreground": "#261b12",
+        "accent": "#d97706"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "paper-cream",
+      "cssVariable": "--mw-paper-cream",
+      "value": "#f3efe4",
+      "category": "color"
+    },
+    {
+      "name": "ink-black",
+      "cssVariable": "--mw-ink-black",
+      "value": "#0d0d0d",
+      "category": "color"
+    },
+    {
+      "name": "ink-panel",
+      "cssVariable": "--mw-ink-panel",
+      "value": "#17171a",
+      "category": "color"
+    },
+    {
+      "name": "paper",
+      "cssVariable": "--mw-paper",
+      "value": "#f3efe4",
+      "darkValue": "#0e0e10",
+      "category": "color"
+    },
+    {
+      "name": "paper-raised",
+      "cssVariable": "--mw-paper-raised",
+      "value": "#fffdf6",
+      "darkValue": "#17171a",
+      "category": "color"
+    },
+    {
+      "name": "ink",
+      "cssVariable": "--mw-ink",
+      "value": "#0d0d0d",
+      "darkValue": "#f3efe4",
+      "category": "color"
+    },
+    {
+      "name": "ink-soft",
+      "cssVariable": "--mw-ink-soft",
+      "value": "#3a3a36",
+      "darkValue": "#c9c5b8",
+      "category": "color"
+    },
+    {
+      "name": "ink-faint",
+      "cssVariable": "--mw-ink-faint",
+      "value": "#59574e",
+      "darkValue": "#9b988f",
+      "category": "color"
+    },
+    {
+      "name": "color-ink-muted",
+      "cssVariable": "--mw-color-ink-muted",
+      "value": "#59574e",
+      "darkValue": "#9b988f",
+      "category": "color"
+    },
+    {
+      "name": "signal-blue",
+      "cssVariable": "--mw-signal-blue",
+      "value": "#00b8f0",
+      "category": "color"
+    },
+    {
+      "name": "cyan",
+      "cssVariable": "--mw-cyan",
+      "value": "#00b8f0",
+      "category": "color"
+    },
+    {
+      "name": "night",
+      "cssVariable": "--mw-night",
+      "value": "#0d0d0d",
+      "category": "color"
+    },
+    {
+      "name": "night-soft",
+      "cssVariable": "--mw-night-soft",
+      "value": "#121216",
+      "category": "color"
+    },
+    {
+      "name": "night-raised",
+      "cssVariable": "--mw-night-raised",
+      "value": "#17171a",
+      "category": "color"
+    },
+    {
+      "name": "night-blue",
+      "cssVariable": "--mw-night-blue",
+      "value": "#092c49",
+      "category": "color"
+    },
+    {
+      "name": "night-magenta",
+      "cssVariable": "--mw-night-magenta",
+      "value": "#421027",
+      "category": "color"
+    },
+    {
+      "name": "night-outline",
+      "cssVariable": "--mw-night-outline",
+      "value": "color-mix(in srgb, var(--mw-paper-cream) 22%, transparent)",
+      "category": "color"
+    },
+    {
+      "name": "paper-highlight",
+      "cssVariable": "--mw-paper-highlight",
+      "value": "#e3dfd4",
+      "category": "color"
+    },
+    {
+      "name": "paper-muted",
+      "cssVariable": "--mw-paper-muted",
+      "value": "#cbc7bd",
+      "category": "color"
+    },
+    {
+      "name": "moon",
+      "cssVariable": "--mw-moon",
+      "value": "#b6cad7",
+      "category": "color"
+    },
+    {
+      "name": "yellow",
+      "cssVariable": "--mw-yellow",
+      "value": "#ffe031",
+      "category": "color"
+    },
+    {
+      "name": "magenta",
+      "cssVariable": "--mw-magenta",
+      "value": "#ff2e88",
+      "category": "color"
+    },
+    {
+      "name": "violet",
+      "cssVariable": "--mw-violet",
+      "value": "#c084fc",
+      "category": "color"
+    },
+    {
+      "name": "yellow-readable",
+      "cssVariable": "--mw-yellow-readable",
+      "value": "#705900",
+      "darkValue": "#ffe031",
+      "category": "color"
+    },
+    {
+      "name": "magenta-readable",
+      "cssVariable": "--mw-magenta-readable",
+      "value": "#b20f55",
+      "darkValue": "#ff2e88",
+      "category": "color"
+    },
+    {
+      "name": "cyan-readable",
+      "cssVariable": "--mw-cyan-readable",
+      "value": "#00749a",
+      "darkValue": "#00b8f0",
+      "category": "color"
+    },
+    {
+      "name": "violet-readable",
+      "cssVariable": "--mw-violet-readable",
+      "value": "#6d28d9",
+      "darkValue": "#c084fc",
+      "category": "color"
+    },
+    {
+      "name": "on-accent",
+      "cssVariable": "--mw-on-accent",
+      "value": "#0d0d0d",
+      "category": "color"
+    },
+    {
+      "name": "on-magenta",
+      "cssVariable": "--mw-on-magenta",
+      "value": "#0d0d0d",
+      "category": "color"
+    },
+    {
+      "name": "on-violet",
+      "cssVariable": "--mw-on-violet",
+      "value": "#0d0d0d",
+      "category": "color"
+    },
+    {
+      "name": "halftone-dot",
+      "cssVariable": "--mw-halftone-dot",
+      "value": "rgb(13 13 13 / 13%)",
+      "darkValue": "rgb(243 239 228 / 9%)",
+      "category": "color"
+    },
+    {
+      "name": "highlight",
+      "cssVariable": "--mw-highlight",
+      "value": "#ffffff",
+      "category": "color"
+    },
+    {
+      "name": "background",
+      "cssVariable": "--mw-background",
+      "value": "#f3efe4",
+      "darkValue": "#0e0e10",
+      "category": "color"
+    },
+    {
+      "name": "foreground",
+      "cssVariable": "--mw-foreground",
+      "value": "#0d0d0d",
+      "darkValue": "#f3efe4",
+      "category": "color"
+    },
+    {
+      "name": "surface",
+      "cssVariable": "--mw-surface",
+      "value": "#fffdf6",
+      "darkValue": "#17171a",
+      "category": "color"
+    },
+    {
+      "name": "surface-foreground",
+      "cssVariable": "--mw-surface-foreground",
+      "value": "#0d0d0d",
+      "darkValue": "#f3efe4",
+      "category": "color"
+    },
+    {
+      "name": "popover",
+      "cssVariable": "--mw-popover",
+      "value": "#fffdf6",
+      "darkValue": "#17171a",
+      "category": "color"
+    },
+    {
+      "name": "popover-foreground",
+      "cssVariable": "--mw-popover-foreground",
+      "value": "#0d0d0d",
+      "darkValue": "#f3efe4",
+      "category": "color"
+    },
+    {
+      "name": "primary",
+      "cssVariable": "--mw-primary",
+      "value": "#ffe031",
+      "darkValue": "#ffe031",
+      "category": "color"
+    },
+    {
+      "name": "primary-foreground",
+      "cssVariable": "--mw-primary-foreground",
+      "value": "#0d0d0d",
+      "category": "color"
+    },
+    {
+      "name": "secondary",
+      "cssVariable": "--mw-secondary",
+      "value": "#f3efe4",
+      "darkValue": "#0e0e10",
+      "category": "color"
+    },
+    {
+      "name": "secondary-foreground",
+      "cssVariable": "--mw-secondary-foreground",
+      "value": "#0d0d0d",
+      "darkValue": "#f3efe4",
+      "category": "color"
+    },
+    {
+      "name": "muted",
+      "cssVariable": "--mw-muted",
+      "value": "#e7e2d4",
+      "darkValue": "#232327",
+      "category": "color"
+    },
+    {
+      "name": "muted-foreground",
+      "cssVariable": "--mw-muted-foreground",
+      "value": "#3a3a36",
+      "darkValue": "#c9c5b8",
+      "category": "color"
+    },
+    {
+      "name": "accent",
+      "cssVariable": "--mw-accent",
+      "value": "#ffe031",
+      "category": "color"
+    },
+    {
+      "name": "accent-foreground",
+      "cssVariable": "--mw-accent-foreground",
+      "value": "#0d0d0d",
+      "category": "color"
+    },
+    {
+      "name": "error",
+      "cssVariable": "--mw-error",
+      "value": "#b42318",
+      "darkValue": "#fda29b",
+      "category": "color"
+    },
+    {
+      "name": "on-error",
+      "cssVariable": "--mw-on-error",
+      "value": "#fffdf6",
+      "darkValue": "#0d0d0d",
+      "category": "color"
+    },
+    {
+      "name": "destructive",
+      "cssVariable": "--mw-destructive",
+      "value": "#b42318",
+      "darkValue": "#fda29b",
+      "category": "color"
+    },
+    {
+      "name": "destructive-foreground",
+      "cssVariable": "--mw-destructive-foreground",
+      "value": "#fffdf6",
+      "darkValue": "#0d0d0d",
+      "category": "color"
+    },
+    {
+      "name": "border",
+      "cssVariable": "--mw-border",
+      "value": "#0d0d0d",
+      "darkValue": "#f3efe4",
+      "category": "color"
+    },
+    {
+      "name": "border-strong",
+      "cssVariable": "--mw-border-strong",
+      "value": "#0d0d0d",
+      "darkValue": "#f3efe4",
+      "category": "color"
+    },
+    {
+      "name": "border-subtle",
+      "cssVariable": "--mw-border-subtle",
+      "value": "color-mix(in srgb, var(--mw-ink) 35%, var(--mw-paper))",
+      "category": "color"
+    },
+    {
+      "name": "input",
+      "cssVariable": "--mw-input",
+      "value": "#0d0d0d",
+      "darkValue": "#f3efe4",
+      "category": "color"
+    },
+    {
+      "name": "focus",
+      "cssVariable": "--mw-focus",
+      "value": "#0d0d0d",
+      "darkValue": "#f3efe4",
+      "category": "color"
+    },
+    {
+      "name": "backdrop",
+      "cssVariable": "--mw-backdrop",
+      "value": "rgb(13 13 13 / 50%)",
+      "category": "color"
+    },
+    {
+      "name": "success",
+      "cssVariable": "--mw-success",
+      "value": "#166534",
+      "category": "color"
+    },
+    {
+      "name": "on-success",
+      "cssVariable": "--mw-on-success",
+      "value": "#fffdf6",
+      "category": "color"
+    },
+    {
+      "name": "warning",
+      "cssVariable": "--mw-warning",
+      "value": "#facc15",
+      "category": "color"
+    },
+    {
+      "name": "on-warning",
+      "cssVariable": "--mw-on-warning",
+      "value": "#0d0d0d",
+      "category": "color"
+    },
+    {
+      "name": "warning-readable",
+      "cssVariable": "--mw-warning-readable",
+      "value": "#705900",
+      "darkValue": "#facc15",
+      "category": "color"
+    },
+    {
+      "name": "success-readable",
+      "cssVariable": "--mw-success-readable",
+      "value": "#166534",
+      "darkValue": "#86efac",
+      "category": "color"
+    },
+    {
+      "name": "info",
+      "cssVariable": "--mw-info",
+      "value": "#175cd3",
+      "category": "color"
+    },
+    {
+      "name": "on-info",
+      "cssVariable": "--mw-on-info",
+      "value": "#fffdf6",
+      "category": "color"
+    },
+    {
+      "name": "chart-1",
+      "cssVariable": "--mw-chart-1",
+      "value": "#476a2a",
+      "category": "color"
+    },
+    {
+      "name": "chart-2",
+      "cssVariable": "--mw-chart-2",
+      "value": "#ff2e88",
+      "category": "color"
+    },
+    {
+      "name": "chart-3",
+      "cssVariable": "--mw-chart-3",
+      "value": "#176b87",
+      "category": "color"
+    },
+    {
+      "name": "chart-4",
+      "cssVariable": "--mw-chart-4",
+      "value": "#936a22",
+      "category": "color"
+    },
+    {
+      "name": "chart-5",
+      "cssVariable": "--mw-chart-5",
+      "value": "#76519b",
+      "category": "color"
+    },
+    {
+      "name": "brand-crimson",
+      "cssVariable": "--mw-brand-crimson",
+      "value": "#D1132A",
+      "category": "color"
+    },
+    {
+      "name": "signal-crimson",
+      "cssVariable": "--mw-signal-crimson",
+      "value": "#9F1022",
+      "category": "color"
+    },
+    {
+      "name": "font-display",
+      "cssVariable": "--mw-font-display",
+      "value": "'Anton', 'MoonWitness Grunge', Impact, 'Arial Narrow', sans-serif",
+      "category": "typography"
+    },
+    {
+      "name": "font-grunge",
+      "cssVariable": "--mw-font-grunge",
+      "value": "'MoonWitness Grunge', 'Road Rage', Impact, 'Arial Narrow', sans-serif",
+      "category": "typography"
+    },
+    {
+      "name": "font-condensed",
+      "cssVariable": "--mw-font-condensed",
+      "value": "'MoonWitness Grunge', 'Road Rage', Impact, 'Arial Narrow', sans-serif",
+      "category": "typography"
+    },
+    {
+      "name": "font-brush",
+      "cssVariable": "--mw-font-brush",
+      "value": "'Road Rage', 'MoonWitness Grunge', Impact, 'Arial Narrow', sans-serif",
+      "category": "typography"
+    },
+    {
+      "name": "font-sans",
+      "cssVariable": "--mw-font-sans",
+      "value": "'Space Grotesk', ui-sans-serif, system-ui, sans-serif",
+      "category": "typography"
+    },
+    {
+      "name": "font-mono",
+      "cssVariable": "--mw-font-mono",
+      "value": "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace",
+      "category": "typography"
+    },
+    {
+      "name": "font-size-2xs",
+      "cssVariable": "--mw-font-size-2xs",
+      "value": "0.75rem",
+      "category": "typography"
+    },
+    {
+      "name": "font-size-xs",
+      "cssVariable": "--mw-font-size-xs",
+      "value": "0.75rem",
+      "category": "typography"
+    },
+    {
+      "name": "font-size-sm",
+      "cssVariable": "--mw-font-size-sm",
+      "value": "0.875rem",
+      "category": "typography"
+    },
+    {
+      "name": "font-size-md",
+      "cssVariable": "--mw-font-size-md",
+      "value": "1rem",
+      "category": "typography"
+    },
+    {
+      "name": "font-size-lg",
+      "cssVariable": "--mw-font-size-lg",
+      "value": "1.125rem",
+      "category": "typography"
+    },
+    {
+      "name": "font-size-xl",
+      "cssVariable": "--mw-font-size-xl",
+      "value": "1.25rem",
+      "category": "typography"
+    },
+    {
+      "name": "font-size-2xl",
+      "cssVariable": "--mw-font-size-2xl",
+      "value": "1.5rem",
+      "category": "typography"
+    },
+    {
+      "name": "line-height-tight",
+      "cssVariable": "--mw-line-height-tight",
+      "value": "1.2",
+      "category": "typography"
+    },
+    {
+      "name": "line-height-normal",
+      "cssVariable": "--mw-line-height-normal",
+      "value": "1.5",
+      "category": "typography"
+    },
+    {
+      "name": "avatar-size",
+      "cssVariable": "--mw-avatar-size",
+      "value": "2.5rem",
+      "category": "spacing"
+    },
+    {
+      "name": "space-1",
+      "cssVariable": "--mw-space-1",
+      "value": "0.25rem",
+      "category": "spacing"
+    },
+    {
+      "name": "space-2",
+      "cssVariable": "--mw-space-2",
+      "value": "0.5rem",
+      "category": "spacing"
+    },
+    {
+      "name": "space-3",
+      "cssVariable": "--mw-space-3",
+      "value": "0.75rem",
+      "category": "spacing"
+    },
+    {
+      "name": "space-4",
+      "cssVariable": "--mw-space-4",
+      "value": "1rem",
+      "category": "spacing"
+    },
+    {
+      "name": "space-6",
+      "cssVariable": "--mw-space-6",
+      "value": "1.5rem",
+      "category": "spacing"
+    },
+    {
+      "name": "space-8",
+      "cssVariable": "--mw-space-8",
+      "value": "2rem",
+      "category": "spacing"
+    },
+    {
+      "name": "panel-gap-compact",
+      "cssVariable": "--mw-panel-gap-compact",
+      "value": "0.375rem",
+      "category": "spacing"
+    },
+    {
+      "name": "panel-gap-comfortable",
+      "cssVariable": "--mw-panel-gap-comfortable",
+      "value": "0.75rem",
+      "category": "spacing"
+    },
+    {
+      "name": "panel-padding-compact",
+      "cssVariable": "--mw-panel-padding-compact",
+      "value": "0.625rem",
+      "category": "spacing"
+    },
+    {
+      "name": "panel-padding-comfortable",
+      "cssVariable": "--mw-panel-padding-comfortable",
+      "value": "1rem",
+      "category": "spacing"
+    },
+    {
+      "name": "frame-width",
+      "cssVariable": "--mw-frame-width",
+      "value": "2px",
+      "category": "spacing"
+    },
+    {
+      "name": "torn-safe-inset",
+      "cssVariable": "--mw-torn-safe-inset",
+      "value": "0.75rem",
+      "category": "spacing"
+    },
+    {
+      "name": "decorative-rotation",
+      "cssVariable": "--mw-decorative-rotation",
+      "value": "1.5deg",
+      "category": "effect"
+    },
+    {
+      "name": "radius-sm",
+      "cssVariable": "--mw-radius-sm",
+      "value": "0.125rem",
+      "category": "radius"
+    },
+    {
+      "name": "radius-md",
+      "cssVariable": "--mw-radius-md",
+      "value": "0.25rem",
+      "category": "radius"
+    },
+    {
+      "name": "radius-lg",
+      "cssVariable": "--mw-radius-lg",
+      "value": "0.5rem",
+      "category": "radius"
+    },
+    {
+      "name": "radius-full",
+      "cssVariable": "--mw-radius-full",
+      "value": "9999px",
+      "category": "radius"
+    },
+    {
+      "name": "shadow-ink",
+      "cssVariable": "--mw-shadow-ink",
+      "value": "3px 3px 0 0 var(--mw-ink)",
+      "category": "shadow"
+    },
+    {
+      "name": "shadow-ink-lg",
+      "cssVariable": "--mw-shadow-ink-lg",
+      "value": "6px 6px 0 0 var(--mw-ink)",
+      "category": "shadow"
+    },
+    {
+      "name": "comic-border-width",
+      "cssVariable": "--mw-comic-border-width",
+      "value": "2px",
+      "category": "spacing"
+    },
+    {
+      "name": "comic-gutter",
+      "cssVariable": "--mw-comic-gutter",
+      "value": "0.75rem",
+      "category": "spacing"
+    },
+    {
+      "name": "shadow-comic",
+      "cssVariable": "--mw-shadow-comic",
+      "value": "4px 4px 0 0 var(--mw-ink)",
+      "category": "shadow"
+    },
+    {
+      "name": "dna-skew",
+      "cssVariable": "--mw-dna-skew",
+      "value": "-8deg",
+      "category": "effect"
+    },
+    {
+      "name": "dna-halftone-size",
+      "cssVariable": "--mw-dna-halftone-size",
+      "value": "7px",
+      "category": "effect"
+    },
+    {
+      "name": "dna-halftone-opacity",
+      "cssVariable": "--mw-dna-halftone-opacity",
+      "value": "0.16",
+      "category": "effect"
+    },
+    {
+      "name": "dna-cel-highlight",
+      "cssVariable": "--mw-dna-cel-highlight",
+      "value": "rgb(255 255 255 / 38%)",
+      "category": "color"
+    },
+    {
+      "name": "dna-border-heavy",
+      "cssVariable": "--mw-dna-border-heavy",
+      "value": "3px",
+      "category": "spacing"
+    },
+    {
+      "name": "dna-speedline-opacity",
+      "cssVariable": "--mw-dna-speedline-opacity",
+      "value": "0.22",
+      "category": "effect"
+    },
+    {
+      "name": "dna-chromatic-x",
+      "cssVariable": "--mw-dna-chromatic-x",
+      "value": "3px",
+      "category": "effect"
+    },
+    {
+      "name": "anime-skin",
+      "cssVariable": "--mw-anime-skin",
+      "value": "#fad7bf",
+      "category": "color"
+    },
+    {
+      "name": "anime-skin-shade",
+      "cssVariable": "--mw-anime-skin-shade",
+      "value": "#deb094",
+      "category": "color"
+    },
+    {
+      "name": "anime-skin-highlight",
+      "cssVariable": "--mw-anime-skin-highlight",
+      "value": "#fff0e5",
+      "category": "color"
+    },
+    {
+      "name": "motion-pop",
+      "cssVariable": "--mw-motion-pop",
+      "value": "180ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-fast",
+      "cssVariable": "--mw-motion-fast",
+      "value": "120ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-normal",
+      "cssVariable": "--mw-motion-normal",
+      "value": "160ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-slow",
+      "cssVariable": "--mw-motion-slow",
+      "value": "220ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-delay",
+      "cssVariable": "--mw-motion-delay",
+      "value": "200ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-draw",
+      "cssVariable": "--mw-motion-draw",
+      "value": "700ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-effect",
+      "cssVariable": "--mw-motion-effect",
+      "value": "1200ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-pulse",
+      "cssVariable": "--mw-motion-pulse",
+      "value": "1600ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-progress",
+      "cssVariable": "--mw-motion-progress",
+      "value": "1400ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-spin",
+      "cssVariable": "--mw-motion-spin",
+      "value": "800ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-anime-snap",
+      "cssVariable": "--mw-motion-anime-snap",
+      "value": "180ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-anime-slash",
+      "cssVariable": "--mw-motion-anime-slash",
+      "value": "360ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-anime-burst",
+      "cssVariable": "--mw-motion-anime-burst",
+      "value": "480ms",
+      "category": "motion"
+    },
+    {
+      "name": "motion-grunge-jitter",
+      "cssVariable": "--mw-motion-grunge-jitter",
+      "value": "900ms",
+      "category": "motion"
+    },
+    {
+      "name": "shadow-anime-impact",
+      "cssVariable": "--mw-shadow-anime-impact",
+      "value": "4px 4px 0 0 var(--mw-ink), 7px 7px 0 0 var(--mw-magenta)",
+      "category": "shadow"
+    },
+    {
+      "name": "grunge-grain-opacity",
+      "cssVariable": "--mw-grunge-grain-opacity",
+      "value": "0.14",
+      "category": "effect"
+    },
+    {
+      "name": "grunge-clip-rough",
+      "cssVariable": "--mw-grunge-clip-rough",
+      "value": "polygon(0.5% 1.8%, 9% 0%, 21% 1.6%, 35% 0.2%, 49% 1.5%, 64% 0%, 79% 1.4%, 92% 0.2%, 99.6% 1.2%, 100% 19%, 98.8% 38%, 100% 59%, 99% 81%, 99.7% 99%, 84% 100%, 67% 98.6%, 48% 100%, 31% 98.8%, 14% 100%, 0.4% 98.7%, 1% 77%, 0% 54%, 1.1% 29%)",
+      "category": "effect"
+    },
+    {
+      "name": "grunge-clip-jagged",
+      "cssVariable": "--mw-grunge-clip-jagged",
+      "value": "polygon(0% 8%, 7% 0%, 16% 6%, 28% 0%, 42% 5%, 56% 0%, 71% 6%, 85% 0%, 96% 4%, 100% 14%, 98% 35%, 100% 58%, 97% 84%, 100% 96%, 89% 100%, 74% 95%, 58% 100%, 41% 96%, 23% 100%, 8% 95%, 0% 99%, 2% 72%, 0% 45%)",
+      "category": "effect"
+    },
+    {
+      "name": "grunge-clip-tape",
+      "cssVariable": "--mw-grunge-clip-tape",
+      "value": "polygon(1.2% 6%, 14% 0%, 31% 4%, 52% 0%, 73% 5%, 90% 0%, 99.2% 7%, 98.4% 48%, 100% 92%, 86% 100%, 66% 95%, 44% 100%, 22% 96%, 0.8% 99%, 1.6% 54%)",
+      "category": "effect"
+    },
+    {
+      "name": "grunge-clip-torn-card",
+      "cssVariable": "--mw-grunge-clip-torn-card",
+      "value": "polygon(0.8% 1.4%, 11% 0%, 24% 1.1%, 39% 0%, 56% 1.2%, 72% 0%, 87% 1%, 99.3% 0.4%, 100% 17%, 99.1% 39%, 100% 62%, 99.2% 83%, 99.6% 99%, 85% 100%, 68% 98.8%, 49% 100%, 29% 98.9%, 12% 100%, 0.5% 98.8%, 1% 76%, 0% 51%, 0.9% 25%)",
+      "category": "effect"
+    },
+    {
+      "name": "grunge-clip-brush-btn",
+      "cssVariable": "--mw-grunge-clip-brush-btn",
+      "value": "polygon(0.4% 14%, 9% 2%, 22% 10%, 37% 0%, 54% 8%, 71% 1%, 87% 7%, 100% 0%, 96% 32%, 100% 60%, 94% 96%, 76% 89%, 57% 100%, 35% 91%, 15% 100%, 0% 95%, 4% 62%, 0% 36%)",
+      "category": "effect"
+    },
+    {
+      "name": "chalk-mask",
+      "cssVariable": "--mw-chalk-mask",
+      "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0.5 0.5L28 0.2 58 0.8 92 0.2 128 0.8 166 0.2 199.5 0.5 199.2 26 199.8 54 199.2 80 199.5 99.5 164 99.2 126 99.8 88 99.2 48 99.8 14 99.2 0.5 99.5 0.8 70 0.2 40 0.8 14Z' fill='none' stroke='%23000' stroke-width='2.2' vector-effect='non-scaling-stroke' stroke-dasharray='26 3 10 2 34 4'/%3E%3Cpath d='M2 1.2L52 0.8M78 0.8L128 1.2M154 0.8L196 1.2M4 98.8L62 99.2M100 98.8L148 99.2M172 99.2L198 98.6M1.2 22L0.8 56M198.8 28L199.2 66' fill='none' stroke='%23000' stroke-width='2.2' vector-effect='non-scaling-stroke' stroke-dasharray='9 4 4 5'/%3E%3C/svg%3E\")",
+      "category": "effect"
+    },
+    {
+      "name": "grunge-clip-notched",
+      "cssVariable": "--mw-grunge-clip-notched",
+      "value": "polygon(0.6% 0%, 99.4% 0%, 100% 4%, 99.6% 96%, 99% 100%, 0.8% 100%, 0% 95%, 0.4% 5%)",
+      "category": "effect"
+    },
+    {
+      "name": "grunge-radius-hand",
+      "cssVariable": "--mw-grunge-radius-hand",
+      "value": "3px 1px 4px 1px / 1px 4px 2px 3px",
+      "category": "radius"
+    },
+    {
+      "name": "motion-ease",
+      "cssVariable": "--mw-motion-ease",
+      "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "category": "motion"
+    },
+    {
+      "name": "motion-ease-emphasis",
+      "cssVariable": "--mw-motion-ease-emphasis",
+      "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "category": "motion"
+    },
+    {
+      "name": "layer-base",
+      "cssVariable": "--mw-layer-base",
+      "value": "0",
+      "category": "layer"
+    },
+    {
+      "name": "layer-raised",
+      "cssVariable": "--mw-layer-raised",
+      "value": "10",
+      "category": "layer"
+    },
+    {
+      "name": "layer-sticky",
+      "cssVariable": "--mw-layer-sticky",
+      "value": "20",
+      "category": "layer"
+    },
+    {
+      "name": "layer-overlay",
+      "cssVariable": "--mw-layer-overlay",
+      "value": "40",
+      "category": "layer"
+    },
+    {
+      "name": "layer-dialog",
+      "cssVariable": "--mw-layer-dialog",
+      "value": "50",
+      "category": "layer"
+    },
+    {
+      "name": "layer-popover",
+      "cssVariable": "--mw-layer-popover",
+      "value": "55",
+      "category": "layer"
+    },
+    {
+      "name": "layer-toast",
+      "cssVariable": "--mw-layer-toast",
+      "value": "60",
+      "category": "layer"
+    },
+    {
+      "name": "motion-scale",
+      "cssVariable": "--mw-motion-scale",
+      "value": "1",
+      "category": "motion"
+    }
+  ],
+  "skinTokens": {
+    "moonwitness-ink": {
+      "light": {},
+      "dark": {
+        "--mw-yellow-readable": "var(--mw-yellow)",
+        "--mw-magenta-readable": "var(--mw-magenta)",
+        "--mw-cyan-readable": "var(--mw-signal-blue)",
+        "--mw-violet-readable": "var(--mw-violet)",
+        "--mw-paper": "#0e0e10",
+        "--mw-paper-raised": "#17171a",
+        "--mw-ink": "#f3efe4",
+        "--mw-ink-soft": "#c9c5b8",
+        "--mw-ink-faint": "#9b988f",
+        "--mw-halftone-dot": "rgb(243 239 228 / 9%)",
+        "--mw-muted": "#232327",
+        "--mw-error": "#fda29b",
+        "--mw-on-error": "#0d0d0d",
+        "--mw-focus": "var(--mw-ink)",
+        "--mw-warning-readable": "var(--mw-warning)",
+        "--mw-success-readable": "#86efac"
+      }
+    },
+    "moonwitness-compact": {
+      "light": {
+        "--mw-paper": "#f0eee9",
+        "--mw-paper-raised": "#ffffff",
+        "--mw-ink": "#111113",
+        "--mw-ink-soft": "#37373c",
+        "--mw-ink-faint": "#5e5e66",
+        "--mw-muted": "#e3e1db",
+        "--mw-primary": "var(--mw-signal-blue)",
+        "--mw-accent": "var(--mw-signal-blue)",
+        "--mw-radius-sm": "0.125rem",
+        "--mw-radius-md": "0.1875rem",
+        "--mw-radius-lg": "0.375rem",
+        "--mw-shadow-ink": "2px 2px 0 0 var(--mw-ink)",
+        "--mw-shadow-ink-lg": "4px 4px 0 0 var(--mw-ink)"
+      },
+      "dark": {
+        "--mw-paper": "#0c0d10",
+        "--mw-paper-raised": "#15171c",
+        "--mw-ink": "#f0f2f5",
+        "--mw-ink-soft": "#c2c6cf",
+        "--mw-ink-faint": "#9197a3",
+        "--mw-muted": "#20232b"
+      }
+    },
+    "moonwitness-high-contrast": {
+      "light": {
+        "--mw-paper": "#ffffff",
+        "--mw-paper-raised": "#ffffff",
+        "--mw-ink": "#000000",
+        "--mw-ink-soft": "#1a1a1a",
+        "--mw-ink-faint": "#333333",
+        "--mw-muted": "#ebebeb",
+        "--mw-yellow": "#ffd000",
+        "--mw-on-accent": "#000000",
+        "--mw-error": "#990000",
+        "--mw-on-error": "#ffffff",
+        "--mw-success": "#005a1f",
+        "--mw-on-success": "#ffffff",
+        "--mw-info": "#003c8f",
+        "--mw-on-info": "#ffffff",
+        "--mw-yellow-readable": "#5c4800",
+        "--mw-magenta-readable": "#990044",
+        "--mw-cyan-readable": "#005b7a",
+        "--mw-violet-readable": "#4c1d95",
+        "--mw-frame-width": "3px"
+      },
+      "dark": {
+        "--mw-paper": "#000000",
+        "--mw-paper-raised": "#0a0a0a",
+        "--mw-ink": "#ffffff",
+        "--mw-ink-soft": "#e6e6e6",
+        "--mw-ink-faint": "#cccccc",
+        "--mw-muted": "#1c1c1c",
+        "--mw-yellow": "#ffe600",
+        "--mw-focus": "var(--mw-yellow)",
+        "--mw-error": "#ff8a80",
+        "--mw-on-error": "#000000",
+        "--mw-yellow-readable": "var(--mw-yellow)",
+        "--mw-magenta-readable": "#ff66a8",
+        "--mw-cyan-readable": "#33d1ff",
+        "--mw-violet-readable": "#d8b4fe"
+      }
+    },
+    "moonwitness-riot": {
+      "light": {
+        "--mw-paper": "#f5efdf",
+        "--mw-paper-raised": "#fff9eb",
+        "--mw-ink": "#0a0a0c",
+        "--mw-ink-soft": "#2d2d2a",
+        "--mw-ink-faint": "#2d2d2a",
+        "--mw-muted": "#e4dcc8",
+        "--mw-primary": "#ffe031",
+        "--mw-primary-foreground": "#0a0a0c",
+        "--mw-accent": "#ff2e88",
+        "--mw-accent-foreground": "#0a0a0c",
+        "--mw-on-accent": "#0a0a0c",
+        "--mw-on-magenta": "#0a0a0c",
+        "--mw-on-violet": "#0a0a0c",
+        "--mw-focus": "#a60e4f",
+        "--mw-magenta-readable": "#a60e4f",
+        "--mw-cyan-readable": "#006e92",
+        "--mw-yellow-readable": "#6b5500",
+        "--mw-violet-readable": "#6322cf",
+        "--mw-frame-width": "3px",
+        "--mw-shadow-ink": "4px 4px 0 0 #0a0a0c",
+        "--mw-shadow-ink-lg": "7px 7px 0 0 #0a0a0c",
+        "--mw-shadow-comic": "4px 4px 0 0 #0a0a0c",
+        "--mw-shadow-anime-impact": "4px 4px 0 0 #0a0a0c, 8px 8px 0 0 #ff2e88",
+        "--mw-halftone-dot": "rgb(10 10 12 / 18%)",
+        "--mw-grunge-grain-opacity": "0.2",
+        "--mw-dna-skew": "-10deg",
+        "--mw-dna-halftone-size": "6px",
+        "--mw-dna-halftone-opacity": "0.24",
+        "--mw-dna-border-heavy": "3px",
+        "--mw-dna-chromatic-x": "4px"
+      },
+      "dark": {
+        "--mw-paper": "#09090b",
+        "--mw-paper-raised": "#121216",
+        "--mw-ink": "#f5efdf",
+        "--mw-ink-soft": "#cfcabd",
+        "--mw-ink-faint": "#cfcabd",
+        "--mw-muted": "#1e1e24",
+        "--mw-primary": "#ff2e88",
+        "--mw-primary-foreground": "#0a0a0c",
+        "--mw-accent": "#ffe031",
+        "--mw-accent-foreground": "#0a0a0c",
+        "--mw-focus": "#ffe031",
+        "--mw-error": "#fda29b",
+        "--mw-on-error": "#0a0a0c",
+        "--mw-magenta-readable": "#ff4d99",
+        "--mw-cyan-readable": "#00b8f0",
+        "--mw-yellow-readable": "#ffe031",
+        "--mw-violet-readable": "#c084fc",
+        "--mw-shadow-ink": "4px 4px 0 0 #000000",
+        "--mw-shadow-ink-lg": "7px 7px 0 0 #ff2e88",
+        "--mw-shadow-comic": "4px 4px 0 0 #000000",
+        "--mw-shadow-anime-impact": "4px 4px 0 0 #000000, 8px 8px 0 0 #00b8f0",
+        "--mw-halftone-dot": "rgb(245 239 223 / 14%)",
+        "--mw-grunge-grain-opacity": "0.22"
+      }
+    },
+    "cartoon-pop": {
+      "light": {
+        "--mw-paper": "#fff8e7",
+        "--mw-paper-raised": "#ffffff",
+        "--mw-ink": "#14132a",
+        "--mw-ink-soft": "#323055",
+        "--mw-ink-faint": "#4c4973",
+        "--mw-muted": "#f4e7c6",
+        "--mw-primary": "#ffd43b",
+        "--mw-primary-foreground": "#14132a",
+        "--mw-accent": "#ff5c5c",
+        "--mw-accent-foreground": "#14132a",
+        "--mw-on-accent": "#14132a",
+        "--mw-on-magenta": "#14132a",
+        "--mw-focus": "#1d4ed8",
+        "--mw-magenta-readable": "#b41759",
+        "--mw-cyan-readable": "#00668c",
+        "--mw-yellow-readable": "#6b4f00",
+        "--mw-violet-readable": "#5b21b6",
+        "--mw-radius-sm": "0.45rem",
+        "--mw-radius-md": "0.75rem",
+        "--mw-radius-lg": "1.15rem",
+        "--mw-frame-width": "3px",
+        "--mw-shadow-ink": "4px 4px 0 0 #14132a",
+        "--mw-shadow-ink-lg": "7px 7px 0 0 #14132a",
+        "--mw-shadow-comic": "4px 4px 0 0 #14132a",
+        "--mw-dna-skew": "-6deg",
+        "--mw-dna-halftone-size": "8px",
+        "--mw-dna-halftone-opacity": "0.2",
+        "--mw-dna-border-heavy": "3px"
+      },
+      "dark": {
+        "--mw-paper": "#141326",
+        "--mw-paper-raised": "#1e1c38",
+        "--mw-ink": "#fff8e7",
+        "--mw-ink-soft": "#d9d4eb",
+        "--mw-ink-faint": "#b3accf",
+        "--mw-muted": "#2a274d",
+        "--mw-primary": "#ffd43b",
+        "--mw-primary-foreground": "#14132a",
+        "--mw-accent": "#ff70a6",
+        "--mw-accent-foreground": "#14132a",
+        "--mw-focus": "#ffd43b",
+        "--mw-magenta-readable": "#ff70a6",
+        "--mw-cyan-readable": "#38d9ff",
+        "--mw-yellow-readable": "#ffd43b",
+        "--mw-violet-readable": "#d0bfff",
+        "--mw-shadow-ink": "4px 4px 0 0 #070611",
+        "--mw-shadow-ink-lg": "7px 7px 0 0 #070611"
+      }
+    },
+    "arcade-neon": {
+      "light": {
+        "--mw-paper": "#eef4fb",
+        "--mw-paper-raised": "#ffffff",
+        "--mw-ink": "#0a1020",
+        "--mw-ink-soft": "#283552",
+        "--mw-ink-faint": "#425274",
+        "--mw-muted": "#dce6f5",
+        "--mw-primary": "#00d4ff",
+        "--mw-primary-foreground": "#0a1020",
+        "--mw-accent": "#ff2e93",
+        "--mw-accent-foreground": "#0a1020",
+        "--mw-on-accent": "#0a1020",
+        "--mw-focus": "#005b99",
+        "--mw-magenta-readable": "#a60e5b",
+        "--mw-cyan-readable": "#005f80",
+        "--mw-yellow-readable": "#685000",
+        "--mw-violet-readable": "#5b21b6",
+        "--mw-radius-sm": "0.125rem",
+        "--mw-radius-md": "0.25rem",
+        "--mw-radius-lg": "0.375rem",
+        "--mw-frame-width": "2px",
+        "--mw-shadow-ink": "3px 3px 0 0 #0a1020",
+        "--mw-shadow-ink-lg": "6px 6px 0 0 #0a1020"
+      },
+      "dark": {
+        "--mw-paper": "#080b14",
+        "--mw-paper-raised": "#111728",
+        "--mw-ink": "#eef6ff",
+        "--mw-ink-soft": "#b8cae6",
+        "--mw-ink-faint": "#90a6c7",
+        "--mw-muted": "#1b243d",
+        "--mw-primary": "#00e5ff",
+        "--mw-primary-foreground": "#080b14",
+        "--mw-accent": "#ff3b9a",
+        "--mw-accent-foreground": "#080b14",
+        "--mw-on-accent": "#080b14",
+        "--mw-focus": "#00e5ff",
+        "--mw-magenta-readable": "#ff6bb5",
+        "--mw-cyan-readable": "#33ebff",
+        "--mw-yellow-readable": "#ffe64d",
+        "--mw-violet-readable": "#c8a2ff",
+        "--mw-shadow-ink": "3px 3px 0 0 #00e5ff",
+        "--mw-shadow-ink-lg": "5px 5px 0 0 #ff3b9a",
+        "--mw-dna-skew": "-12deg",
+        "--mw-dna-halftone-opacity": "0.14",
+        "--mw-dna-speedline-opacity": "0.3",
+        "--mw-dna-chromatic-x": "4px"
+      }
+    },
+    "clean-motion": {
+      "light": {
+        "--mw-paper": "#f8fafc",
+        "--mw-paper-raised": "#ffffff",
+        "--mw-ink": "#0f172a",
+        "--mw-ink-soft": "#334155",
+        "--mw-ink-faint": "#475569",
+        "--mw-muted": "#e2e8f0",
+        "--mw-primary": "#2563eb",
+        "--mw-primary-foreground": "#ffffff",
+        "--mw-accent": "#0ea5e9",
+        "--mw-accent-foreground": "#0f172a",
+        "--mw-on-accent": "#0f172a",
+        "--mw-focus": "#1d4ed8",
+        "--mw-magenta-readable": "#9d174d",
+        "--mw-cyan-readable": "#0369a1",
+        "--mw-yellow-readable": "#713f12",
+        "--mw-violet-readable": "#5b21b6",
+        "--mw-radius-sm": "0.375rem",
+        "--mw-radius-md": "0.625rem",
+        "--mw-radius-lg": "0.875rem",
+        "--mw-frame-width": "1px",
+        "--mw-shadow-ink": "0 2px 8px rgb(15 23 42 / 10%)",
+        "--mw-shadow-ink-lg": "0 10px 24px rgb(15 23 42 / 14%)",
+        "--mw-shadow-comic": "0 4px 12px rgb(15 23 42 / 10%)"
+      },
+      "dark": {
+        "--mw-paper": "#0b1120",
+        "--mw-paper-raised": "#111827",
+        "--mw-ink": "#f8fafc",
+        "--mw-ink-soft": "#cbd5e1",
+        "--mw-ink-faint": "#94a3b8",
+        "--mw-muted": "#1e293b",
+        "--mw-primary": "#60a5fa",
+        "--mw-primary-foreground": "#0b1120",
+        "--mw-accent": "#38bdf8",
+        "--mw-accent-foreground": "#0b1120",
+        "--mw-on-accent": "#0b1120",
+        "--mw-focus": "#60a5fa",
+        "--mw-magenta-readable": "#f472b6",
+        "--mw-cyan-readable": "#38bdf8",
+        "--mw-yellow-readable": "#fde047",
+        "--mw-violet-readable": "#c4b5fd",
+        "--mw-shadow-ink": "0 2px 10px rgb(0 0 0 / 45%)",
+        "--mw-shadow-ink-lg": "0 12px 28px rgb(0 0 0 / 55%)"
+      }
+    },
+    "cozy-rpg": {
+      "light": {
+        "--mw-paper": "#f6eedc",
+        "--mw-paper-raised": "#fdf9ef",
+        "--mw-ink": "#261b12",
+        "--mw-ink-soft": "#4d3927",
+        "--mw-ink-faint": "#624a35",
+        "--mw-muted": "#e9dcc0",
+        "--mw-primary": "#f59e0b",
+        "--mw-primary-foreground": "#261b12",
+        "--mw-accent": "#10b981",
+        "--mw-accent-foreground": "#14221b",
+        "--mw-on-accent": "#261b12",
+        "--mw-focus": "#9a3412",
+        "--mw-magenta-readable": "#9f1239",
+        "--mw-cyan-readable": "#0f6277",
+        "--mw-yellow-readable": "#713f12",
+        "--mw-violet-readable": "#5b21b6",
+        "--mw-radius-sm": "0.25rem",
+        "--mw-radius-md": "0.5rem",
+        "--mw-radius-lg": "0.75rem",
+        "--mw-frame-width": "2px",
+        "--mw-shadow-ink": "3px 3px 0 0 #3f2d1d",
+        "--mw-shadow-ink-lg": "6px 6px 0 0 #3f2d1d"
+      },
+      "dark": {
+        "--mw-paper": "#1b1510",
+        "--mw-paper-raised": "#261e17",
+        "--mw-ink": "#f7efe0",
+        "--mw-ink-soft": "#d9cbb2",
+        "--mw-ink-faint": "#b6a488",
+        "--mw-muted": "#352a20",
+        "--mw-primary": "#fbbf24",
+        "--mw-primary-foreground": "#1b1510",
+        "--mw-accent": "#34d399",
+        "--mw-accent-foreground": "#0c1f17",
+        "--mw-on-accent": "#1b1510",
+        "--mw-focus": "#fbbf24",
+        "--mw-magenta-readable": "#fb7185",
+        "--mw-cyan-readable": "#5eead4",
+        "--mw-yellow-readable": "#fcd34d",
+        "--mw-violet-readable": "#d8b4fe",
+        "--mw-shadow-ink": "3px 3px 0 0 #0a0705",
+        "--mw-shadow-ink-lg": "6px 6px 0 0 #0a0705"
+      }
+    }
+  }
+}

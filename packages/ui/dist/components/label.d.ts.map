@@ -1,0 +1,1 @@
+{"version":3,"file":"label.d.ts","sourceRoot":"","sources":["../../src/components/label.tsx"],"names":[],"mappings":"AAEA,OAAO,KAAK,KAAK,MAAM,OAAO,CAAC;AAE/B,OAAO,EAAE,KAAK,IAAI,cAAc,EAAE,MAAM,UAAU,CAAC;AAEnD,MAAM,MAAM,UAAU,GAAG,KAAK,CAAC,wBAAwB,CACrD,OAAO,cAAc,CAAC,IAAI,CAC3B,CAAC;AAEF,QAAA,MAAM,KAAK,yJAYT,CAAC;AAIH,OAAO,EAAE,KAAK,EAAE,CAAC"}
