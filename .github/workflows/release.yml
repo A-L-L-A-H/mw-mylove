@@ -24,6 +24,26 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
+      - name: Enable auto-merge on release pull request
+        if: steps.release.outputs.prs_created == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_JSON: ${{ steps.release.outputs.pr }}
+          PRS_JSON: ${{ steps.release.outputs.prs }}
+        run: |
+          set -euo pipefail
+          number="$(jq -r '.number // empty' <<< "$PR_JSON")"
+          if [[ -z "$number" ]]; then
+            number="$(jq -r '.[0].number // empty' <<< "$PRS_JSON")"
+          fi
+          if [[ -z "$number" ]]; then
+            echo "Release PR number unavailable; skipping auto-merge."
+            exit 0
+          fi
+          gh pr merge "$number" --repo "$GH_REPO" --auto --squash
+
   container:
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created }}
