@@ -88,6 +88,26 @@ function evaluateChecks(required, byName) {
   return { allPassed, anyPending };
 }
 
+function selectBestCheckRuns(runs) {
+  const byName = new Map();
+  for (const r of runs) {
+    const existing = byName.get(r.name);
+    if (!existing) {
+      byName.set(r.name, r);
+    } else if (existing.conclusion === "success") {
+      // Never overwrite a successful check run
+    } else if (r.conclusion === "success") {
+      byName.set(r.name, r);
+    } else if (existing.conclusion === "skipped" && r.status !== "completed") {
+      // Prefer an active check run over a skipped one from another workflow
+      byName.set(r.name, r);
+    } else if (r.status === "completed" && r.conclusion !== "skipped") {
+      byName.set(r.name, r);
+    }
+  }
+  return byName;
+}
+
 async function main() {
   const { sha, repo, checks, timeout, interval } = parseArgs();
   const start = Date.now();
@@ -98,60 +118,47 @@ async function main() {
   );
 
   while (Date.now() - start < timeout * 1000) {
-    const jqExpr =
-      ".check_runs[] | {name: .name, conclusion: .conclusion, status: .status}";
-    const json = run([
-      "api",
-      `repos/${repo}/commits/${sha}/check-runs`,
-      "--jq",
-      jqExpr,
-    ]);
-    if (!json) {
-      process.stdout.write("  No check runs yet, waiting...\n");
-      await new Promise((r) => setTimeout(r, interval * 1000));
-      continue;
-    }
-
-    const runs = json
-      .split("\n")
-      .filter(Boolean)
-      .map((l) => JSON.parse(l));
-    const byName = new Map();
-    for (const r of runs) {
-      const existing = byName.get(r.name);
-      if (!existing) {
-        byName.set(r.name, r);
-      } else if (existing.conclusion === "success") {
-        // Never overwrite a successful check run
-      } else if (r.conclusion === "success") {
-        byName.set(r.name, r);
-      } else if (
-        existing.conclusion === "skipped" &&
-        r.status !== "completed"
-      ) {
-        // Prefer an active check run over a skipped one from another workflow
-        byName.set(r.name, r);
-      } else if (r.status === "completed" && r.conclusion !== "skipped") {
-        byName.set(r.name, r);
-      }
-    }
-
-    const { allPassed, anyPending } = evaluateChecks(required, byName);
-
-    if (allPassed) {
-      process.stdout.write("All required checks passed.\n");
-      process.exit(0);
-    }
-
-    if (!anyPending) {
-      process.exit(1);
-    }
-
-    await new Promise((r) => setTimeout(r, interval * 1000));
+    const result = await pollOnce(required, interval, repo, sha);
+    if (result === "passed") return;
+    if (result === "failed") process.exit(1);
   }
 
   process.stderr.write(`Timeout after ${timeout}s waiting for checks\n`);
   process.exit(1);
+}
+
+async function pollOnce(required, interval, repo, sha) {
+  const jqExpr =
+    ".check_runs[] | {name: .name, conclusion: .conclusion, status: .status}";
+  const json = run([
+    "api",
+    `repos/${repo}/commits/${sha}/check-runs`,
+    "--jq",
+    jqExpr,
+  ]);
+  if (!json) {
+    process.stdout.write("  No check runs yet, waiting...\n");
+    await new Promise((r) => setTimeout(r, interval * 1000));
+    return "pending";
+  }
+
+  const runs = json
+    .split("\n")
+    .filter(Boolean)
+    .map((l) => JSON.parse(l));
+  const byName = selectBestCheckRuns(runs);
+
+  const { allPassed, anyPending } = evaluateChecks(required, byName);
+
+  if (allPassed) {
+    process.stdout.write("All required checks passed.\n");
+    return "passed";
+  }
+
+  if (!anyPending) return "failed";
+
+  await new Promise((r) => setTimeout(r, interval * 1000));
+  return "pending";
 }
 
 try {
