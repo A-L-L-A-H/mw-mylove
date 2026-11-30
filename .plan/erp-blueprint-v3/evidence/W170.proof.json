@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W170",
+  "code": "W170",
+  "parent_proof_hashes": [
+    "162820f896704570a063de71674f7149c7db193678f7725458358d1b967314cd"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/addons/mrp/tests/mrp-workcenter.test.ts",
+      "exit_code": 0,
+      "duration_ms": 255,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W9.1 work center stores capacity",
+      "satisfied": true
+    },
+    {
+      "criterion": "W9.1 routing operation links work center",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-30T03:03:46.845Z",
+  "envelope_sha256": "24f6cb80a14b1c96111389ccd8c655fb6f6703d851dfde027b42d693d5940e67"
+}

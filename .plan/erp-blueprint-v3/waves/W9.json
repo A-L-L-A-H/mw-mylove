@@ -1,0 +1,1064 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "erp-blueprint-v3",
+  "wave_id": "W9",
+  "title": "Wave 9: Advanced applications",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W169",
+      "code": "W169",
+      "kind": "task",
+      "title": "W9.1 Implement BOM model",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/mrp/src/mrp-bom.ts",
+          "packages/addons/mrp/tests/mrp-bom.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W168"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/mrp/tests/mrp-bom.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.1 BOM lists components and quantities",
+          "W9.1 multi level BOM expands recursively"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W169",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W169.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W170",
+      "code": "W170",
+      "kind": "task",
+      "title": "W9.1 Implement work centers",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/mrp/src/mrp-workcenter.ts",
+          "packages/addons/mrp/tests/mrp-workcenter.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W169"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/mrp/tests/mrp-workcenter.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.1 work center stores capacity",
+          "W9.1 routing operation links work center"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W170",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W170.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W171",
+      "code": "W171",
+      "kind": "task",
+      "title": "W9.2 Implement quality checks",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/mrp/src/quality-checks.ts",
+          "packages/addons/mrp/tests/quality-checks.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W170"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/mrp/tests/quality-checks.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.2 control point creates check",
+          "W9.2 failure disposition recorded"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W171",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W171.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W172",
+      "code": "W172",
+      "kind": "task",
+      "title": "W9.2 Implement maintenance equipment",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/mrp/src/maintenance-equipment.ts",
+          "packages/addons/mrp/tests/maintenance-equipment.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W171"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/mrp/tests/maintenance-equipment.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.2 equipment links to asset",
+          "W9.2 preventive request scheduled from interval"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W172",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W172.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W173",
+      "code": "W173",
+      "kind": "task",
+      "title": "W9.3 Implement ECO model",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/mrp/src/plm-eco.ts",
+          "packages/addons/mrp/tests/plm-eco.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W172"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/mrp/tests/plm-eco.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.3 ECO records change and approval",
+          "W9.3 applied ECO updates BOM version"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W173",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W173.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W174",
+      "code": "W174",
+      "kind": "task",
+      "title": "W9.3 Implement BOM versioning",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/mrp/src/bom-versioning.ts",
+          "packages/addons/mrp/tests/bom-versioning.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W173"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/mrp/tests/bom-versioning.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.3 version increment preserves prior rows",
+          "W9.3 effective date selects active version"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W174",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W174.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W175",
+      "code": "W175",
+      "kind": "task",
+      "title": "W9.4 Implement subscription plan",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/subscription/src/subscription-plan.ts",
+          "packages/addons/subscription/tests/subscription-plan.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W174"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/subscription/tests/subscription-plan.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.4 plan stores billing cycle",
+          "W9.4 renewal creates invoice line"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W175",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W175.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W176",
+      "code": "W176",
+      "kind": "task",
+      "title": "W9.4 Implement rental order",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/rental/src/rental-order.ts",
+          "packages/addons/rental/tests/rental-order.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W175"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/rental/tests/rental-order.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.4 availability checked before quote",
+          "W9.4 late return records fee"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W176",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W176.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W177",
+      "code": "W177",
+      "kind": "task",
+      "title": "W9.5 Implement website page",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/website/src/website-page.ts",
+          "packages/addons/website/tests/website-page.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W176"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/website/tests/website-page.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.5 page stores slug and locale",
+          "W9.5 duplicate slug rejected"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W177",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W177.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W178",
+      "code": "W178",
+      "kind": "task",
+      "title": "W9.5 Implement eCommerce cart",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/website_sale/src/ecommerce-cart.ts",
+          "packages/addons/website_sale/tests/ecommerce-cart.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W177"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/website_sale/tests/ecommerce-cart.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.5 cart line syncs price from pricelist",
+          "W9.5 checkout creates order"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W178",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W178.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W179",
+      "code": "W179",
+      "kind": "task",
+      "title": "W9.5 Implement portal access",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/portal/src/portal-access.ts",
+          "packages/addons/portal/tests/portal-access.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W178"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/portal/tests/portal-access.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.5 portal user sees only own documents",
+          "W9.5 signed token expires"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W179",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W179.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W180",
+      "code": "W180",
+      "kind": "task",
+      "title": "W9.6 Implement mass mailing",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/mass_mailing/src/mass-mailing.ts",
+          "packages/addons/mass_mailing/tests/mass-mailing.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W179"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/mass_mailing/tests/mass-mailing.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.6 audience list filters recipients",
+          "W9.6 delivery metrics recorded"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W180",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W180.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W181",
+      "code": "W181",
+      "kind": "task",
+      "title": "W9.6 Implement event and survey",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/event/src/event-survey.ts",
+          "packages/addons/event/tests/event-survey.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W180"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/event/tests/event-survey.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.6 registration creates attendee",
+          "W9.6 survey scoring returns result"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W181",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W181.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W182",
+      "code": "W182",
+      "kind": "task",
+      "title": "W9.7 Implement documents workspace",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/documents/src/documents-workspace.ts",
+          "packages/addons/documents/tests/documents-workspace.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W181"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/documents/tests/documents-workspace.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.7 folder access inherits parent rights",
+          "W9.7 version row stores checksum"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W182",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W182.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W183",
+      "code": "W183",
+      "kind": "task",
+      "title": "W9.7 Implement sign spreadsheet dashboard",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/documents/src/sign-spreadsheet-dashboard.ts",
+          "packages/addons/documents/tests/sign-spreadsheet-dashboard.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W182"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/documents/tests/sign-spreadsheet-dashboard.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.7 sign evidence log append only",
+          "W9.7 dashboard card binds report action"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W183",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W183.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W184",
+      "code": "W184",
+      "kind": "task",
+      "title": "W9.8 Implement fleet field service helpdesk",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/fleet/src/fleet-fieldservice-helpdesk.ts",
+          "packages/addons/fleet/tests/fleet-fieldservice-helpdesk.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Every addon has an owner, support status, compatibility range and test suite."
+          },
+          {
+            "id": "INV-02",
+            "rule": "Every business workflow has explicit cancellation, reversal or failure semantics."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W183"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W9.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/fleet/tests/fleet-fieldservice-helpdesk.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W9.8 vehicle assignment has date range",
+          "W9.8 ticket links to field service worksheet"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W184",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W184.proof.json"
+      }
+    }
+  ]
+}

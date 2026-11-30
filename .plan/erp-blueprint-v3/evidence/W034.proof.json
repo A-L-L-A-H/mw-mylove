@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W034",
+  "code": "W034",
+  "parent_proof_hashes": [
+    "a6a75dc57aa8eb9d0cec78f281fe98f60bdc472884f96093e04c0700e5acd2d5"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/orm/tests/identifier-normalizer.test.ts",
+      "exit_code": 0,
+      "duration_ms": 354,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W2.2 academy.course maps to academy_course",
+      "satisfied": true
+    },
+    {
+      "criterion": "W2.2 overlong identifier fails with IDENTIFIER_TOO_LONG",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "antigravity",
+  "verified_at": "2026-11-29T08:38:55.145Z",
+  "envelope_sha256": "2773638e2731f81787325b85f2f8d49670ca005e33494ec243e8528bfd988e9d"
+}

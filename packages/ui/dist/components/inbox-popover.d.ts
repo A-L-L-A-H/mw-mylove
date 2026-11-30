@@ -1,0 +1,28 @@
+import type { ReactNode } from "react";
+import type { PixelFxProp } from "../pixelfx-registry.js";
+export type InboxPopoverProps = {
+    title: string;
+    subtitle?: string;
+    triggerId?: string;
+    triggerLabel?: string;
+    triggerTitle?: string;
+    triggerIcon?: ReactNode;
+    unreadCount?: number;
+    isEmpty?: boolean;
+    unavailable?: boolean;
+    loading?: boolean;
+    loadingLabel?: string;
+    error?: ReactNode;
+    onRetry?: () => void;
+    emptyTitle?: string;
+    emptyDescription?: string;
+    emptyIcon?: ReactNode;
+    headerAction?: ReactNode;
+    emptyLabel?: string;
+    fx?: PixelFxProp;
+    children?: ReactNode;
+    footer?: ReactNode;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+};
+export declare function InboxPopover({ title, subtitle, triggerLabel, unreadCount, isEmpty, emptyLabel, fx, children, }: InboxPopoverProps): import("react").JSX.Element;

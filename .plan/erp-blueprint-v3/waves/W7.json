@@ -1,0 +1,1248 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "erp-blueprint-v3",
+  "wave_id": "W7",
+  "title": "Wave 7: Core business foundation",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W133",
+      "code": "W133",
+      "kind": "task",
+      "title": "W7.1 Implement partner model",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/contacts/src/partner-model.ts",
+          "packages/addons/contacts/tests/partner-model.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W132"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/contacts/tests/partner-model.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.1 partner stores person and company flag",
+          "W7.1 address fields derive from base conventions"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W133",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W133.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W134",
+      "code": "W134",
+      "kind": "task",
+      "title": "W7.1 Implement partner hierarchy",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/contacts/src/partner-hierarchy.ts",
+          "packages/addons/contacts/tests/partner-hierarchy.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W133"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/contacts/tests/partner-hierarchy.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.1 parent path computed",
+          "W7.1 child_of traversal returns descendants"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W134",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W134.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W135",
+      "code": "W135",
+      "kind": "task",
+      "title": "W7.2 Implement product template",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/product/src/product-template.ts",
+          "packages/addons/product/tests/product-template.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W134"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/product/tests/product-template.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.2 product template has variants",
+          "W7.2 variant attributes validated"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W135",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W135.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W136",
+      "code": "W136",
+      "kind": "task",
+      "title": "W7.2 Implement UoM pricelist tax",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/product/src/uom-pricelist-tax.ts",
+          "packages/addons/product/tests/uom-pricelist-tax.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W135"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/product/tests/uom-pricelist-tax.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.2 UoM conversion uses factor",
+          "W7.2 pricelist rule applies tax mapping"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W136",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W136.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W137",
+      "code": "W137",
+      "kind": "task",
+      "title": "W7.3 Implement CRM lead",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/crm/src/crm-lead.ts",
+          "packages/addons/crm/tests/crm-lead.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W136"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/crm/tests/crm-lead.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.3 lead converts to opportunity",
+          "W7.3 lost reason required on lost stage"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W137",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W137.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W138",
+      "code": "W138",
+      "kind": "task",
+      "title": "W7.3 Implement CRM pipeline",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/crm/src/crm-pipeline.ts",
+          "packages/addons/crm/tests/crm-pipeline.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W137"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/crm/tests/crm-pipeline.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.3 stage order deterministic",
+          "W7.3 team assignment rule applies"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W138",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W138.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W139",
+      "code": "W139",
+      "kind": "task",
+      "title": "W7.4 Implement sales order",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/sale/src/sale-order.ts",
+          "packages/addons/sale/tests/sale-order.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W138"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/sale/tests/sale-order.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.4 quotation confirms to order",
+          "W7.4 order line applies tax and discount"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W139",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W139.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W140",
+      "code": "W140",
+      "kind": "task",
+      "title": "W7.4 Implement sale delivery invoice links",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/sale/src/sale-delivery-invoice-links.ts",
+          "packages/addons/sale/tests/sale-delivery-invoice-links.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W139"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/sale/tests/sale-delivery-invoice-links.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.4 confirmed order creates delivery link",
+          "W7.4 invoice policy creates invoice link"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W140",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W140.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W141",
+      "code": "W141",
+      "kind": "task",
+      "title": "W7.5 Implement purchase order",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/purchase/src/purchase-order.ts",
+          "packages/addons/purchase/tests/purchase-order.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W140"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/purchase/tests/purchase-order.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.5 RFQ confirms to purchase order",
+          "W7.5 approval required before confirmation"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W141",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W141.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W142",
+      "code": "W142",
+      "kind": "task",
+      "title": "W7.5 Implement purchase receipt flow",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/purchase/src/purchase-receipt-flow.ts",
+          "packages/addons/purchase/tests/purchase-receipt-flow.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W141"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/purchase/tests/purchase-receipt-flow.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.5 receipt creates stock move",
+          "W7.5 three way match compares order receipt bill"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W142",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W142.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W143",
+      "code": "W143",
+      "kind": "task",
+      "title": "W7.6 Implement stock location",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/stock/src/stock-location.ts",
+          "packages/addons/stock/tests/stock-location.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W142"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/stock/tests/stock-location.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.6 location tree derives from parent path",
+          "W7.6 warehouse links to locations"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W143",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W143.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W144",
+      "code": "W144",
+      "kind": "task",
+      "title": "W7.6 Implement stock move reservation",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/stock/src/stock-move-reservation.ts",
+          "packages/addons/stock/tests/stock-move-reservation.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W143"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/stock/tests/stock-move-reservation.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.6 reservation concurrency safe",
+          "W7.6 negative stock blocked unless policy allows"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W144",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W144.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W145",
+      "code": "W145",
+      "kind": "task",
+      "title": "W7.7 Implement accounting ledger",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/account/src/account-ledger.ts",
+          "packages/addons/account/tests/account-ledger.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W144"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/account/tests/account-ledger.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.7 posted move balances debit and credit",
+          "W7.7 locked period rejects backdated posting"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W145",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W145.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W146",
+      "code": "W146",
+      "kind": "task",
+      "title": "W7.7 Implement reconciliation",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/account/src/account-reconciliation.ts",
+          "packages/addons/account/tests/account-reconciliation.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W145"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/account/tests/account-reconciliation.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.7 reconciliation matches open items",
+          "W7.7 posted entry immutable except reversal"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W146",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W146.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W147",
+      "code": "W147",
+      "kind": "task",
+      "title": "W7.8 Implement project task",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/project/src/project-task.ts",
+          "packages/addons/project/tests/project-task.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W146"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/project/tests/project-task.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.8 task belongs to project stage",
+          "W7.8 subtask link uses parent field"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W147",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W147.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W148",
+      "code": "W148",
+      "kind": "task",
+      "title": "W7.8 Implement timesheet",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/project/src/timesheet.ts",
+          "packages/addons/project/tests/timesheet.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W147"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/project/tests/timesheet.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.8 timesheet entry links analytic account",
+          "W7.8 billable flag drives invoice line"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W148",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W148.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W149",
+      "code": "W149",
+      "kind": "task",
+      "title": "W7.9 Implement HR employee",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/hr/src/hr-employee.ts",
+          "packages/addons/hr/tests/hr-employee.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W148"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/hr/tests/hr-employee.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.9 employee links to user and department",
+          "W7.9 manager hierarchy resolves"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W149",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W149.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W150",
+      "code": "W150",
+      "kind": "task",
+      "title": "W7.9 Implement HR resource calendar",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/hr/src/hr-resource-calendar.ts",
+          "packages/addons/hr/tests/hr-resource-calendar.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W149"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/hr/tests/hr-resource-calendar.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.9 calendar working hours computed",
+          "W7.9 attendance pairs check in and check out"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W150",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W150.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W151",
+      "code": "W151",
+      "kind": "task",
+      "title": "W7.10 Implement POS session",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "deep",
+        "risk_tier": "R2",
+        "attempts": 1
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/point_of_sale/src/pos-session.ts",
+          "packages/addons/point_of_sale/tests/pos-session.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W150"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/point_of_sale/tests/pos-session.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.10 session open records cashbox",
+          "W7.10 session close computes difference"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W151",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W151.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W7/W152",
+      "code": "W152",
+      "kind": "task",
+      "title": "W7.10 Implement POS order payment",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "deep",
+        "risk_tier": "R2",
+        "attempts": 1
+      },
+      "governance": {
+        "owner_files": [
+          "packages/addons/point_of_sale/src/pos-order-payment.ts",
+          "packages/addons/point_of_sale/tests/pos-order-payment.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No accounting/stock operation may bypass its ledger/movement invariants."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W151"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W7.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/addons/point_of_sale/tests/pos-order-payment.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W7.10 payment finalizes against provider reference",
+          "W7.10 offline queue dedups device sequence"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W152",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W152.proof.json"
+      }
+    }
+  ]
+}

@@ -8,7 +8,8 @@
     "scripts/**/*.ts",
     "packages/**/*.ts",
     "apps/**/*.ts",
-    "apps/**/*.tsx"
+    "apps/**/*.tsx",
+    "tests/**/*.ts"
   ],
   "exclude": ["node_modules", "**/.next/**", "**/dist/**"]
 }

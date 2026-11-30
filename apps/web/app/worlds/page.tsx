@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRightIcon } from "@moonwitness/ui/icons/arrow-right";
-import { PageHeader } from "@moonwitness/ui/components/page-header";
+import { ArrowRightIcon } from "@mw/ui/icons/arrow-right";
+import { PageHeader } from "@mw/ui/components/page-header";
 import { getLocale } from "../lib/locale";
 import { WORLDS } from "../world-data";
 

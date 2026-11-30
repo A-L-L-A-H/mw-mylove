@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W020",
+  "code": "W020",
+  "parent_proof_hashes": [
+    "7ac154ccfed0731e99306371ef44502faf9b0ee83a0a17c235b8df526aa195e1"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/kernel/tests/savepoint.test.ts",
+      "exit_code": 0,
+      "duration_ms": 528,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/erp-blueprint-v3/.leases.local.json",
+    ".plan/erp-blueprint-v3/waves/W1.json",
+    ".plan/erp-blueprint-v3/evidence/W018.proof.json",
+    ".plan/erp-blueprint-v3/evidence/W019.proof.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W1.2 savepoint rollback restores prior row state",
+      "satisfied": true
+    },
+    {
+      "criterion": "W1.2 nested savepoint releases in LIFO order",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "deep",
+  "agent_runtime": "antigravity-main",
+  "verified_at": "2026-11-29T07:13:34.910Z",
+  "envelope_sha256": "839a8735d23e8a1af0f32cf2bc9b61cddc2e670b52235374205c5b41cf69c8ca"
+}

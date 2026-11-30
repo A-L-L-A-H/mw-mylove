@@ -1,0 +1,51 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Dialog as RadixDialog } from "radix-ui";
+import { useEffect } from "react";
+import { JaggedBorderSvg, PixelFxComponentLayer, usePixelFxBurst, } from "../pixelfx.js";
+import { resolveComponentPixelFx, } from "../pixelfx-registry.js";
+export const Dialog = RadixDialog.Root;
+export const DialogTrigger = RadixDialog.Trigger;
+export const DialogClose = RadixDialog.Close;
+export function DialogContent({ jagged = true, fx = "auto", fxPalette, className, children, ...props }) {
+    const burst = usePixelFxBurst();
+    const autoFx = resolveComponentPixelFx("dialog");
+    const resolvedEffectId = fx === false ? null : fx === "auto" ? autoFx.effectId : fx;
+    useEffect(() => {
+        if (resolvedEffectId) {
+            burst.trigger();
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [resolvedEffectId]);
+    return (_jsxs(RadixDialog.Portal, { children: [_jsx(RadixDialog.Overlay, { className: "mw-ui-overlay" }), _jsxs(RadixDialog.Content, { className: className
+                    ? `mw-ui-dialog-content ${className}`
+                    : "mw-ui-dialog-content", "data-jagged": jagged ? "true" : undefined, "data-pixelfx": resolvedEffectId ?? undefined, "data-pixelfx-ready": resolvedEffectId ? "true" : undefined, ...props, children: [jagged ? _jsx(JaggedBorderSvg, { color: "var(--mw-magenta)" }) : null, resolvedEffectId ? (_jsx(PixelFxComponentLayer, { effectId: resolvedEffectId, paletteId: fxPalette ?? autoFx.paletteId, layer: autoFx.layer, loop: false, active: burst.active, speed: autoFx.speed, seed: autoFx.seed + burst.triggerKey, lightK: autoFx.lightK, triggerKey: burst.triggerKey, placement: "background", onComplete: burst.handleComplete })) : null, children] })] }));
+}
+export function DialogHeader({ style, ...props }) {
+    return (_jsx("div", { style: { display: "grid", gap: "0.35rem", ...style }, ...props }));
+}
+export function DialogFooter({ style, showCloseButton: _showCloseButton, ...props }) {
+    return (_jsx("div", { style: {
+            display: "flex",
+            justifyContent: "flex-end",
+            gap: "0.5rem",
+            flexWrap: "wrap",
+            ...style,
+        }, ...props }));
+}
+export function DialogTitle({ style, ...props }) {
+    return (_jsx(RadixDialog.Title, { style: { margin: 0, fontSize: "1.08rem", fontWeight: 700, ...style }, ...props }));
+}
+export function DialogDescription({ style, ...props }) {
+    return (_jsx(RadixDialog.Description, { style: {
+            margin: 0,
+            fontSize: "0.86rem",
+            color: "var(--mw-muted-foreground)",
+            ...style,
+        }, ...props }));
+}
+
+
+
+
+

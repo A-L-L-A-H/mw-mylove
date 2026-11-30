@@ -1,0 +1,21 @@
+{
+  "name": "@mw/integrations",
+  "version": "1.0.0",
+  "description": "MoonWitness external integrations: SMTP, OAuth, payment and carrier adapters",
+  "type": "module",
+  "main": "./src/smtp-gateway.ts",
+  "exports": {
+    ".": "./src/smtp-gateway.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.8.2"
+  },
+  "peerDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

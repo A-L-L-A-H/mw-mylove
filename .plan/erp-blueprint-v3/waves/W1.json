@@ -1,0 +1,1000 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "erp-blueprint-v3",
+  "wave_id": "W1",
+  "title": "Wave 1: Kernel and database bootstrap",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W015",
+      "code": "W015",
+      "kind": "task",
+      "title": "W1.1 Implement environment type",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/env.ts",
+          "packages/kernel/tests/env.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W014"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/env.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.1 Env exposes db user tenant companies lang tz registry_generation request_id",
+          "W1.1 constructor rejects missing tenant"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W015",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W015.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W016",
+      "code": "W016",
+      "kind": "task",
+      "title": "W1.1 Implement principal type",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/principal.ts",
+          "packages/kernel/tests/principal.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W015"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/principal.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.1 principal resolves groups and active companies",
+          "W1.1 empty groups yields no grants"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W016",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W016.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W017",
+      "code": "W017",
+      "kind": "task",
+      "title": "W1.1 Implement context type",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/context.ts",
+          "packages/kernel/tests/context.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W016"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/context.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.1 merge returns new context",
+          "W1.1 original context unchanged after merge"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W017",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W017.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W018",
+      "code": "W018",
+      "kind": "task",
+      "title": "W1.2 Implement database connector",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/connector.ts",
+          "packages/kernel/tests/connector.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W017"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/connector.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.2 connector opens pool from config",
+          "W1.2 invalid config throws DB_CONFIG_INVALID"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W018",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W018.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W019",
+      "code": "W019",
+      "kind": "task",
+      "title": "W1.2 Implement transaction wrapper",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/transaction.ts",
+          "packages/kernel/tests/transaction.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W018"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/transaction.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.2 commit persists write",
+          "W1.2 thrown callback rolls back write"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W019",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W019.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W020",
+      "code": "W020",
+      "kind": "task",
+      "title": "W1.2 Implement savepoint wrapper",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "deep",
+        "risk_tier": "R2",
+        "attempts": 1
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/savepoint.ts",
+          "packages/kernel/tests/savepoint.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W019"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/savepoint.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.2 savepoint rollback restores prior row state",
+          "W1.2 nested savepoint releases in LIFO order"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W020",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W020.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W021",
+      "code": "W021",
+      "kind": "task",
+      "title": "W1.3 Implement tenant resolver",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/tenant-resolver.ts",
+          "packages/kernel/tests/tenant-resolver.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W020"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/tenant-resolver.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.3 resolver maps tenant key to database name",
+          "W1.3 unknown tenant throws TENANT_NOT_FOUND"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W021",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W021.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W022",
+      "code": "W022",
+      "kind": "task",
+      "title": "W1.3 Implement database selector",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/db-selector.ts",
+          "packages/kernel/tests/db-selector.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W021"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/db-selector.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.3 selector returns pinned registry generation with connection",
+          "W1.3 selector rejects missing generation"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W022",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W022.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W023",
+      "code": "W023",
+      "kind": "task",
+      "title": "W1.4 Implement registry generation interface",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/registry-generation.ts",
+          "packages/kernel/tests/registry-generation.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W022"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/registry-generation.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.4 identity contains six blueprint components",
+          "W1.4 hash changes when addon_code_digest changes"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W023",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W023.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W024",
+      "code": "W024",
+      "kind": "task",
+      "title": "W1.4 Implement lock manager",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/lock-manager.ts",
+          "packages/kernel/tests/lock-manager.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W023"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/lock-manager.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.4 second acquire on same database fails",
+          "W1.4 release allows next acquire"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W024",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W024.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W025",
+      "code": "W025",
+      "kind": "task",
+      "title": "W1.5 Implement migration ledger",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/migration-ledger.ts",
+          "packages/kernel/tests/migration-ledger.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W024"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/migration-ledger.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.5 ledger records applied migration checksum",
+          "W1.5 replay skips already applied checksum"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W025",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W025.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W026",
+      "code": "W026",
+      "kind": "task",
+      "title": "W1.5 Implement schema introspector",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/schema-introspector.ts",
+          "packages/kernel/tests/schema-introspector.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W025"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/schema-introspector.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.5 introspector lists tables and columns",
+          "W1.5 introspector returns empty list on empty database"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W026",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W026.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W027",
+      "code": "W027",
+      "kind": "task",
+      "title": "W1.6 Implement db init and check CLI",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/cli/src/db-commands.ts",
+          "packages/cli/tests/db-commands.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W026"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/cli/tests/db-commands.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.6 db init creates empty schema",
+          "W1.6 db check exits 0 on empty initialized database"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W027",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W027.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W028",
+      "code": "W028",
+      "kind": "task",
+      "title": "W1.6 Implement db backup and restore-check CLI",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/cli/src/restore-check.ts",
+          "packages/cli/tests/restore-check.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W027"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/cli/tests/restore-check.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.6 backup writes archive artifact",
+          "W1.6 restore-check exits 1 on corrupt archive"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W028",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W028.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W029",
+      "code": "W029",
+      "kind": "task",
+      "title": "W1.7 Implement structured logger",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/logger.ts",
+          "packages/kernel/tests/logger.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W028"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/logger.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.7 log line contains request_id tenant_id database_id user_id registry_generation",
+          "W1.7 logger redacts token field"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W029",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W029.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W030",
+      "code": "W030",
+      "kind": "task",
+      "title": "W1.7 Implement request correlation",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/kernel/src/correlation.ts",
+          "packages/kernel/tests/correlation.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No cache key may omit context that changes data visibility/value."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W029"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/kernel/tests/correlation.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W1.7 correlation id propagates into logger context",
+          "W1.7 missing incoming id generates ULID"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W030",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W030.proof.json"
+      }
+    }
+  ]
+}

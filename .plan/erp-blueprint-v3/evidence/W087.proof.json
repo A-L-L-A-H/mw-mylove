@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W087",
+  "code": "W087",
+  "parent_proof_hashes": [
+    "6375136e63d8e13f41299e99055872218b48276d83451461fe2065d833358cad"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/modules/tests/install-commands-ledger.test.ts",
+      "exit_code": 0,
+      "duration_ms": 261,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/modules/src/install-commands-ledger.ts",
+    "packages/modules/tests/install-commands-ledger.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W4.6 ledger writes phase and checkpoint",
+      "satisfied": true
+    },
+    {
+      "criterion": "W4.6 interrupted install resumes from checkpoint",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T09:04:13.325Z",
+  "envelope_sha256": "178b01865097ad7e0e086ac8ec8949b260d61bbe9117d129ea5ff251597f7689"
+}

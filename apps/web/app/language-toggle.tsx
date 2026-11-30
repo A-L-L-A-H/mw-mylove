@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Button } from "@moonwitness/ui/components/button";
+import { Button } from "@mw/ui/components/button";
 import type { Locale } from "./lib/locale";
 
 export function LanguageToggle({ locale }: { locale: Locale }) {

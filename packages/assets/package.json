@@ -1,0 +1,41 @@
+{
+  "name": "@mw/assets",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Framework-independent MoonWitness brand and visual assets",
+  "license": "ISC",
+  "files": [
+    "brand",
+    "!brand/source/**",
+    "!source/**",
+    "fonts",
+    "fonts.css",
+    "icons",
+    "illustrations",
+    "materials",
+    "sounds",
+    "animation",
+    "environments",
+    "scenes",
+    "manifest.json",
+    "empire-pack.json",
+    "licenses.json",
+    "README.md"
+  ],
+  "exports": {
+    "./brand/*": "./brand/*",
+    "./fonts/*": "./fonts/*",
+    "./fonts.css": "./fonts.css",
+    "./icons/*": "./icons/*",
+    "./illustrations/*": "./illustrations/*",
+    "./materials/*": "./materials/*",
+    "./sounds/*": "./sounds/*",
+    "./manifest.json": "./manifest.json",
+    "./empire-pack.json": "./empire-pack.json",
+    "./licenses.json": "./licenses.json",
+    "./animation/*": "./animation/*",
+    "./environments/*": "./environments/*",
+    "./scenes/*": "./scenes/*"
+  }
+}

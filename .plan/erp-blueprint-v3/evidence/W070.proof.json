@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W070",
+  "code": "W070",
+  "parent_proof_hashes": [
+    "6510c39f38c6ed38b94c641d0c5f2067b0fdf03b621c6079cba105ab07c8717c"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/metadata/tests/report-paperformat.test.ts",
+      "exit_code": 0,
+      "duration_ms": 275,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/metadata/src/report-paperformat.ts",
+    "packages/metadata/tests/report-paperformat.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W3.8 paper format stores page size margins",
+      "satisfied": true
+    },
+    {
+      "criterion": "W3.8 report action binds model and template",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:58:08.065Z",
+  "envelope_sha256": "46c77efed5faa3047c43ce3231db5ec083dcb9b174fd9c3f8f48e78448ca9210"
+}

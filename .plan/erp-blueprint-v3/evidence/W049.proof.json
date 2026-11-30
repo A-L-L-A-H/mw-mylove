@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W049",
+  "code": "W049",
+  "parent_proof_hashes": [
+    "f4e78729a913ac7bb3aec2ef5ed398d7e72a0875b7c11a9f5bdb1c48caf6965d"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/orm/tests/inverse-search.test.ts",
+      "exit_code": 0,
+      "duration_ms": 382,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W2.9 inverse write propagates to source",
+      "satisfied": true
+    },
+    {
+      "criterion": "W2.9 search handler returns valid domain AST",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "antigravity",
+  "verified_at": "2026-11-29T08:39:09.328Z",
+  "envelope_sha256": "948a9a9b38e434012c68cbd7e04cbe1d0918040108ac80b57be6f918898087c9"
+}

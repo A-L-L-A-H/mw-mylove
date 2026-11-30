@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W180",
+  "code": "W180",
+  "parent_proof_hashes": [
+    "af1202273443851cc88d69e5fbf42bcdb1f3fa17fbd2def7e1b019a0b9ec25b0"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/addons/mass_mailing/tests/mass-mailing.test.ts",
+      "exit_code": 0,
+      "duration_ms": 547,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/addons/mass_mailing/src/mass-mailing.ts",
+    "packages/addons/mass_mailing/tests/mass-mailing.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W9.6 audience list filters recipients",
+      "satisfied": true
+    },
+    {
+      "criterion": "W9.6 delivery metrics recorded",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-30T03:14:27.570Z",
+  "envelope_sha256": "00b0ec0048c382c13cb36ffd085704cd878c09afce4740caadb2c8d298ee3c74"
+}

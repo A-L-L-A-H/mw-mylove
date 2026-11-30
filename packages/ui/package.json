@@ -1,0 +1,107 @@
+{
+  "name": "@mw/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MoonWitness Design System UI primitives, themes, motion, cartoon, game HUD, and templates.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./styles": "./styles.css",
+    "./styles/tokens.css": "./styles/tokens.css",
+    "./styles/visual-universe.css": "./styles/visual-universe.css",
+    "./components.css": "./components.css",
+    "./themes": {
+      "types": "./dist/themes.d.ts",
+      "import": "./dist/themes.js",
+      "default": "./dist/themes.js"
+    },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "import": "./dist/icons.js",
+      "default": "./dist/icons.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "import": "./dist/icons/*.js",
+      "default": "./dist/icons/*.js"
+    },
+    "./token-exporter": {
+      "types": "./dist/token-exporter.d.ts",
+      "import": "./dist/token-exporter.js",
+      "default": "./dist/token-exporter.js"
+    },
+    "./motion": {
+      "types": "./dist/motion.d.ts",
+      "import": "./dist/motion.js",
+      "default": "./dist/motion.js"
+    },
+    "./game": {
+      "types": "./dist/game.d.ts",
+      "import": "./dist/game.js",
+      "default": "./dist/game.js"
+    },
+    "./cartoon": {
+      "types": "./dist/cartoon.d.ts",
+      "import": "./dist/cartoon.js",
+      "default": "./dist/cartoon.js"
+    },
+    "./templates": {
+      "types": "./dist/templates.d.ts",
+      "import": "./dist/templates.js",
+      "default": "./dist/templates.js"
+    },
+    "./pixelfx": {
+      "types": "./dist/pixelfx.d.ts",
+      "import": "./dist/pixelfx.js",
+      "default": "./dist/pixelfx.js"
+    },
+    "./pixelfx-registry": {
+      "types": "./dist/pixelfx-registry.d.ts",
+      "import": "./dist/pixelfx-registry.js",
+      "default": "./dist/pixelfx-registry.js"
+    },
+    "./utils": {
+      "types": "./dist/utils.d.ts",
+      "import": "./dist/utils.js",
+      "default": "./dist/utils.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js",
+      "default": "./dist/components/*.js"
+    },
+    "./lib/*": {
+      "types": "./dist/lib/*.d.ts",
+      "import": "./dist/lib/*.js",
+      "default": "./dist/lib/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "radix-ui": "^1.6.7",
+    "sonner": "^2.0.8",
+    "pixelfx": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7"
+  }
+}

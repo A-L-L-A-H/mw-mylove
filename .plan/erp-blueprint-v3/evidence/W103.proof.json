@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W5/W103",
+  "code": "W103",
+  "parent_proof_hashes": [
+    "b17a7af399e05247a16517e7ccfc921bac6b606765c9c4a4297176b12043729b"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/web-runtime/tests/list-renderer.test.ts",
+      "exit_code": 0,
+      "duration_ms": 238,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/web-runtime/src/list-renderer.ts",
+    "packages/web-runtime/tests/list-renderer.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W5.5 list renders columns from metadata",
+      "satisfied": true
+    },
+    {
+      "criterion": "W5.5 pagination limit applied server side",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T23:42:55.901Z",
+  "envelope_sha256": "11e5bb28a4590af2bc722be090181d1f8d9d4a773f4bab708f32b65e016db44b"
+}

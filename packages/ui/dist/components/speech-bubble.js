@@ -1,0 +1,23 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useState } from "react";
+import { PixelFxComponentLayer } from "../pixelfx.js";
+import { resolveComponentPixelFx } from "../pixelfx-registry.js";
+import { cn } from "../utils.js";
+export function SpeechBubble({ speaker, tail = "left", variant = "default", children, fx = "auto", className = "", }) {
+    const [hovered, setHovered] = useState(false);
+    const fxEnabled = fx !== false;
+    const resolvedFx = resolveComponentPixelFx("speech-bubble", variant === "shout" ? "ink" : undefined);
+    return (_jsxs("div", { className: cn("mw-ui-speech-bubble", className), "data-tail": tail, "data-variant": variant, "data-pixelfx": fxEnabled ? resolvedFx.effectId : "none", "data-pixelfx-ready": "true", onMouseEnter: () => setHovered(true), onMouseLeave: () => setHovered(false), children: [fxEnabled ? (_jsx(PixelFxComponentLayer, { effectId: resolvedFx.effectId, paletteId: resolvedFx.paletteId, layer: resolvedFx.layer, loop: true, active: hovered, speed: resolvedFx.speed, seed: resolvedFx.seed, lightK: resolvedFx.lightK, placement: "background" })) : null, speaker ? (_jsx("strong", { className: "mw-ui-speech-bubble-speaker", children: speaker })) : null, _jsx("div", { className: "mw-ui-speech-bubble-body", children: children })] }));
+}
+export function StickerBadge({ tone = "yellow", tilt = "left", children, fx = "auto", className = "", }) {
+    const [hovered, setHovered] = useState(false);
+    const fxEnabled = fx !== false;
+    const resolvedFx = resolveComponentPixelFx("badge", tone);
+    return (_jsxs("span", { className: cn("mw-ui-sticker-badge", className), "data-tone": tone, "data-tilt": tilt, "data-pixelfx": fxEnabled ? resolvedFx.effectId : "none", "data-pixelfx-ready": "true", onMouseEnter: () => setHovered(true), onMouseLeave: () => setHovered(false), children: [fxEnabled ? (_jsx(PixelFxComponentLayer, { effectId: resolvedFx.effectId, paletteId: resolvedFx.paletteId, layer: resolvedFx.layer, loop: true, active: hovered, speed: resolvedFx.speed, seed: resolvedFx.seed, lightK: resolvedFx.lightK, placement: "background" })) : null, _jsx("span", { className: "mw-ui-sticker-badge-label", children: children })] }));
+}
+
+
+
+
+

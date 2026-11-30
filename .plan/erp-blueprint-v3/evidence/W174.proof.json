@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W9/W174",
+  "code": "W174",
+  "parent_proof_hashes": [
+    "695ead05722a343833931612f1798428111c6f9e6b61bff49ff8b642537e46ab"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/addons/mrp/tests/bom-versioning.test.ts",
+      "exit_code": 0,
+      "duration_ms": 255,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W9.3 version increment preserves prior rows",
+      "satisfied": true
+    },
+    {
+      "criterion": "W9.3 effective date selects active version",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-30T03:06:34.288Z",
+  "envelope_sha256": "dbc27264c427c1c7ddd787522a16e10c0a5dcadb50fe67dc1421df4e6c9c9e66"
+}

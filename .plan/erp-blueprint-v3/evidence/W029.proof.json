@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W029",
+  "code": "W029",
+  "parent_proof_hashes": [
+    "4e57bfe7309ce139ae0aedba79a722deb1729c05a60358a01bc074ac1dd58167"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/kernel/tests/logger.test.ts",
+      "exit_code": 0,
+      "duration_ms": 827,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/erp-blueprint-v3/.leases.local.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W1.7 log line contains request_id tenant_id database_id user_id registry_generation",
+      "satisfied": true
+    },
+    {
+      "criterion": "W1.7 logger redacts token field",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "antigravity-main",
+  "verified_at": "2026-11-29T07:20:53.538Z",
+  "envelope_sha256": "98f97a080b7ceb2683e22468201b0ba01e2ddb495c2b9b039f5f3cff34cd7ee6"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "l10n_id",
+  "label": "Indonesia Localization",
+  "version": "1.0.0",
+  "depends": ["account"],
+  "data": [
+    "data/chart_of_accounts.json",
+    "data/tax_groups.json",
+    "data/taxes.json",
+    "data/fiscal_positions.json"
+  ],
+  "effectiveDateOwnership": true
+}

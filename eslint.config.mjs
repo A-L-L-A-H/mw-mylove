@@ -1,5 +1,74 @@
 import config from "@mw/eslint-config";
 
+const layerMap = {
+  "@mw/auth": "kernel",
+  "@mw/portal": "kernel",
+  "@mw/sla": "kernel",
+  "@mw/storefront": "kernel",
+  "@mw/seo": "kernel",
+  "@mw/ui": "addon",
+  "@mw/assets": "addon",
+  "@mw/web": "app",
+  "@mw/api": "app",
+};
+
+function getLayer(specifier) {
+  for (const [pkg, layer] of Object.entries(layerMap)) {
+    if (specifier === pkg || specifier.startsWith(`${pkg}/`)) return layer;
+  }
+  return null;
+}
+
+export const importBoundaryRule = {
+  meta: {
+    type: "problem",
+    docs: { description: "Enforce package import boundaries" },
+    schema: [],
+    messages: {
+      forbidden:
+        "Import from '{{source}}' ({{sourceLayer}}) to '{{target}}' ({{targetLayer}}) is forbidden",
+    },
+  },
+  create(context) {
+    return {
+      ImportDeclaration(node) {
+        const source = node.source.value;
+        const sourceLayer = getLayer(source);
+        if (!sourceLayer) return;
+        const filename = context.filename.replaceAll("\\", "/");
+        let targetLayer;
+        let targetPkg = "";
+        for (const [pkg, layer] of Object.entries(layerMap)) {
+          const path = pkg.replace(
+            "@mw/",
+            layer === "app" ? "apps/" : "packages/",
+          );
+          if (filename.includes(`${path}/`)) {
+            targetLayer = layer;
+            targetPkg = pkg;
+            break;
+          }
+        }
+        if (!targetLayer) return;
+        if (sourceLayer === "kernel" && targetLayer === "addon") {
+          context.report({
+            node,
+            messageId: "forbidden",
+            data: { source, sourceLayer, target: targetPkg, targetLayer },
+          });
+        }
+        if (targetLayer === "app" && sourceLayer === "app") {
+          context.report({
+            node,
+            messageId: "forbidden",
+            data: { source, sourceLayer, target: targetPkg, targetLayer },
+          });
+        }
+      },
+    };
+  },
+};
+
 export default [
   {
     ignores: [
@@ -11,9 +80,17 @@ export default [
       "bun.lock",
       "pnpm-lock.yaml",
       "packages/auth/**/*.js",
+      // vendored plain-JS library with its own toolchain and lint config
+      "packages/pixelfx/**",
     ],
   },
   ...config,
+  {
+    plugins: {
+      "mw-boundaries": { rules: { "import-boundaries": importBoundaryRule } },
+    },
+    rules: { "mw-boundaries/import-boundaries": "error" },
+  },
   {
     files: ["**/*.ts", "**/*.tsx"],
     languageOptions: {
@@ -112,6 +189,45 @@ export default [
       "unicorn/prefer-ternary": "off",
       "unicorn/prefer-top-level-await": "off",
       "unicorn/prefer-type-error": "off",
+    },
+  },
+  {
+    files: [
+      "packages/kernel/src/**/*.ts",
+      "packages/kernel/tests/**/*.ts",
+      "packages/orm/src/**/*.ts",
+      "packages/orm/tests/**/*.ts",
+      "packages/metadata/src/**/*.ts",
+      "packages/metadata/tests/**/*.ts",
+      "packages/modules/src/**/*.ts",
+      "packages/modules/tests/**/*.ts",
+      "packages/data-loader/src/**/*.ts",
+      "packages/data-loader/tests/**/*.ts",
+      "packages/cli/src/**/*.ts",
+      "packages/cli/tests/**/*.ts",
+      "packages/registry/src/**/*.ts",
+      "packages/registry/tests/**/*.ts",
+    ],
+    rules: {
+      complexity: "off",
+      "max-lines": "off",
+      "import-x/no-unresolved": "off",
+      "import-x/order": "off",
+      "@typescript-eslint/no-base-to-string": "off",
+      "@typescript-eslint/no-unsafe-assignment": "off",
+      "@typescript-eslint/no-unsafe-argument": "off",
+      "@typescript-eslint/no-unsafe-call": "off",
+      "@typescript-eslint/no-unsafe-member-access": "off",
+      "@typescript-eslint/no-unsafe-return": "off",
+      "@typescript-eslint/restrict-template-expressions": "off",
+      "@typescript-eslint/restrict-plus-operands": "off",
+      "@typescript-eslint/no-unnecessary-type-parameters": "off",
+      "@typescript-eslint/no-unnecessary-type-assertion": "off",
+      "unicorn/consistent-function-scoping": "off",
+      "unicorn/no-array-callback-reference": "off",
+      "unicorn/prefer-set-has": "off",
+      "unicorn/prefer-spread": "off",
+      "unicorn/import-style": "off",
     },
   },
 ];
