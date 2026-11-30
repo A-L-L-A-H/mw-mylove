@@ -33,23 +33,38 @@ export interface RenderedSearchView {
   readonly savedFilters: readonly SavedSearchFilter[];
 }
 
-export function renderSearchView(input: SearchRenderInput): RenderedSearchView {
+function toSearchField(
+  node: SearchRenderInput["descriptor"]["root"]["children"][number],
+  fieldsMeta: Readonly<Record<string, SearchFieldMeta>>,
+): RenderedSearchField | null {
+  if (node.tag !== "field" || typeof node.attrs.name !== "string") {
+    return null;
+  }
+  const name = node.attrs.name;
+  const meta = fieldsMeta[name];
+  if (meta?.searchable === false) {
+    return null;
+  }
+  return {
+    name,
+    label: node.attrs.string ?? meta?.string ?? name,
+    type: meta?.type ?? "char",
+  };
+}
+
+function collectSearchFields(input: SearchRenderInput): RenderedSearchField[] {
   const fields: RenderedSearchField[] = [];
   for (const node of input.descriptor.root.children) {
-    if (node.tag !== "field" || typeof node.attrs.name !== "string") {
-      continue;
+    const field = toSearchField(node, input.fieldsMeta);
+    if (field) {
+      fields.push(field);
     }
-    const name = node.attrs.name;
-    const meta = input.fieldsMeta[name];
-    if (meta?.searchable === false) {
-      continue;
-    }
-    fields.push({
-      name,
-      label: node.attrs.string ?? meta?.string ?? name,
-      type: meta?.type ?? "char",
-    });
   }
+  return fields;
+}
+
+export function renderSearchView(input: SearchRenderInput): RenderedSearchView {
+  const fields = collectSearchFields(input);
 
   const scopedFilters = input.savedFilters.filter(
     (filter) =>
@@ -58,7 +73,7 @@ export function renderSearchView(input: SearchRenderInput): RenderedSearchView {
   );
 
   return {
-    model: input.descriptor.model,
+    model: input.descriptor.model ?? "",
     fields,
     savedFilters: scopedFilters,
   };

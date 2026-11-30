@@ -35,7 +35,7 @@ export function generateDefaultViews(
   const listRoot: ViewNode = {
     tag: "list",
     attrs: { string: input.model },
-    children: input.fields.map(makeFieldNode),
+    children: input.fields.map((f) => makeFieldNode(f)),
   };
 
   const formRoot: ViewNode = {
@@ -49,7 +49,7 @@ export function generateDefaultViews(
           {
             tag: "group",
             attrs: {},
-            children: input.fields.map(makeFieldNode),
+            children: input.fields.map((f) => makeFieldNode(f)),
           },
         ],
       },
@@ -62,7 +62,7 @@ export function generateDefaultViews(
   const searchRoot: ViewNode = {
     tag: "search",
     attrs: { string: input.model },
-    children: searchFields.map(makeFieldNode),
+    children: searchFields.map((f) => makeFieldNode(f)),
   };
 
   const result: GeneratedDefaultViews = {
@@ -83,20 +83,14 @@ export function generateDefaultViews(
     },
   };
 
-  const hasTitle = input.fields.some(
+  const titleField = input.fields.find(
     (f) => f.name === "name" || f.name === "title",
   );
-  const hasStatus = input.fields.some(
+  const statusField = input.fields.find(
     (f) => f.name === "state" || f.name === "status" || f.name === "stage_id",
   );
 
-  if (hasTitle && hasStatus) {
-    const titleField = input.fields.find(
-      (f) => f.name === "name" || f.name === "title",
-    )!;
-    const statusField = input.fields.find(
-      (f) => f.name === "state" || f.name === "status" || f.name === "stage_id",
-    )!;
+  if (titleField && statusField) {
 
     return {
       ...result,

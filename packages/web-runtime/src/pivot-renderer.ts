@@ -26,7 +26,7 @@ export interface RenderedPivotView {
 export function renderPivotView(input: PivotRenderInput): RenderedPivotView {
   const rowFields = input.descriptor.root.children
     .filter((n) => n.tag === "field" && n.attrs.type === "row" && typeof n.attrs.name === "string")
-    .map((n) => n.attrs.name!);
+    .map((n) => n.attrs.name ?? "");
 
   const rowHeaders = rowFields.map((name) => ({
     name,
@@ -34,7 +34,7 @@ export function renderPivotView(input: PivotRenderInput): RenderedPivotView {
   }));
 
   return {
-    model: input.descriptor.model,
+    model: input.descriptor.model ?? "",
     rowHeaders,
     rows: input.groupedRows,
   };

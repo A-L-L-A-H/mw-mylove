@@ -14,7 +14,7 @@ export class JobScheduler {
   }
 
   collectDue(nowMs: number): readonly ScheduledJob[] {
-    return Array.from(this.jobs.values()).filter(
+    return [...this.jobs.values()].filter(
       (job) => job.enabled && job.nextRunAtMs <= nowMs
     );
   }

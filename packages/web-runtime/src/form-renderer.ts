@@ -44,36 +44,55 @@ export interface FormRenderInput {
   readonly record: Readonly<Record<string, unknown>>;
 }
 
+function isFieldRequired(node: ViewNode, meta: FormFieldMeta | undefined): boolean {
+  if (node.attrs.required === "1" || node.attrs.required === "true") {
+    return true;
+  }
+  return meta?.required === true;
+}
+
+function renderFieldNode(
+  node: ViewNode,
+  fieldsMeta: Readonly<Record<string, FormFieldMeta>>,
+  record: Readonly<Record<string, unknown>>,
+): RenderedFormField | null {
+  const name = node.attrs.name;
+  if (!name) return null;
+  const meta = fieldsMeta[name];
+  return {
+    kind: "field",
+    name,
+    label: node.attrs.string ?? meta?.string ?? name,
+    type: meta?.type ?? "char",
+    required: isFieldRequired(node, meta),
+    value: record[name] ?? null,
+  };
+}
+
+function renderButtonNode(node: ViewNode): RenderedFormButton {
+  const actionName = node.attrs.name;
+  if (!actionName) {
+    throw new Error("FORM_BUTTON_ACTION_REQUIRED: button must bind to a named action");
+  }
+  return {
+    kind: "button",
+    name: actionName,
+    label: node.attrs.string ?? actionName,
+    actionName,
+  };
+}
+
 function renderNode(
   node: ViewNode,
   fieldsMeta: Readonly<Record<string, FormFieldMeta>>,
   record: Readonly<Record<string, unknown>>,
 ): RenderedFormItem | null {
   if (node.tag === "field") {
-    const name = node.attrs.name;
-    if (!name) return null;
-    const meta = fieldsMeta[name];
-    return {
-      kind: "field",
-      name,
-      label: node.attrs.string ?? meta?.string ?? name,
-      type: meta?.type ?? "char",
-      required: node.attrs.required === "1" || node.attrs.required === "true" || meta?.required === true,
-      value: record[name] ?? null,
-    };
+    return renderFieldNode(node, fieldsMeta, record);
   }
 
   if (node.tag === "button") {
-    const actionName = node.attrs.name;
-    if (!actionName) {
-      throw new Error("FORM_BUTTON_ACTION_REQUIRED: button must bind to a named action");
-    }
-    return {
-      kind: "button",
-      name: actionName,
-      label: node.attrs.string ?? actionName,
-      actionName,
-    };
+    return renderButtonNode(node);
   }
 
   if (node.tag === "group" || node.tag === "sheet" || node.tag === "header") {
@@ -99,7 +118,7 @@ export function renderFormView(input: FormRenderInput): RenderedFormView {
     if (rendered) items.push(rendered);
   }
   return {
-    model: input.descriptor.model,
+    model: input.descriptor.model ?? "",
     items,
   };
 }

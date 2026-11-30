@@ -50,8 +50,8 @@ export class ViewLineageStore {
     const existing = this.records.get(id);
     const record: ViewLineageRecord = {
       id,
-      model: descriptor.model,
-      viewType: descriptor.viewType,
+      model: descriptor.model ?? "",
+      viewType: descriptor.viewType ?? "",
       descriptor,
       origin: "custom",
       generator_version: existing?.generator_version ?? generator_version,

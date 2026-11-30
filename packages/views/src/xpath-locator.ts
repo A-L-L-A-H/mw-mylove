@@ -16,6 +16,26 @@ interface XPathStep {
   readonly attrValue?: string;
 }
 
+function parseStepSegment(segment: string, descendant: boolean, expr: string): XPathStep {
+  const predicateMatch = /^([a-zA-Z_*][a-zA-Z0-9_-]*)(?:\[@([a-zA-Z_][a-zA-Z0-9_-]*)=(?:'([^']*)'|"([^"]*)")\])?$/.exec(
+    segment,
+  );
+  if (!predicateMatch) {
+    throw new TypeError(`XPATH_INVALID: invalid step '${segment}' in '${expr}'`);
+  }
+
+  const tag = predicateMatch[1];
+  if (!tag) {
+    throw new TypeError(`XPATH_INVALID: missing tag in '${expr}'`);
+  }
+  const attrName = predicateMatch[2];
+  const attrValue = predicateMatch[3] ?? predicateMatch[4];
+
+  return attrName !== undefined && attrValue !== undefined
+    ? { descendant, tag, attrName, attrValue }
+    : { descendant, tag };
+}
+
 function parseXPath(expr: string): readonly XPathStep[] {
   const trimmed = expr.trim();
   if (!trimmed.startsWith("/")) {
@@ -33,7 +53,7 @@ function parseXPath(expr: string): readonly XPathStep[] {
     } else if (trimmed[index] === "/") {
       index += 1;
     } else {
-      throw new TypeError(`XPATH_INVALID: unexpected token at ${index} in '${expr}'`);
+      throw new TypeError(`XPATH_INVALID: unexpected token at ${String(index)} in '${expr}'`);
     }
 
     if (index >= trimmed.length) {
@@ -43,26 +63,7 @@ function parseXPath(expr: string): readonly XPathStep[] {
     const nextSlash = trimmed.indexOf("/", index);
     const segment = nextSlash === -1 ? trimmed.slice(index) : trimmed.slice(index, nextSlash);
     index = nextSlash === -1 ? trimmed.length : nextSlash;
-
-    const predicateMatch = /^([a-zA-Z_*][a-zA-Z0-9_-]*)(?:\[@([a-zA-Z_][a-zA-Z0-9_-]*)=(?:'([^']*)'|"([^"]*)")\])?$/.exec(
-      segment,
-    );
-    if (!predicateMatch) {
-      throw new TypeError(`XPATH_INVALID: invalid step '${segment}' in '${expr}'`);
-    }
-
-    const tag = predicateMatch[1];
-    if (!tag) {
-      throw new TypeError(`XPATH_INVALID: missing tag in '${expr}'`);
-    }
-    const attrName = predicateMatch[2];
-    const attrValue = predicateMatch[3] ?? predicateMatch[4];
-
-    steps.push(
-      attrName !== undefined && attrValue !== undefined
-        ? { descendant, tag, attrName, attrValue }
-        : { descendant, tag },
-    );
+    steps.push(parseStepSegment(segment, descendant, expr));
   }
 
   return steps;
@@ -88,7 +89,10 @@ export function locateAllXPath(
   }
 
   let candidates: XPathMatch[] = [];
-  const firstStep = steps[0]!;
+  const firstStep = steps[0];
+  if (!firstStep) {
+    return [];
+  }
 
   if (firstStep.descendant) {
     function collectDescendant(node: ViewNode, path: readonly number[]): void {
@@ -104,8 +108,7 @@ export function locateAllXPath(
     candidates.push({ node: root, path: [] });
   }
 
-  for (let s = 1; s < steps.length; s += 1) {
-    const step = steps[s]!;
+  for (const step of steps.slice(1)) {
     const nextCandidates: XPathMatch[] = [];
 
     for (const candidate of candidates) {
@@ -143,11 +146,12 @@ export function locateXPath(
   options: LocateXPathOptions = {},
 ): XPathMatch | null {
   const matches = locateAllXPath(root, expr);
-  if (matches.length === 0) {
+  const firstMatch = matches[0];
+  if (!firstMatch) {
     if (options.optional === true) {
       return null;
     }
     throw new Error(`XPATH_NOT_FOUND: no node matched '${expr}'`);
   }
-  return matches[0]!;
+  return firstMatch;
 }

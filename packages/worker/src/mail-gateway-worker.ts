@@ -25,11 +25,11 @@ export async function processMailQueue(
     try {
       const { messageId } = await transport.send(email);
       results.push({ id: email.id, status: "sent", messageId });
-    } catch (err) {
+    } catch (error) {
       results.push({
         id: email.id,
         status: "failed",
-        error: err instanceof Error ? err.message : String(err),
+        error: error instanceof Error ? error.message : String(error),
       });
     }
   }

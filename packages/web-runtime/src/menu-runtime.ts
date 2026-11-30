@@ -45,5 +45,5 @@ export function buildAuthorizedMenuTree(
     }));
   }
 
-  return buildLevel(undefined);
+  return buildLevel();
 }

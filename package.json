@@ -10,7 +10,7 @@
     "packages/*"
   ],
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "bun run --filter @mw/web dev",

@@ -54,17 +54,19 @@ export function renderGraphView(input: GraphRenderInput): RenderedGraphView {
   }
 
   const measures = input.descriptor.root.children
-    .filter((n) => n.tag === "field" && n.attrs.type === "measure" && typeof n.attrs.name === "string")
-    .map((n) => n.attrs.name!);
+    .filter(
+      (n) => n.tag === "field" && n.attrs.type === "measure" && typeof n.attrs.name === "string",
+    )
+    .map((n) => n.attrs.name ?? "");
 
   const series = input.readGroup({
-    model: input.descriptor.model,
+    model: input.descriptor.model ?? "",
     groupBy,
     measures,
   });
 
   return {
-    model: input.descriptor.model,
+    model: input.descriptor.model ?? "",
     groupBy,
     measures,
     series,

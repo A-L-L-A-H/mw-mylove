@@ -22,6 +22,8 @@ export interface ViewNode {
 
 export interface ViewDescriptor {
   readonly root: ViewNode;
+  readonly model?: string;
+  readonly viewType?: string;
 }
 
 export interface ParseViewDescriptorOptions {

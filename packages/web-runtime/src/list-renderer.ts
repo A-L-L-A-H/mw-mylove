@@ -35,7 +35,7 @@ export function renderListView(input: ListRenderInput): RenderedListView {
   const columns: ListColumn[] = input.descriptor.root.children
     .filter((node) => node.tag === "field" && typeof node.attrs.name === "string")
     .map((node) => {
-      const name = node.attrs.name!;
+      const name = node.attrs.name ?? "";
       const meta = input.fieldsMeta[name];
       return {
         name,
@@ -49,7 +49,7 @@ export function renderListView(input: ListRenderInput): RenderedListView {
   const boundedRows = input.rows.slice(0, safeLimit);
 
   return {
-    model: input.descriptor.model,
+    model: input.descriptor.model ?? "",
     columns,
     rows: boundedRows,
     pagination: {

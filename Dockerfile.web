@@ -15,7 +15,7 @@ COPY --from=dependencies /workspace/mw-design ./mw-design
 COPY . .
 RUN bun run --filter @mw/web build
 
-FROM node:22-alpine AS runtime
+FROM node:26-alpine AS runtime
 WORKDIR /workspace
 ENV NODE_ENV=production
 ENV PORT=4460

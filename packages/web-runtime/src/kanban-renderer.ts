@@ -36,7 +36,10 @@ export function renderKanbanView(
   const grouped = new Map<string, Readonly<Record<string, unknown>>[]>();
   for (const record of input.records) {
     const rawKey = record[groupBy];
-    const key = rawKey === undefined || rawKey === null ? "unassigned" : String(rawKey);
+    const key =
+      typeof rawKey === "string" || typeof rawKey === "number" || typeof rawKey === "boolean"
+        ? String(rawKey)
+        : "unassigned";
     const bucket = grouped.get(key);
     if (bucket) {
       bucket.push(record);
@@ -45,12 +48,12 @@ export function renderKanbanView(
     }
   }
 
-  const columns: KanbanColumn[] = Array.from(grouped.entries()).map(
+  const columns: KanbanColumn[] = [...grouped.entries()].map(
     ([key, records]) => ({ key, records }),
   );
 
   return {
-    model: input.descriptor.model,
+    model: input.descriptor.model ?? "",
     groupBy,
     templateName,
     columns,

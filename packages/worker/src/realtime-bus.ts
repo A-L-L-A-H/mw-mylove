@@ -15,7 +15,7 @@ export class RealtimeBus {
     };
   }
 
-  publish<TPayload = unknown>(channel: string, payload: TPayload): number {
+  publish(channel: string, payload: unknown): number {
     const set = this.listeners.get(channel);
     if (!set) {
       return 0;

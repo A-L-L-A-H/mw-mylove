@@ -24,6 +24,23 @@ export interface RenderedCalendarView {
   readonly events: readonly CalendarEvent[];
 }
 
+function toCalendarEvent(
+  record: Readonly<Record<string, unknown>>,
+  dateStartField: string,
+  dateStopField: string | undefined,
+): CalendarEvent | null {
+  const startVal = record[dateStartField];
+  if (typeof startVal !== "string" || startVal.length === 0) {
+    return null;
+  }
+  const stopVal = dateStopField ? record[dateStopField] : undefined;
+  return {
+    start: startVal,
+    stop: typeof stopVal === "string" ? stopVal : undefined,
+    record,
+  };
+}
+
 export function renderCalendarView(
   input: CalendarRenderInput,
 ): RenderedCalendarView {
@@ -43,20 +60,14 @@ export function renderCalendarView(
   const events: CalendarEvent[] = [];
 
   for (const record of input.records) {
-    const startVal = record[dateStartField];
-    if (typeof startVal !== "string" || startVal.length === 0) {
-      continue;
+    const event = toCalendarEvent(record, dateStartField, dateStopField);
+    if (event) {
+      events.push(event);
     }
-    const stopVal = dateStopField ? record[dateStopField] : undefined;
-    events.push({
-      start: startVal,
-      stop: typeof stopVal === "string" ? stopVal : undefined,
-      record,
-    });
   }
 
   return {
-    model: input.descriptor.model,
+    model: input.descriptor.model ?? "",
     dateStartField,
     dateStopField,
     events,
