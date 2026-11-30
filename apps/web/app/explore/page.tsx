@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeader } from "@mw/ui/components/page-header";
+import { PageHeader } from "@moonwitness/ui/components/page-header";
 import { getLocale } from "../lib/locale";
 import { WORLDS } from "../world-data";
 import { ExploreWorkbench } from "./explore-workbench";

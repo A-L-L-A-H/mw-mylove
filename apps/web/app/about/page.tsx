@@ -4,8 +4,8 @@ import {
   EPISTEMIC_LAYERS,
   NON_NORMATIVE_ADVISORY_BADGE,
 } from "@mw/portal";
-import { PageHeader } from "@mw/ui/components/page-header";
-import { Panel } from "@mw/ui/components/panel";
+import { PageHeader } from "@moonwitness/ui/components/page-header";
+import { Panel } from "@moonwitness/ui/components/panel";
 import { getLocale } from "../lib/locale";
 import Link from "next/link";
 import { WORLDS } from "../world-data";

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ECOSYSTEM_REPOS } from "@mw/portal";
-import { Card } from "@mw/ui/components/card";
-import { PageHeader } from "@mw/ui/components/page-header";
+import { Card } from "@moonwitness/ui/components/card";
+import { PageHeader } from "@moonwitness/ui/components/page-header";
 import { getLocale } from "../lib/locale";
 import { WORLDS } from "../world-data";
 

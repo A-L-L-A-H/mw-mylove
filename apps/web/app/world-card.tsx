@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Card } from "@mw/ui/components/card";
+import { Card } from "@moonwitness/ui/components/card";
 import type { Locale } from "./lib/locale";
 import type { WorldCardData } from "./world-data";
 

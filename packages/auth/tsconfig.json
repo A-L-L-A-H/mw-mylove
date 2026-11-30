@@ -4,7 +4,6 @@
     "lib": ["ESNext"],
     "types": ["bun"],
     "noEmit": true,
-    "allowImportingTsExtensions": true,
     "exactOptionalPropertyTypes": false
   },
   "include": ["src/**/*.ts", "tests/**/*.ts"],

@@ -1,8 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@mw/ui/components/button";
-import { Alert, AlertDescription, AlertTitle } from "@mw/ui/components/alert";
+import { Button } from "@moonwitness/ui/components/button";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@moonwitness/ui/components/alert";
 import type { Locale } from "../lib/locale";
 
 export function StorefrontActions({

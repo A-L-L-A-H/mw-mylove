@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import "@mw/ui/styles/tokens.css";
-import "@mw/ui/components.css";
-import "@mw/ui/styles/visual-universe.css";
-import "@mw/assets/fonts.css";
+import "@moonwitness/ui/styles/tokens.css";
+import "@moonwitness/ui/components.css";
+import "@moonwitness/ui/styles/visual-universe.css";
+import "@moonwitness/assets/fonts.css";
 import "./globals.css";
 import "./hero.css";
 import "./content.css";

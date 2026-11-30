@@ -1,14 +1,14 @@
 import type { StaticImageData } from "next/image";
 import type { Locale } from "./lib/locale";
-import archiveArt from "@mw/assets/illustrations/editorial-archive.webp";
-import knowledgeArt from "@mw/assets/illustrations/editorial-knowledge.webp";
-import peopleArt from "@mw/assets/illustrations/editorial-people.webp";
-import rainArt from "@mw/assets/illustrations/editorial-rain.webp";
-import signalArt from "@mw/assets/illustrations/editorial-signal.webp";
-import storiesArt from "@mw/assets/illustrations/editorial-stories.webp";
-import rocksoulArt from "@mw/assets/illustrations/rocksoul-universe/rocksoul/rocksoul-black-resolve-overdrive-cel.webp";
-import sidraArt from "@mw/assets/illustrations/moon-city-orbit.webp";
-import crayonArt from "@mw/assets/illustrations/ui-state-pack/state-desk-writing.webp";
+import archiveArt from "@moonwitness/assets/illustrations/editorial-archive.webp";
+import knowledgeArt from "@moonwitness/assets/illustrations/editorial-knowledge.webp";
+import peopleArt from "@moonwitness/assets/illustrations/editorial-people.webp";
+import rainArt from "@moonwitness/assets/illustrations/editorial-rain.webp";
+import signalArt from "@moonwitness/assets/illustrations/editorial-signal.webp";
+import storiesArt from "@moonwitness/assets/illustrations/editorial-stories.webp";
+import rocksoulArt from "@moonwitness/assets/illustrations/rocksoul-universe/rocksoul/rocksoul-black-resolve-overdrive-cel.webp";
+import sidraArt from "@moonwitness/assets/illustrations/moon-city-orbit.webp";
+import crayonArt from "@moonwitness/assets/illustrations/ui-state-pack/state-desk-writing.webp";
 
 export interface WorldCardData {
   slug: string;
