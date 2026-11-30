@@ -382,8 +382,8 @@
       "kind": "task",
       "title": "W7.4 Implement sales order",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
@@ -434,7 +434,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W139"
+        "taskos_code": "W139",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W139.proof.json"
       }
     },
     {
@@ -443,8 +444,8 @@
       "kind": "task",
       "title": "W7.4 Implement sale delivery invoice links",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
@@ -495,7 +496,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W140"
+        "taskos_code": "W140",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W140.proof.json"
       }
     },
     {
