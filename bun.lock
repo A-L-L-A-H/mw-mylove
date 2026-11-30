@@ -98,6 +98,17 @@
         "eslint": "^9.39.5",
       },
     },
+    "packages/integrations": {
+      "name": "@mw/integrations",
+      "version": "1.0.0",
+      "devDependencies": {
+        "@types/bun": "latest",
+        "typescript": "^5.8.2",
+      },
+      "peerDependencies": {
+        "typescript": "^5.8.2",
+      },
+    },
     "packages/kernel": {
       "name": "@mw/kernel",
       "version": "1.0.0",
@@ -351,6 +362,8 @@
     "@mw/cli": ["@mw/cli@workspace:packages/cli"],
 
     "@mw/eslint-config": ["@mw/eslint-config@workspace:packages/eslint-config"],
+
+    "@mw/integrations": ["@mw/integrations@workspace:packages/integrations"],
 
     "@mw/kernel": ["@mw/kernel@workspace:packages/kernel"],
 
