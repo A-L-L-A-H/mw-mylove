@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W058",
+  "code": "W058",
+  "parent_proof_hashes": [
+    "ce0db51c468e7cb5108b0b3b5ef7ce016e1475830809aff163e5252d12885c09"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/metadata/tests/external-id-resolver.test.ts",
+      "exit_code": 0,
+      "duration_ms": 363,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/metadata/src/external-id-resolver.ts",
+    "packages/metadata/tests/external-id-resolver.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W3.2 resolver returns record for published external id",
+      "satisfied": true
+    },
+    {
+      "criterion": "W3.2 rename alias maps to same res_id",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:35:57.684Z",
+  "envelope_sha256": "d07cba84a42a4742c302b96092dc7085052782ea1314b908483c01aac0067d0d"
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "erp-blueprint-v3",
+  "title": "ERP Platform Blueprint Odoo 20 V3 Implementation",
+  "repo": {
+    "org": "allah-com",
+    "name": "mw-mylove",
+    "target_branch": "main"
+  },
+  "adr_file": ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md",
+  "execution_policy": {
+    "max_attempts_per_task": 2,
+    "default_model_tier": "standard",
+    "escalation_chain": [
+      "fast",
+      "standard",
+      "deep",
+      "human"
+    ],
+    "require_clean_scope": true,
+    "auto_commit": false,
+    "model_routing": {
+      "fast": "tier:fast",
+      "standard": "tier:standard",
+      "deep": "tier:deep"
+    }
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "erp-blueprint-v3",
+    "orm_project_code": "erp-blueprint-v3"
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Wave 0: Architecture locks and repository contracts",
+      "wave_file": ".plan/erp-blueprint-v3/waves/W0.json",
+      "spec_file": ".plan/erp-blueprint-v3/specs/W0.md",
+      "depends_on": []
+    },
+    {
+      "id": "W1",
+      "title": "Wave 1: Kernel and database bootstrap",
+      "wave_file": ".plan/erp-blueprint-v3/waves/W1.json",
+      "spec_file": ".plan/erp-blueprint-v3/specs/W1.md",
+      "depends_on": [
+        "W0"
+      ]
+    },
+    {
+      "id": "W2",
+      "title": "Wave 2: Descriptor compiler and ORM",
+      "wave_file": ".plan/erp-blueprint-v3/waves/W2.json",
+      "spec_file": ".plan/erp-blueprint-v3/specs/W2.md",
+      "depends_on": [
+        "W1"
+      ]
+    },
+    {
+      "id": "W3",
+      "title": "Wave 3: Base metadata and system models",
+      "wave_file": ".plan/erp-blueprint-v3/waves/W3.json",
+      "spec_file": ".plan/erp-blueprint-v3/specs/W3.md",
+      "depends_on": [
+        "W2"
+      ]
+    },
+    {
+      "id": "W4",
+      "title": "Wave 4: Addon package manager and schema lifecycle",
+      "wave_file": ".plan/erp-blueprint-v3/waves/W4.json",
+      "spec_file": ".plan/erp-blueprint-v3/specs/W4.md",
+      "depends_on": [
+        "W3"
+      ]
+    },
+    {
+      "id": "W5",
+      "title": "Wave 5: Generic web runtime",
+      "wave_file": ".plan/erp-blueprint-v3/waves/W5.json",
+      "spec_file": ".plan/erp-blueprint-v3/specs/W5.md",
+      "depends_on": [
+        "W4"
+      ]
+    },
+    {
+      "id": "W6",
+      "title": "Wave 6: Workflow, messaging and automation",
+      "wave_file": ".plan/erp-blueprint-v3/waves/W6.json",
+      "spec_file": ".plan/erp-blueprint-v3/specs/W6.md",
+      "depends_on": [
+        "W5"
+      ]
+    },
+    {
+      "id": "W7",
+      "title": "Wave 7: Core business foundation",
+      "wave_file": ".plan/erp-blueprint-v3/waves/W7.json",
+      "spec_file": ".plan/erp-blueprint-v3/specs/W7.md",
+      "depends_on": [
+        "W6"
+      ]
+    },
+    {
+      "id": "W8",
+      "title": "Wave 8: Indonesia and external integrations",
+      "wave_file": ".plan/erp-blueprint-v3/waves/W8.json",
+      "spec_file": ".plan/erp-blueprint-v3/specs/W8.md",
+      "depends_on": [
+        "W7"
+      ]
+    },
+    {
+      "id": "W9",
+      "title": "Wave 9: Advanced applications",
+      "wave_file": ".plan/erp-blueprint-v3/waves/W9.json",
+      "spec_file": ".plan/erp-blueprint-v3/specs/W9.md",
+      "depends_on": [
+        "W8"
+      ]
+    },
+    {
+      "id": "W10",
+      "title": "Wave 10: Scale and production hardening",
+      "wave_file": ".plan/erp-blueprint-v3/waves/W10.json",
+      "spec_file": ".plan/erp-blueprint-v3/specs/W10.md",
+      "depends_on": [
+        "W9"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "urn": "urn:mw:doc:allah-com/mw-mylove:erp-blueprint-v3:blueprint",
+      "slug": "blueprint",
+      "layer": "blueprints",
+      "title": "ERP Platform Architecture Blueprint V3",
+      "path": "erp-platform-blueprint-odoo20-v3-advanced-thin.md",
+      "source_type": "workspace",
+      "accessed_at": "2026-11-29",
+      "claims": [
+        "Section 22 defines dependency ordered waves W0 through W10 with exact task codes",
+        "Section 23 defines 20 non negotiable engineering rules",
+        "Section 24 defines foundation acceptance criteria"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

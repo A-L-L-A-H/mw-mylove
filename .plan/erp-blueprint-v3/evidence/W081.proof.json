@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W081",
+  "code": "W081",
+  "parent_proof_hashes": [
+    "755869cb30b210f6a3c6a865345ee1f30694bbac6b258b696b4a9b0fecda418e"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/data-loader/tests/csv-loader.test.ts",
+      "exit_code": 0,
+      "duration_ms": 279,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/data-loader/src/csv-loader.ts",
+    "packages/data-loader/tests/csv-loader.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W4.4 CSV rows inserted by external id",
+      "satisfied": true
+    },
+    {
+      "criterion": "W4.4 replay produces duplicate count zero",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T05:20:55.615Z",
+  "envelope_sha256": "edf39914e717fede1482f3be4d075ee4fcd172b9018a30f8f1096acdd211706e"
+}

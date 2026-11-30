@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W5/W107",
+  "code": "W107",
+  "parent_proof_hashes": [
+    "79ea15f8f653274f383e74f77172f77c9809c3ab10ed21ee1305a39deccc3ba0"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/web-runtime/tests/calendar-renderer.test.ts",
+      "exit_code": 0,
+      "duration_ms": 252,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/web-runtime/src/calendar-renderer.ts",
+    "packages/web-runtime/tests/calendar-renderer.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W5.6 calendar reads date field from metadata",
+      "satisfied": true
+    },
+    {
+      "criterion": "W5.6 missing date field fails render contract",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T23:44:35.650Z",
+  "envelope_sha256": "b6b4273e8760b3e2ddfcca95b8b58b3efc4483fe17a59314eff70a99596c26e4"
+}

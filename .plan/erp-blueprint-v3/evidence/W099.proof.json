@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W5/W099",
+  "code": "W099",
+  "parent_proof_hashes": [
+    "c26edfea9dbdc3064362235162115ea589b28ead244cb79dc4b3061b5fc1928f"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/views/tests/view-inheritance-resolver.test.ts",
+      "exit_code": 0,
+      "duration_ms": 433,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W5.3 resolution order parent then extension priority",
+      "satisfied": true
+    },
+    {
+      "criterion": "W5.3 ambiguous locator fails install",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T23:38:12.949Z",
+  "envelope_sha256": "854d595b7f409fd476716796a3c97c3aa5bd323b12451179344af120e3f9e368"
+}

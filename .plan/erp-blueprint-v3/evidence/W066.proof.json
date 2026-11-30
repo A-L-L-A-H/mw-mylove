@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W066",
+  "code": "W066",
+  "parent_proof_hashes": [
+    "b46f6be70b5e6de8b24d80b918933494f0ddefda356e9e5575bbbf50cdd4c5df"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/metadata/tests/ir-actions-menus.test.ts",
+      "exit_code": 0,
+      "duration_ms": 544,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/metadata/src/ir-actions-menus.ts",
+    "packages/metadata/tests/ir-actions-menus.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W3.6 action row stores binding model and view mode",
+      "satisfied": true
+    },
+    {
+      "criterion": "W3.6 menu row references action",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:47:52.132Z",
+  "envelope_sha256": "751ea55cf647c7b58fca3579c664046b075842f7f435d75cea9b0f03cddd6df9"
+}

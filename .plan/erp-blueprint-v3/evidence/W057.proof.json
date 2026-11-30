@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W057",
+  "code": "W057",
+  "parent_proof_hashes": [
+    "6d14c223caa35f1f6e80bc44f804ae39323f8739f993ced418e1e8bc57d9db0f"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/metadata/tests/ir-model-data.test.ts",
+      "exit_code": 0,
+      "duration_ms": 270,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/metadata/src/ir-model-data.ts",
+    "packages/metadata/tests/ir-model-data.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W3.2 external id maps module name to model res_id",
+      "satisfied": true
+    },
+    {
+      "criterion": "W3.2 duplicate module name pair rejected",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:32:17.204Z",
+  "envelope_sha256": "ce0db51c468e7cb5108b0b3b5ef7ce016e1475830809aff163e5252d12885c09"
+}

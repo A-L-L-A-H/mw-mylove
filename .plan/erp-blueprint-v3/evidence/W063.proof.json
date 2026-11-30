@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W063",
+  "code": "W063",
+  "parent_proof_hashes": [
+    "3d8090a03b2d6581947151e63b1b47f322a8336d7261cd8af937ab3e3714dc64"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/access/tests/ir-access-parser.test.ts",
+      "exit_code": 0,
+      "duration_ms": 522,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/access/src/ir-access-parser.ts",
+    "packages/access/tests/ir-access-parser.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W3.5 parser reads c r u d operations",
+      "satisfied": true
+    },
+    {
+      "criterion": "W3.5 invalid operation token fails with ACCESS_OP_INVALID",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "deep",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:43:16.758Z",
+  "envelope_sha256": "a3c5a9c83f6dfc4815503d50815797a2644b60f1b3ee5a4e8e1995dbe5616b46"
+}

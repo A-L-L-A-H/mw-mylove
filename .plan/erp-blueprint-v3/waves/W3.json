@@ -1,0 +1,1408 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "erp-blueprint-v3",
+  "wave_id": "W3",
+  "title": "Wave 3: Base metadata and system models",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W055",
+      "code": "W055",
+      "kind": "task",
+      "title": "W3.1 Implement ir.model",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/ir-model.ts",
+          "packages/metadata/tests/ir-model.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W054"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/ir-model.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.1 ir.model records model name and owner addon",
+          "W3.1 reflection returns registered fields"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W055",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W055.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W056",
+      "code": "W056",
+      "kind": "task",
+      "title": "W3.1 Implement ir.model.fields",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/ir-model-fields.ts",
+          "packages/metadata/tests/ir-model-fields.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W055"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/ir-model-fields.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.1 field metadata stores type label help required",
+          "W3.1 selection metadata linked to field"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W056",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W056.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W057",
+      "code": "W057",
+      "kind": "task",
+      "title": "W3.2 Implement ir.model.data",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/ir-model-data.ts",
+          "packages/metadata/tests/ir-model-data.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W056"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/ir-model-data.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.2 external id maps module name to model res_id",
+          "W3.2 duplicate module name pair rejected"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W057",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W057.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W058",
+      "code": "W058",
+      "kind": "task",
+      "title": "W3.2 Implement external ID resolver",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/external-id-resolver.ts",
+          "packages/metadata/tests/external-id-resolver.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W057"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/external-id-resolver.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.2 resolver returns record for published external id",
+          "W3.2 rename alias maps to same res_id"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W058",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W058.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W059",
+      "code": "W059",
+      "kind": "task",
+      "title": "W3.3 Implement module catalog model",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/ir-module-module.ts",
+          "packages/metadata/tests/ir-module-module.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W058"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/ir-module-module.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.3 module row records state version checksum",
+          "W3.3 state unavailable blocks install"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W059",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W059.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W060",
+      "code": "W060",
+      "kind": "task",
+      "title": "W3.3 Implement dependency metadata",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/dependency-metadata.ts",
+          "packages/metadata/tests/dependency-metadata.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W059"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/dependency-metadata.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.3 dependency rows list hard dependencies",
+          "W3.3 exclusion rows list incompatible addons"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W060",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W060.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W061",
+      "code": "W061",
+      "kind": "task",
+      "title": "W3.4 Implement groups and privileges",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/res-groups.ts",
+          "packages/metadata/tests/res-groups.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W060"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/res-groups.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.4 group implies child groups",
+          "W3.4 privilege row has operation string"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W061",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W061.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W062",
+      "code": "W062",
+      "kind": "task",
+      "title": "W3.4 Implement users and company core",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/res-users-company.ts",
+          "packages/metadata/tests/res-users-company.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W061"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/res-users-company.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.4 user allowed companies subset validated",
+          "W3.4 first user bootstrap role separated from operator role"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W062",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W062.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W063",
+      "code": "W063",
+      "kind": "task",
+      "title": "W3.5 Parse ir.access CSV",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "deep",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/access/src/ir-access-parser.ts",
+          "packages/access/tests/ir-access-parser.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W062"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/access/tests/ir-access-parser.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.5 parser reads c r u d operations",
+          "W3.5 invalid operation token fails with ACCESS_OP_INVALID"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W063",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W063.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W064",
+      "code": "W064",
+      "kind": "task",
+      "title": "W3.5 Evaluate ir.access rules",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "deep",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/access/src/ir-access-evaluator.ts",
+          "packages/access/tests/ir-access-evaluator.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W063"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/access/tests/ir-access-evaluator.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.5 no matching grant denies",
+          "W3.5 group grants OR and global restrictions AND"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W064",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W064.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W065",
+      "code": "W065",
+      "kind": "task",
+      "title": "W3.6 Implement view metadata",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/ir-ui-view.ts",
+          "packages/metadata/tests/ir-ui-view.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W064"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/ir-ui-view.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.6 view row stores arch priority owner addon",
+          "W3.6 extension view references parent view"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W065",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W065.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W066",
+      "code": "W066",
+      "kind": "task",
+      "title": "W3.6 Implement action and menu metadata",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/ir-actions-menus.ts",
+          "packages/metadata/tests/ir-actions-menus.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W065"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/ir-actions-menus.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.6 action row stores binding model and view mode",
+          "W3.6 menu row references action"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W066",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W066.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W067",
+      "code": "W067",
+      "kind": "task",
+      "title": "W3.7 Implement sequence model",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/ir-sequence.ts",
+          "packages/metadata/tests/ir-sequence.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W066"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/ir-sequence.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.7 sequence applies prefix padding and date range",
+          "W3.7 concurrent next value has no gap policy violation"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W067",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W067.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W068",
+      "code": "W068",
+      "kind": "task",
+      "title": "W3.7 Implement cron config and defaults",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/ir-cron-config.ts",
+          "packages/metadata/tests/ir-cron-config.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W067"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/ir-cron-config.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.7 cron row stores interval and nextcall",
+          "W3.7 config parameter read returns typed value"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W068",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W068.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W069",
+      "code": "W069",
+      "kind": "task",
+      "title": "W3.8 Implement attachment model",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/ir-attachment.ts",
+          "packages/metadata/tests/ir-attachment.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W068"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/ir-attachment.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.8 attachment stores checksum and storage backend",
+          "W3.8 signed URL expires at policy time"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W069",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W069.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W070",
+      "code": "W070",
+      "kind": "task",
+      "title": "W3.8 Implement report paper format",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/report-paperformat.ts",
+          "packages/metadata/tests/report-paperformat.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W069"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/report-paperformat.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.8 paper format stores page size margins",
+          "W3.8 report action binds model and template"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W070",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W070.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W071",
+      "code": "W071",
+      "kind": "task",
+      "title": "W3.9 Implement language and country data",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/res-lang-country.ts",
+          "packages/metadata/tests/res-lang-country.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W070"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/res-lang-country.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.9 language row stores code and timezone",
+          "W3.9 country state row references country"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W071",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W071.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W072",
+      "code": "W072",
+      "kind": "task",
+      "title": "W3.9 Implement currency and bank data",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/res-currency-bank.ts",
+          "packages/metadata/tests/res-currency-bank.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W071"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/res-currency-bank.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.9 currency row stores precision and symbol",
+          "W3.9 rate row stores date and rate"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W072",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W072.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W073",
+      "code": "W073",
+      "kind": "task",
+      "title": "W3.10 Implement admin wizards",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/admin-wizards.ts",
+          "packages/metadata/tests/admin-wizards.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W072"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/admin-wizards.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.10 module list refresh wizard registers addons",
+          "W3.10 partner merge wizard resolves duplicate references"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W073",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W073.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W074",
+      "code": "W074",
+      "kind": "task",
+      "title": "W3.10 Implement module operation history",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/metadata/src/module-operation-history.ts",
+          "packages/metadata/tests/module-operation-history.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "No model receives CRUD grants by default."
+          },
+          {
+            "id": "INV-02",
+            "rule": "No authorization is enforced only in frontend UI."
+          },
+          {
+            "id": "INV-03",
+            "rule": "No arbitrary database-stored code execution."
+          }
+        ],
+        "do_not": [
+          "Never edit files outside owner_files",
+          "Never add runtime dependencies not declared in the addon manifest",
+          "Never write a function without a matching test assertion"
+        ]
+      },
+      "graph": {
+        "depends_on": [
+          "W073"
+        ]
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/erp-blueprint-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/erp-blueprint-v3/ADR-001-erp-blueprint-v3.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test packages/metadata/tests/module-operation-history.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "W3.10 history row records phase timing",
+          "W3.10 history row records warning list"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W074",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W074.proof.json"
+      }
+    }
+  ]
+}

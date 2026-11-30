@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W4/W077",
+  "code": "W077",
+  "parent_proof_hashes": [
+    "a65572dd850a0b2cc9846c38c4e6fc171e28e199bc9216427bbaee6c8b218a75"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/modules/tests/manifest-parser.test.ts",
+      "exit_code": 0,
+      "duration_ms": 282,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/modules/src/manifest-parser.ts",
+    "packages/modules/tests/manifest-parser.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W4.2 parser validates required fields",
+      "satisfied": true
+    },
+    {
+      "criterion": "W4.2 parser rejects unknown manifest field",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T05:13:41.459Z",
+  "envelope_sha256": "36760c74e6e35cabbf77d46af87c3649f2d28d5f9997d6b6f847eaa48dd30f0b"
+}

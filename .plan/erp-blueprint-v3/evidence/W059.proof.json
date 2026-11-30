@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W3/W059",
+  "code": "W059",
+  "parent_proof_hashes": [
+    "d07cba84a42a4742c302b96092dc7085052782ea1314b908483c01aac0067d0d"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/metadata/tests/ir-module-module.test.ts",
+      "exit_code": 0,
+      "duration_ms": 244,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/metadata/src/ir-module-module.ts",
+    "packages/metadata/tests/ir-module-module.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W3.3 module row records state version checksum",
+      "satisfied": true
+    },
+    {
+      "criterion": "W3.3 state unavailable blocks install",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T04:36:59.951Z",
+  "envelope_sha256": "7b3a8bbbdb31cd6c307a75e757a1d6f85532adcbec82b1f63210be0b2c0c09d9"
+}

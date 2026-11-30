@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W2/W043",
+  "code": "W043",
+  "parent_proof_hashes": [
+    "ae55059f0a210d3281b1610d78727e52783aa997f98078c63bcd2afc6dfdcf9c"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/orm/tests/recordset.test.ts",
+      "exit_code": 0,
+      "duration_ms": 614,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W2.7 recordset preserves environment and ordering",
+      "satisfied": true
+    },
+    {
+      "criterion": "W2.7 singleton scalar access on two rows throws",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "antigravity",
+  "verified_at": "2026-11-29T08:39:03.389Z",
+  "envelope_sha256": "be35d124f589e25a62e7c377f22c401ad81d431bea3dcdea94d9775862df9efc"
+}

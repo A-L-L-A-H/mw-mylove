@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W1/W028",
+  "code": "W028",
+  "parent_proof_hashes": [
+    "de6c854ba2ad80031c7f5eddcc488de706192e84db135617dc7d0cf75df43aba"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/cli/tests/restore-check.test.ts",
+      "exit_code": 0,
+      "duration_ms": 470,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/erp-blueprint-v3/.leases.local.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W1.6 backup writes archive artifact",
+      "satisfied": true
+    },
+    {
+      "criterion": "W1.6 restore-check exits 1 on corrupt archive",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "antigravity-main",
+  "verified_at": "2026-11-29T07:20:44.858Z",
+  "envelope_sha256": "4e57bfe7309ce139ae0aedba79a722deb1729c05a60358a01bc074ac1dd58167"
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W5/W102",
+  "code": "W102",
+  "parent_proof_hashes": [
+    "6923e33cfcf7b2468c64527b3d09aeae0931a7272dd106f2f4606d28ccc4be29"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/views/tests/view-lineage.test.ts",
+      "exit_code": 0,
+      "duration_ms": 247,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/views/src/view-lineage.ts",
+    "packages/views/tests/view-lineage.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W5.4 generated row stores generator_version and source_model_hash",
+      "satisfied": true
+    },
+    {
+      "criterion": "W5.4 custom override preserved on regenerate",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T23:42:23.303Z",
+  "envelope_sha256": "b17a7af399e05247a16517e7ccfc921bac6b606765c9c4a4297176b12043729b"
+}
