@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Badge } from "@moonwitness/ui/components/badge";
-import { PageHeader } from "@moonwitness/ui/components/page-header";
-import { Panel } from "@moonwitness/ui/components/panel";
+import { Badge } from "@mw/ui/components/badge";
+import { PageHeader } from "@mw/ui/components/page-header";
+import { Panel } from "@mw/ui/components/panel";
 import { dispatchPortalRequest } from "../lib/portal-handler";
 import { getLocale } from "../lib/locale";
 

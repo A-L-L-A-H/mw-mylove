@@ -80,6 +80,8 @@ export default [
       "bun.lock",
       "pnpm-lock.yaml",
       "packages/auth/**/*.js",
+      // vendored plain-JS library with its own toolchain and lint config
+      "packages/pixelfx/**",
     ],
   },
   ...config,
