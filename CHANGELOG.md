@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/A-L-L-A-H/mw-mylove/compare/v1.0.0...v1.0.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ci:** lowercase GHCR repository in container tags ([#11](https://github.com/A-L-L-A-H/mw-mylove/issues/11)) ([7721aa8](https://github.com/A-L-L-A-H/mw-mylove/commit/7721aa84f9ade7f8672e818626ed87f4a9bd399f))
+
 ## 1.0.0 (2026-11-30)
 
 
