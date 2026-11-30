@@ -1002,8 +1002,8 @@
       "kind": "task",
       "title": "W7.9 Implement HR employee",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
@@ -1054,7 +1054,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "W149"
+        "taskos_code": "W149",
+        "evidence_ref": ".plan/erp-blueprint-v3/evidence/W149.proof.json"
       }
     },
     {
