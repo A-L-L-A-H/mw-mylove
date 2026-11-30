@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:allah-com/mw-mylove:erp-blueprint-v3:W10/W198",
+  "code": "W198",
+  "parent_proof_hashes": [
+    "f816525966f7dcbab538bcc1ec79590d1d61907b89c10bc954aad68d9e3f9c9a"
+  ],
+  "commands": [
+    {
+      "cmd": "bun test packages/ops/tests/compliance-audit.test.ts",
+      "exit_code": 0,
+      "duration_ms": 419,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    "packages/ops/src/compliance-audit.ts",
+    "packages/ops/tests/compliance-audit.test.ts"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "W10.7 edition scope recorded per capability",
+      "satisfied": true
+    },
+    {
+      "criterion": "W10.7 third party dependency recorded per addon",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-30T03:42:45.804Z",
+  "envelope_sha256": "459a9096d2d6cce3bc307e83b59d1d1a49aac8a8f7138165eb0340b8d576aecd"
+}
