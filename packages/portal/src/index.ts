@@ -9,5 +9,17 @@ export {
   type EcosystemRepo,
   type EpistemicLayer,
 } from "./constants.ts";
+export {
+  DEFAULT_LOCALE,
+  SUPPORTED_LOCALES,
+  glossaryTerm,
+  isSupportedLocale,
+  messages,
+  parseLocale,
+  pickLocalized,
+  translate,
+  type MessageCatalog,
+  type SupportedLocale,
+} from "./i18n/index.ts";
 export { resolveConfig, type PortalConfig } from "./config.ts";
 export { renderPortalHtml, type RenderPortalHtmlOptions } from "./render.ts";

@@ -13,12 +13,17 @@ type WorldStory = {
   items: Record<Locale, EditorialItem[]>;
 };
 
-const STORIES: Record<string, WorldStory> = {
+export const STORIES: Record<string, WorldStory> = {
   moonwitness: {
-    title: { en: "Stories. Knowledge. Archive.", id: "Cerita. Ilmu. Arsip." },
+    title: {
+      en: "Stories. Knowledge. Archive.",
+      id: "Cerita. Ilmu. Arsip.",
+      ar: "قصص. معرفة. أرشيف.",
+    },
     intro: {
       en: "Every human experience leaves a trace. MoonWitness gathers stories, observations and fragments into a living human archive.",
       id: "Setiap pengalaman manusia meninggalkan jejak. MoonWitness mengumpulkan cerita, pengamatan, dan fragmen ke dalam arsip manusia yang hidup.",
+      ar: "كل تجربة إنسانية تترك أثراً. يجمع مون ويتنس القصص والملاحظات والشظايا في أرشيف بشري حي.",
     },
     layout: "documentary",
     items: {
@@ -83,16 +88,44 @@ const STORIES: Record<string, WorldStory> = {
             "Ruang bagi siapa pun untuk menambahkan pengalaman ke catatan bersama.",
         },
       ],
+      ar: [
+        {
+          title: "قصص بشرية مختارة",
+          detail: "تجارب من وجهة نظر شخص أول، يرويها أصحابها بأنفسهم.",
+        },
+        {
+          title: "سجلات الشاهد",
+          detail: "ملاحظات وشظايا محفوظة مع مصدرها وسياقها.",
+        },
+        {
+          title: "مجموعات قصصية",
+          detail: "ابحث عن طريق من خلال قصص مجمعة وفق أسئلة ومواضيع مشتركة.",
+        },
+        {
+          title: "مستكشف المعرفة",
+          detail: "انتقل من قصة إلى المعرفة المرتبطة بها.",
+        },
+        {
+          title: "خط زمن الأرشيف",
+          detail: "اقرأ السجلات حسب ترتيب إضافتها للأرشيف.",
+        },
+        {
+          title: "مساهمات المجتمع",
+          detail: "مكان لأي شخص لإضافة تجربته للسجل المشترك.",
+        },
+      ],
     },
   },
   arsy: {
     title: {
       en: "Radio. Technology. Infrastructure.",
       id: "Radio. Teknologi. Infrastruktur.",
+      ar: "راديو. تكنولوجيا. بنية تحتية.",
     },
     intro: {
       en: "ARSY traces the signals, systems and infrastructure that connect distant places across the Empire.",
       id: "ARSY menelusuri sinyal, sistem, dan infrastruktur yang menghubungkan tempat-tempat berjauhan di seluruh Empire.",
+      ar: "تتبع ARSY الإشارات والأنظمة والبنية التحتية التي تربط الأماكن البعيدة عبر الإمبراطورية.",
     },
     layout: "signal",
     items: {
@@ -144,16 +177,40 @@ const STORIES: Record<string, WorldStory> = {
           detail: "Referensi sistem yang memungkinkan koneksi.",
         },
       ],
+      ar: [
+        {
+          title: "الراديو والبث",
+          detail: "تتبع كيف تنتقل الرسالة من مصدر إلى مستمع.",
+        },
+        {
+          title: "استكشافات تقنية",
+          detail: "ملاحظات حول الأدوات والأنظمة وراء الخدمات المتصلة.",
+        },
+        {
+          title: "بنية تحتية للشبكة",
+          detail: "خرائط ورسومات بيانية للمسارات التي تبقي الخدمات متصلة.",
+        },
+        {
+          title: "مراقبة الإشارة",
+          detail: "مكان لفحص صحة وحركة الإشارة.",
+        },
+        {
+          title: "معرفة تقنية",
+          detail: "مادة مرجعية للأنظمة التي تجعل الاتصال ممكناً.",
+        },
+      ],
     },
   },
   "human-pen": {
     title: {
       en: "Think. Write. Create. Share.",
       id: "Pikir. Tulis. Cipta. Bagikan.",
+      ar: "فكّر. اكتب. أبدع. شارك.",
     },
     intro: {
       en: "Human-Pen is a working space for questions, drafts, writing and ideas that can become shared knowledge.",
       id: "Human-Pen adalah ruang kerja untuk pertanyaan, draf, tulisan, dan gagasan yang dapat menjadi pengetahuan bersama.",
+      ar: "هي مساحة عمل للأسئلة والمسودات والكتابة والأفكار التي يمكن أن تصبح معرفة مشتركة.",
     },
     layout: "scriptorium",
     items: {
@@ -205,16 +262,40 @@ const STORIES: Record<string, WorldStory> = {
             "Telusuri catatan dan manuskrip berdasarkan subjek dan bentuk.",
         },
       ],
+      ar: [
+        {
+          title: "استوديو الكتابة",
+          detail: "دون فكرة، راجعها، وصغها بوضوح.",
+        },
+        {
+          title: "تطوير الفكرة",
+          detail: "احتفظ بالأسئلة والشظايا والروابط بينما يأخذ العمل شكله.",
+        },
+        {
+          title: "منشورات شخصية",
+          detail: "رف للعمل الذي كتبه ونشره مؤلفوه.",
+        },
+        {
+          title: "أعمال إبداعية",
+          detail: "كتابة وتجارب عبر الإمبراطورية.",
+        },
+        {
+          title: "مجموعاتسكريبتوريوم",
+          detail: "تصفح الملاحظات والمخطوطات حسب الموضوع والشكل.",
+        },
+      ],
     },
   },
   sidra: {
     title: {
       en: "Connect. Explore. Learn.",
       id: "Terhubung. Jelajahi. Pelajari.",
+      ar: "تواصل. استكشف. تعلّم.",
     },
     intro: {
       en: "SIDRA makes relationships between concepts, entities and discoveries visible, so a question can open a path to another.",
       id: "SIDRA menampilkan hubungan antara konsep, entitas, dan temuan agar satu pertanyaan dapat membuka jalur ke pertanyaan lain.",
+      ar: "تجعل SIDRA العلاقات بين المفاهيم والكيانات والاكتشافات مرئية، لكي يفتح سؤال طريقاً لآخر.",
     },
     layout: "constellation",
     items: {
@@ -266,13 +347,40 @@ const STORIES: Record<string, WorldStory> = {
           detail: "Himpun bahan terkait dalam jalur yang bisa dibuka kembali.",
         },
       ],
+      ar: [
+        {
+          title: "رسم بياني للمعرفة",
+          detail: "انظر للمفاهيم والكيانات كنقاط في حقل متصل.",
+        },
+        {
+          title: "مستكشف المفاهيم",
+          detail: "افتح مفهوماً وتتبع علاقاته الموثقة.",
+        },
+        {
+          title: "خرائط العلاقات",
+          detail: "تتبع الروابط بين الأفكار دون فقدان سياق مصدرها.",
+        },
+        {
+          title: "مسارات الاكتشاف",
+          detail: "تحرك عبر تسلسل مواضيع مترابطة بالوتيرة التي تناسبك.",
+        },
+        {
+          title: "مجموعات التعلم",
+          detail: "اجمع المواد ذات الصلة في مسارات يمكن العودة إليها.",
+        },
+      ],
     },
   },
   "rocksoul-dx": {
-    title: { en: "Play. Create. Dream.", id: "Bermain. Cipta. Bermimpi." },
+    title: {
+      en: "Play. Create. Dream.",
+      id: "Bermain. Cipta. Bermimpi.",
+      ar: "العب. أبدع. احلم.",
+    },
     intro: {
       en: "ROCKSOUL DX is an experimental workbench for trying ideas, breaking assumptions and making new creative experiences.",
       id: "ROCKSOUL DX adalah meja kerja eksperimental untuk mencoba gagasan, menguji asumsi, dan membuat pengalaman kreatif.",
+      ar: "طاولة عمل تجريبية لتجربة الأفكار، اختبار الافتراضات، وصنع تجارب إبداعية جديدة.",
     },
     layout: "workshop",
     items: {
@@ -322,16 +430,40 @@ const STORIES: Record<string, WorldStory> = {
             "Kumpulkan sketsa kasar sebelum menjadi karya yang lebih besar.",
         },
       ],
+      ar: [
+        {
+          title: "طاولة عمل إبداعية",
+          detail: "مكان لبدء مشروع وتغيير اتجاهه مع تطوره.",
+        },
+        {
+          title: "تجارب",
+          detail: "اختبارات صغيرة تجعل الفكرة ملموسة.",
+        },
+        {
+          title: "ملاعب تفاعلية",
+          detail: "جرب تفاعلاً وشاهد كيف يتصرف.",
+        },
+        {
+          title: "أدوات ومشاريع",
+          detail: "افتح الأدوات والنماذج الأولية المعدة للعمل الإبداعي.",
+        },
+        {
+          title: "شذرات حلم",
+          detail: "اجمع رسوماً أولية قبل أن تصبح عملاً أكبر.",
+        },
+      ],
     },
   },
   crayon: {
     title: {
       en: "Imagine. Draw. Inspire.",
       id: "Bayangkan. Gambar. Inspirasikan.",
+      ar: "تخيّل. ارسم. ألهم.",
     },
     intro: {
       en: "CRAYON gives visual ideas room to become sketches, studies and finished work within the Empire's creative canon.",
       id: "CRAYON memberi ruang bagi gagasan visual untuk tumbuh menjadi sketsa, studi, dan karya dalam kanon kreatif Empire.",
+      ar: "تمنح CRAYON للأفكار البصرية مجالاً لتنمو وتصبح رسوماً ودراسات وأعمالاً مكتملة ضمن القانون الإبداعي للإمبراطورية.",
     },
     layout: "artwall",
     items: {
@@ -373,13 +505,36 @@ const STORIES: Record<string, WorldStory> = {
           detail: "Ikuti eksperimen bahan, guratan, dan komposisi.",
         },
       ],
+      ar: [
+        {
+          title: "خيال بصري",
+          detail: "استكشف كيف يمكن لفكرة أن تتشكل عبر الصورة والشكل.",
+        },
+        {
+          title: "مجموعات رسم",
+          detail: "تصفح الدراسات والرسوم المجمعة حسب الموضوع.",
+        },
+        {
+          title: "إلهام إبداعي",
+          detail: "ابحث عن مراجع ومحركات لكتاب عمل جديد.",
+        },
+        {
+          title: "استكشافات فنية",
+          detail: "تابع تجارب عبر المواد والخطوط والتركيب.",
+        },
+      ],
     },
   },
   "sin-can": {
-    title: { en: "Canon Explorer", id: "Penjelajah Kanon" },
+    title: {
+      en: "Canon Explorer",
+      id: "Penjelajah Kanon",
+      ar: "مستكشف القانون",
+    },
     intro: {
       en: "SIN CAN organizes established stories and references so readers can follow a source, a fragment and its place in the canon.",
       id: "SIN CAN menata cerita dan referensi yang telah ditetapkan agar pembaca dapat menelusuri sumber, fragmen, dan posisinya dalam kanon.",
+      ar: "ينظم SIN CAN القصص والمراجع المحددة بحيث يمكن للقارئ تتبع مصدر وشظية وموقعها في القانون.",
     },
     layout: "archive-board",
     items: {
@@ -429,13 +584,40 @@ const STORIES: Record<string, WorldStory> = {
             "Bandingkan referensi tanpa menambahkan detail yang belum ditetapkan.",
         },
       ],
+      ar: [
+        {
+          title: "مجموعات القانون",
+          detail: "تصفح المواد المثبتة حسب المجموعة.",
+        },
+        {
+          title: "مراجع القصص",
+          detail: "افتح مرجعاً مع مصدره المرفق.",
+        },
+        {
+          title: "شظايا ذات صلة",
+          detail: "تابع الشظايا التي تشترك في علاقة موثقة.",
+        },
+        {
+          title: "تنقل الخط الزمني",
+          detail: "تحرك عبر القانون حسب التسلسل الزمني المسجل.",
+        },
+        {
+          title: "استكشاف القانون",
+          detail: "قارن المراجع دون إضافة تفاصيل لم تُثبت.",
+        },
+      ],
     },
   },
   mythos: {
-    title: { en: "Canon Explorer", id: "Penjelajah Kanon" },
+    title: {
+      en: "Canon Explorer",
+      id: "Penjelajah Kanon",
+      ar: "مستكشف القانون",
+    },
     intro: {
       en: "MYTHOS follows the larger narrative structure through established themes, stories and world fragments.",
       id: "MYTHOS menelusuri struktur narasi yang lebih luas melalui tema, cerita, dan fragmen dunia yang telah ditetapkan.",
+      ar: "يتتبع MYTHOS البنية السردية الأكبر عبر المواضيع والقصص وشظايا العوالم المثبتة.",
     },
     layout: "mythic-map",
     items: {
@@ -472,17 +654,39 @@ const STORIES: Record<string, WorldStory> = {
         },
         {
           title: "Navigasi kanon",
-          detail:
-            "Berpindah antara sumber, cerita, dan latarnya yang lebih luas.",
+          detail: "Berpindah antara sumber، cerita، ولاتارها التي أوسع.",
+        },
+      ],
+      ar: [
+        {
+          title: "مجموعات الميثوس",
+          detail: "اجمع المواد السردية حسب موضوعها الموثق.",
+        },
+        {
+          title: "روابط سردية",
+          detail: "تتبع الروابط بين القصص والمواضيع في القانون.",
+        },
+        {
+          title: "شظايا العوالم",
+          detail: "اقرأ الشظايا بجانب السياق المثبت مسبقاً.",
+        },
+        {
+          title: "تنقل القانون",
+          detail: "انتقل بين المصدر، قصته، وسياقه الأوسع.",
         },
       ],
     },
   },
   "angel-with-shotgun": {
-    title: { en: "Law. Justice. Society.", id: "Hukum. Keadilan. Masyarakat." },
+    title: {
+      en: "Law. Justice. Society.",
+      id: "Hukum. Keadilan. Masyarakat.",
+      ar: "قانون. عدالة. مجتمع.",
+    },
     intro: {
       en: "This world examines the structures and responsibilities that shape social life, with room for reflection and informed discussion.",
       id: "Dunia ini memeriksa struktur dan tanggung jawab yang membentuk kehidupan sosial, dengan ruang untuk refleksi dan diskusi yang berinformasi.",
+      ar: "يفحص هذا العالم الهياكل والمسؤوليات التي تشكل الحياة الاجتماعية، مع فسحة للتأمل والمناقشة المستنيرة.",
     },
     layout: "civic-editorial",
     items: {
@@ -516,7 +720,7 @@ const STORIES: Record<string, WorldStory> = {
         },
         {
           title: "Eksplorasi keadilan",
-          detail: "Periksa persoalan keadilan, proses, dan tanggung jawab.",
+          detail: "Periksa persoalan keadilan، proses، dan tanggung jawab.",
         },
         {
           title: "Diskusi etika",
@@ -525,11 +729,33 @@ const STORIES: Record<string, WorldStory> = {
         },
         {
           title: "Struktur sosial",
-          detail: "Petakan sistem yang memengaruhi orang dan komunitas.",
+          detail: "Petakan sistem yang memengaruhi orang dan komunitاس.",
         },
         {
           title: "Koleksi pengetahuan",
           detail: "Telusuri materi bersumber tentang hukum dan masyarakat.",
+        },
+      ],
+      ar: [
+        {
+          title: "القانون والمجتمع",
+          detail: "اقرأ كيف تشكل القواعد والمؤسسات الحياة المشتركة.",
+        },
+        {
+          title: "استكشافات العدالة",
+          detail: "فحص مسائل الإنصاف والعملية والمسؤولية.",
+        },
+        {
+          title: "مناقشات أخلاقية",
+          detail: "ضع في اعتبارك الخيارات الصعبة مع السياق والحرص.",
+        },
+        {
+          title: "هياكل اجتماعية",
+          detail: "ارسم الأنظمة التي تؤثر على الناس والمجتمعات.",
+        },
+        {
+          title: "مجموعات المعرفة",
+          detail: "تصفح المواد ذات المصدر المتعلق بالقانون والمجتمع.",
         },
       ],
     },
@@ -557,7 +783,8 @@ export function WorldDetailContent({
       >
         <div className="world-opening-copy">
           <p className="world-index-mark">
-            {world.number} / {locale === "id" ? "DUNIA" : "WORLD"}
+            {world.number} /{" "}
+            {locale === "id" ? "DUNIA" : locale === "ar" ? "عالم" : "WORLD"}
           </p>
           <h1>{world.name}</h1>
           <p className="world-opening-subtitle">{story.title[locale]}</p>
@@ -583,7 +810,11 @@ export function WorldDetailContent({
         <nav
           className="sidra-knowledge-map"
           aria-label={
-            locale === "id" ? "Peta pengetahuan SIDRA" : "SIDRA knowledge map"
+            locale === "id"
+              ? "Peta pengetahuan SIDRA"
+              : locale === "ar"
+                ? "خريطة معرفة SIDRA"
+                : "SIDRA knowledge map"
           }
         >
           <svg
@@ -630,10 +861,20 @@ export function WorldDetailContent({
 
       <nav
         className="world-neighbor-nav"
-        aria-label={locale === "id" ? "Dunia lain" : "Other worlds"}
+        aria-label={
+          locale === "id"
+            ? "Dunia lain"
+            : locale === "ar"
+              ? "عالم آخر"
+              : "Other worlds"
+        }
       >
         <Link href="/worlds" className="world-neighbor-map">
-          {locale === "id" ? "Kembali ke atlas" : "Back to the atlas"}
+          {locale === "id"
+            ? "Kembali ke atlas"
+            : locale === "ar"
+              ? "العودة للأطلس"
+              : "Back to the atlas"}
           <ArrowRightIcon size={18} aria-hidden="true" />
         </Link>
         <div>

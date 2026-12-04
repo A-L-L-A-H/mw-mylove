@@ -10,15 +10,70 @@ permissions:
   pull-requests: write
   packages: write
   id-token: write
+  checks: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
+  ci-gate:
+    name: ci-gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for CI checks on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(verify commitlint security)
+          deadline=$((SECONDS + 1800))
+          while :; do
+            json="$(gh api "repos/$GH_REPO/commits/$SHA/check-runs?per_page=100")"
+            pending=0
+            for name in "${required[@]}"; do
+              state="$(jq -r --arg n "$name" '
+                [.check_runs[] | select(.name == $n)]
+                | if length == 0 then "missing"
+                  else (sort_by(.started_at) | .[-1]) as $r
+                  | if $r.status != "completed" then "pending"
+                    elif $r.conclusion == "success" then "success"
+                    else "failure" end
+                  end' <<< "$json")"
+              case "$state" in
+                success) ;;
+                pending|missing)
+                  pending=1
+                  echo "waiting: $name ($state)"
+                  ;;
+                *)
+                  echo "::error::$name concluded $state"
+                  exit 1
+                  ;;
+              esac
+            done
+            if [[ "$pending" == "0" ]]; then
+              echo "all required checks succeeded"
+              exit 0
+            fi
+            if (( SECONDS > deadline )); then
+              echo "::error::timed out waiting for required checks"
+              exit 1
+            fi
+            sleep 15
+          done
+
   release-please:
+    needs: ci-gate
     runs-on: ubuntu-latest
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
         id: release
         with:
           config-file: release-please-config.json
@@ -49,26 +104,33 @@ jobs:
     if: ${{ needs.release-please.outputs.release_created }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Resolve lowercase GHCR repository
+        id: meta
+        shell: bash
+        run: |
+          printf 'repo_lower=%s\n' "$(printf '%s' "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build & Push
         if: hashFiles('Dockerfile') != ''
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: .
           push: true
           platforms: linux/amd64,linux/arm64
           tags: |
-            ghcr.io/${{ github.repository_lower }}:${{ needs.release-please.outputs.tag_name }}
-            ghcr.io/${{ github.repository_lower }}:latest
-            ghcr.io/${{ github.repository_lower }}:${{ github.sha }}
+            ghcr.io/${{ steps.meta.outputs.repo_lower }}:${{ needs.release-please.outputs.tag_name }}
+            ghcr.io/${{ steps.meta.outputs.repo_lower }}:latest
+            ghcr.io/${{ steps.meta.outputs.repo_lower }}:${{ github.sha }}
       - name: Generate SBOM
-        uses: anchore/sbom-action@v0
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
         with:
           format: spdx-json
           output-file: sbom.spdx.json

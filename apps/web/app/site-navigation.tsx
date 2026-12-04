@@ -37,6 +37,15 @@ const LABELS = {
     about: "Tentang",
     search: "Cari di Ekosistem",
   },
+  ar: {
+    home: "الرئيسية",
+    worlds: "العوالم التسعة",
+    explore: "استكشف",
+    docs: "الوثائق",
+    community: "المجتمع",
+    about: "حول",
+    search: "ابحث في الإمبراطورية",
+  },
 } as const;
 
 export function SiteNavigation({ locale }: { locale: Locale }) {
