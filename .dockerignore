@@ -7,7 +7,6 @@
 .git
 .github
 .plan
-**/dist
 **/test-results
 **/*.log
 **/*.tsbuildinfo
