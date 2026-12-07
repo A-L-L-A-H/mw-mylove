@@ -8,8 +8,11 @@ RUN bun install --frozen-lockfile
 
 FROM oven/bun:1.4.5-alpine AS builder
 WORKDIR /workspace
-COPY --from=dependencies /workspace/node_modules ./node_modules
+COPY --from=dependencies /workspace/package.json ./package.json
+COPY --from=dependencies /workspace/bun.lock ./bun.lock
 COPY . .
+COPY --from=dependencies /workspace/node_modules ./node_modules
+COPY --from=dependencies /workspace/apps/web/node_modules ./apps/web/node_modules
 RUN bun run --filter @mw/web build
 
 FROM node:lts-alpine AS runtime
