@@ -19,7 +19,7 @@ concurrency:
 jobs:
   ci-gate:
     name: ci-gate
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, default]
     steps:
       - name: Wait for CI checks on this commit
         env:
@@ -68,7 +68,7 @@ jobs:
 
   release-please:
     needs: ci-gate
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, default]
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
@@ -102,7 +102,7 @@ jobs:
   container:
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, default]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
