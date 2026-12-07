@@ -2,6 +2,9 @@ export interface ApiConfig {
   readonly port: number;
   readonly origin: string;
   readonly upstreamUrls: Readonly<Record<string, string>>;
+  readonly identityJwksUrl: string | undefined;
+  readonly identityIssuer: string | undefined;
+  readonly identityAudience: string | undefined;
 }
 
 function normalizeUrl(value: string, fallback: string): string {
@@ -50,5 +53,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ApiConfig {
         "http://mw-cp:4440",
       ),
     },
+    identityJwksUrl: env.MW_IDENTITY_JWKS_URL ?? undefined,
+    identityIssuer: env.MW_IDENTITY_ISSUER ?? undefined,
+    identityAudience: env.MW_IDENTITY_AUDIENCE ?? undefined,
   };
 }
