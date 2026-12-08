@@ -1,5 +1,3 @@
-name: mw-mylove
-
 services:
   web:
     build:
@@ -34,6 +32,7 @@ services:
       MW_API_ORIGIN: http://api:4490
       MW_IDENTITY_JWKS_URL: https://identity.apps.e-isp.id/oauth2/jwks
       MW_IDENTITY_ISSUER: https://identity.apps.e-isp.id
+      MW_ORCHESTRATOR_API_URL: ${MW_ORCHESTRATOR_API_URL:-https://orchestrator.apps.e-isp.id}
       MW_IDENTITY_AUDIENCE: mw-identity
       MW_CORPUS_URL: https://corpus.apps.e-isp.id
     healthcheck:
