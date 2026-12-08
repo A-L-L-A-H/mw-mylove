@@ -13,3 +13,6 @@ Dockerfile.dockerignore
 # release-please generates these files; keep them byte-exact for upstream tooling
 .release-please-manifest.json
 CHANGELOG.md
+
+# docker-compose.yaml is hand-formatted and CI format check excludes generated deploy manifests
+docker-compose.yaml
