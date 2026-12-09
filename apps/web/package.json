@@ -15,12 +15,17 @@
     "@mw/seo": "workspace:*",
     "@mw/sla": "workspace:*",
     "@mw/storefront": "workspace:*",
-    "@mw/ui": "workspace:*",
-    "@mw/assets": "workspace:*",
+
     "next": "^16.4.6",
     "radix-ui": "^1.8.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "@moonwitness/assets": "^15.1.1",
+    "@moonwitness/design-tokens": "^15.1.1",
+    "@moonwitness/ui": "^15.1.1",
+    "@moonwitness/canon": "^1.0.0",
+    "@moonwitness/contracts": "^0.1.0",
+    "@moonwitness/gate-ui": "^1.0.1"
   },
   "devDependencies": {
     "@mw/tsconfig": "workspace:*",
@@ -30,3 +35,5 @@
     "typescript": "^5.9.3"
   }
 }
+
+

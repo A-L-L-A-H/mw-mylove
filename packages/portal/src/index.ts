@@ -21,5 +21,14 @@ export {
   type MessageCatalog,
   type SupportedLocale,
 } from "./i18n/index.ts";
+export {
+  GATE_LOCALES,
+  gateDictionary,
+  gateMessages,
+  isGateLocale,
+  localeDirection,
+  type GateDictionary,
+  type GateLocale,
+} from "./i18n/gate/index.ts";
 export { resolveConfig, type PortalConfig } from "./config.ts";
 export { renderPortalHtml, type RenderPortalHtmlOptions } from "./render.ts";
