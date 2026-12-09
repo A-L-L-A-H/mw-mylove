@@ -10,7 +10,7 @@
     "packages/*"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "bun run --filter @mw/web dev",
@@ -29,6 +29,7 @@
     "@types/bun": "latest",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "cross-spawn": "7.1.1",
     "eslint": "^9.39.5",
     "prettier": "^3.10.1",
     "typescript": "^5.9.3"

@@ -1,0 +1,12 @@
+# Host node_modules/.next must never enter the build context:
+# they are platform-specific (Windows) and the Dockerfiles re-install/copy
+# them from the dependencies stage with --frozen-lockfile instead.
+**/node_modules
+**/.next
+**/.turbo
+.git
+.github
+.plan
+**/test-results
+**/*.log
+**/*.tsbuildinfo

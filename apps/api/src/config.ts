@@ -2,6 +2,9 @@ export interface ApiConfig {
   readonly port: number;
   readonly origin: string;
   readonly upstreamUrls: Readonly<Record<string, string>>;
+  readonly identityJwksUrl?: string | undefined;
+  readonly identityIssuer?: string | undefined;
+  readonly identityAudience?: string | undefined;
 }
 
 function normalizeUrl(value: string, fallback: string): string {
