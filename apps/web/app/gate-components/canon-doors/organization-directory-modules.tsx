@@ -14,8 +14,9 @@ export function God99DirectoryExplorer() {
       GOD_99_DIRECTORY.filter((slot) => {
         if (selectedDept !== "ALL" && slot.departmentCode !== selectedDept) return false;
         if (!needle) return true;
+        const normalizedId = slot.slotId.replace(/^GOD-0?/i, "STEWARD-").toLowerCase();
         return (
-          slot.slotId.toLowerCase().includes(needle) ||
+          normalizedId.includes(needle) ||
           slot.codename.toLowerCase().includes(needle) ||
           slot.attributeReflection.toLowerCase().includes(needle) ||
           slot.departmentName.toLowerCase().includes(needle)
@@ -28,10 +29,10 @@ export function God99DirectoryExplorer() {
     <div className="border border-[var(--dna-accent)]/25 bg-[var(--dna-canvas)] p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--dna-accent)]/20 pb-3">
         <span className="font-monument text-sm sm:text-base tracking-[0.16em] text-[var(--dna-accent)] uppercase">
-          G.O.D. 99 STEWARDSHIP DIRECTORY (9 DEPTS × 11 = 99 SLOTS)
+          99 STEWARDSHIP DIRECTORY (9 DEPTS × 11 = 99 SLOTS)
         </span>
         <span className="border border-[var(--dna-accent)]/40 bg-[var(--dna-accent)]/15 px-2.5 py-0.5 font-mono text-[10px] text-[var(--dna-accent)]">
-          ALL SLOTS: UNASSIGNED · POWERS: NONE · ETHICAL_ANALOGY_NOT_IDENTITY
+          ALL SLOTS: UNASSIGNED · POWERS: NONE · FUNCTIONAL_STEWARDSHIP_CATALOG
         </span>
       </div>
 
@@ -74,8 +75,8 @@ export function God99DirectoryExplorer() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search GOD-001, codename, Al-Haqq..."
-          aria-label="Search G.O.D. 99 directory"
+          placeholder="Search STEWARD-01, codename, department..."
+          aria-label="Search 99 Stewardship directory"
           className="min-h-[44px] w-full sm:w-64 border border-[var(--dna-accent)]/30 bg-[var(--dna-canvas)] px-3 py-1.5 font-mono text-xs text-[var(--dna-text)] placeholder-[var(--dna-muted)] focus:border-[var(--dna-accent)] focus:outline-none"
         />
       </div>
@@ -87,7 +88,7 @@ export function God99DirectoryExplorer() {
             className="border border-[var(--dna-accent)]/20 bg-[var(--dna-canvas)] p-3"
           >
             <div className="flex items-center justify-between font-mono text-[10px] text-[var(--dna-accent)]">
-              <span>{slot.slotId}</span>
+              <span>{slot.slotId.replace(/^GOD-0?/i, "STEWARD-")}</span>
               <span>
                 {slot.departmentCode} · {slot.pillar}
               </span>
@@ -130,8 +131,8 @@ export function Amanah25AtlasPanel() {
             25 BIDANG AMANAH PEDAGOGICAL ATLAS (01 ADAM → 25 MUHAMMAD ﷺ)
           </span>
           <div className="mt-0.5 font-mono text-[10px] text-[var(--dna-muted)]">
-            Origin: Narrative Stewardship Archive (conv-001[33]) · Pedagogical anchor only (Avatar =
-            teaching metaphor, never infallibility claim)
+            Origin: Narrative Stewardship Archive (conv-001[33]) · Historical & pedagogical study
+            anchor only (primary texts live in MoonWitness Corpus)
           </div>
         </div>
         <Input
