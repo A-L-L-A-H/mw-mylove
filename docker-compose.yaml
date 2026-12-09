@@ -4,6 +4,15 @@ services:
       context: .
       dockerfile: Dockerfile.web
     restart: unless-stopped
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    depends_on:
+      api:
+        condition: service_healthy
     expose:
       - '4460'
     environment:
@@ -11,7 +20,7 @@ services:
       MW_MYLOVE_PORT: '4460'
       MW_API_PORT: '4490'
       MW_API_ORIGIN: http://api:4490
-      MW_PUBLIC_ORIGIN: https://a-l-l-a-h.com
+      MW_PUBLIC_ORIGIN: ${MW_PUBLIC_ORIGIN:-https://mylove.e-isp.id}
     healthcheck:
       test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:4460/health']
       interval: 30s
@@ -24,6 +33,12 @@ services:
       context: .
       dockerfile: Dockerfile.api
     restart: unless-stopped
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     expose:
       - '4490'
     environment:
@@ -32,9 +47,9 @@ services:
       MW_API_ORIGIN: http://api:4490
       MW_IDENTITY_JWKS_URL: https://identity.apps.e-isp.id/oauth2/jwks
       MW_IDENTITY_ISSUER: https://identity.apps.e-isp.id
-      MW_ORCHESTRATOR_API_URL: ${MW_ORCHESTRATOR_API_URL:-https://orchestrator.apps.e-isp.id}
+      MW_ORCHESTRATOR_API_URL: ${MW_ORCHESTRATOR_API_URL:-https://api.e-isp.id}
       MW_IDENTITY_AUDIENCE: mw-identity
-      MW_CORPUS_URL: https://corpus.apps.e-isp.id
+      MW_CORPUS_URL: ${MW_CORPUS_URL:-https://corpus.e-isp.id}
     healthcheck:
       test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:4490/health']
       interval: 30s

@@ -24,9 +24,11 @@ ENV MW_API_ORIGIN=http://127.0.0.1:4490
 ENV MW_IDENTITY_JWKS_URL=https://identity.apps.e-isp.id/oauth2/jwks
 ENV MW_IDENTITY_ISSUER=https://identity.apps.e-isp.id
 ENV MW_IDENTITY_AUDIENCE=mw-identity
-COPY --from=builder /workspace/apps/api ./apps/api
-COPY --from=builder /workspace/packages ./packages
-COPY --from=builder /workspace/node_modules ./node_modules
+COPY --from=builder --chown=bun:bun /workspace/package.json ./package.json
+COPY --from=builder --chown=bun:bun /workspace/apps/api ./apps/api
+COPY --from=builder --chown=bun:bun /workspace/packages ./packages
+COPY --from=builder --chown=bun:bun /workspace/node_modules ./node_modules
+USER bun
 EXPOSE 4490
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
   CMD wget -qO- http://127.0.0.1:4490/health || exit 1
