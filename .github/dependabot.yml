@@ -11,3 +11,22 @@ updates:
       actions-major:
         patterns: ["*"]
         update-types: [major, minor, patch]
+
+  # Design-system updates arrive grouped so @moonwitness/ui,
+  # @moonwitness/assets and @moonwitness/design-tokens never skew.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:00"
+    labels: [dependencies]
+    commit-message:
+      prefix: "chore(deps): "
+    open-pull-requests-limit: 10
+    groups:
+      moonwitness-design-system:
+        patterns:
+          - "@moonwitness/ui"
+          - "@moonwitness/assets"
+          - "@moonwitness/design-tokens"

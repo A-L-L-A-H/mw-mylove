@@ -36,14 +36,14 @@
 .content-panel .mw-ui-panel-title,
 .content-panel h2,
 .content-panel h3 {
-  color: var(--portal-yellow);
+  color: var(--portal-ink);
   font-family: var(--mw-font-display), sans-serif;
   text-transform: uppercase;
 }
 
 .content-panel p,
 .content-panel li {
-  color: var(--mw-paper-muted);
+  color: var(--mw-ink-black, #0d0d0d);
 }
 
 .content-panel a {

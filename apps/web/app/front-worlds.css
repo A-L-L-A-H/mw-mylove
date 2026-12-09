@@ -212,7 +212,7 @@
 
 .front-closer p span {
   display: block;
-  color: var(--mw-magenta);
+  color: var(--mw-ink-black);
   font-size: 1.25em;
 }
 

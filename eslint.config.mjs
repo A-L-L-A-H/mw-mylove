@@ -8,6 +8,9 @@ const layerMap = {
   "@mw/seo": "kernel",
   "@mw/ui": "addon",
   "@mw/assets": "addon",
+  "@moonwitness/ui": "addon",
+  "@moonwitness/assets": "addon",
+  "@moonwitness/design-tokens": "addon",
   "@mw/web": "app",
   "@mw/api": "app",
 };

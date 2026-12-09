@@ -1,2 +1,2 @@
-declare module "@mw/ui/*";
-declare module "@mw/assets/*";
+declare module "@moonwitness/ui/*";
+declare module "@moonwitness/assets/*";

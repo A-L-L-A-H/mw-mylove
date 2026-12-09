@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@mw/ui/icons/arrow-right";
+import { ArrowRightIcon } from "@moonwitness/ui/icons/arrow-right";
 import type { Locale } from "./lib/locale";
 import type { WorldCardData } from "./world-data";
 import { WORLDS } from "./world-data";

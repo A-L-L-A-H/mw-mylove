@@ -244,18 +244,18 @@
   top: 0.3rem;
   left: 0.35rem;
   z-index: 1;
-  color: var(--portal-magenta);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  min-height: 1.6em;
+  padding-inline: 0.15em;
+  border-radius: 999px;
+  color: var(--portal-ink);
+  background: var(--mw-warning, #ffe031);
   font-family: var(--mw-font-display), sans-serif;
   font-size: 1.15rem;
   line-height: 1;
-  text-shadow: 1px 1px 0 var(--portal-ink);
-}
-
-.world-card[data-accent="yellow"] .world-number {
-  color: var(--portal-yellow);
-}
-.world-card[data-accent="cyan"] .world-number {
-  color: var(--portal-cyan);
 }
 
 .world-card-copy {
